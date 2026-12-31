@@ -1,0 +1,19 @@
+# Changes
+
+## 0.3.0
+
+- Added quick starts in 11 languages alongside the English and Simplified Chinese guides. Each links to the corresponding SuJiao Mold site and calculators.
+- Opened calculation and terminology reviews to contributors in any language. The offline demo remains in English. Formula revision 1.0.0 is unchanged.
+
+## 0.2.0
+
+- Added an exploded mold cover, a 3D motion study and an offline calculator walkthrough.
+- Added three worked cases in English and Simplified Chinese with executable comparisons and three regression tests.
+- Rounded hourly throughput to two decimals in the demo. The calculation core remains at revision 1.0.0.
+
+## 0.1.0
+
+- Eight calculators extracted from SuJiao Mold, formula revision 1.0.0.
+- 48 baseline cases and six additional tests.
+- Offline demonstration, worked production batch and bilingual project introductions.
+- Independent engineering validation remains pending.

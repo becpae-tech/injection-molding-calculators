@@ -1,0 +1,85 @@
+![SuJiao Mold injection molding calculators, with an exploded two-cavity mold](docs/cover.png)
+
+# Injection molding calculators
+
+**[SuJiao Mold](https://sujiaomoju.com/)** · [Online calculators](https://sujiaomoju.com/calculators/) · [Try mold shrinkage](https://sujiaomoju.com/calculators/mold-shrinkage/)
+
+Eight free, open-source tools for injection molding engineers, mold makers and buyers. Estimate part weight, shrinkage, clamping force, cycle time, resin use and tooling and part costs. Compare two quotes at the same order volume.
+
+[English](README.md) · [简体中文](README.zh-CN.md) · [Deutsch](docs/languages/de.md) · [Español](docs/languages/es.md) · [Français](docs/languages/fr.md) · [Português (Brasil)](docs/languages/pt-br.md) · [日本語](docs/languages/ja.md) · [Italiano](docs/languages/it.md) · [Türkçe](docs/languages/tr.md) · [한국어](docs/languages/ko.md) · [Русский](docs/languages/ru.md) · [العربية](docs/languages/ar.md) · [Tiếng Việt](docs/languages/vi.md)
+
+The English and Chinese guides include worked cases. The other 11 languages have quick starts with local links and a calculation you can check by hand. The offline demo is in English.
+
+[Worked cases](docs/cases.md) · [Formulas and units](docs/formulas.md) · [Contribute a test case](CONTRIBUTING.md)
+
+How much machine time could you save on an order for 1,000 housings? In this example, starting screw recovery and cooling together saves **8 seconds per shot**. Across 511 shots that saves just over **68 minutes**, worth **$68.13** at $60 per machine hour.
+
+Run the JavaScript library offline in a browser or Node.js without an account or third-party dependencies.
+
+> **Independent engineering review pending.** The examples use synthetic inputs. Tests check software behavior. Verify material data and operating conditions before quoting, machining or production.
+
+## The last five seconds of a two-cavity cycle
+
+![The mold opens, pins push two shells off the cores, the shells drop clear and the mold closes](docs/mold-motion.gif)
+
+The 3D model illustrates the opening, ejection and closing sequence. Individual motion times are illustrative. It does not predict melt flow, temperature or ejection force.
+
+## Change one setting
+
+![The offline cycle calculator switches between 30 and 38 seconds as simultaneous recovery is toggled](docs/cycle-time.gif)
+
+Toggle **C06 → Simultaneous recovery** in the offline demo. After hold, 15 seconds of cooling and 8 seconds of recovery take 23 seconds in sequence or 15 seconds with a shared start. For partial overlap, use the measured cycle time.
+
+| Question | Example result | Tools |
+|---|---|---|
+| Can recovery run during cooling? | Theoretical output rises from 189.47 to 240 parts/h | C06, C01 |
+| What if the runner drops from 6 g to 2 g per shot? | 2.044 kg less resin per batch | C02, C07 |
+| When do the two quotes tie? | Both cost $15,000 at 7,500 parts | C08 |
+
+[See the inputs and checks](docs/cases.md) · [Read the case code](examples/cases.mjs)
+
+## Run it locally
+
+Unpack the source and run these commands from the project folder with Node.js 22 or newer. No install step is needed.
+
+```sh
+node examples/compare.mjs
+node examples/batch.mjs
+node --test tests/calculators.test.mjs
+node examples/build-demo.mjs
+```
+
+Open the generated **demo.html** in a browser. You can move this file to an offline workstation. The links below open more detailed SuJiao Mold tools. Their presets and available models may differ.
+
+| ID | Online calculator | What you can do with the library |
+|---|---|---|
+| C01 | [Part cost](https://sujiaomoju.com/calculators/injection-molding-cost/?utm_source=github&utm_medium=referral&utm_campaign=readme) | Separate unit allocation from first-order cash |
+| C02 | [Part weight](https://sujiaomoju.com/calculators/part-weight/?utm_source=github&utm_medium=referral&utm_campaign=readme) | Convert net volume and density to mass |
+| C03 | [Mold shrinkage](https://sujiaomoju.com/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=readme) | Find the cavity size or measure linear shrinkage |
+| C04 | [Clamping force](https://sujiaomoju.com/calculators/clamping-force/?utm_source=github&utm_medium=referral&utm_campaign=readme) | Combine projected area and cavity pressure |
+| C05 | [Mold cost](https://sujiaomoju.com/calculators/mold-cost/?utm_source=github&utm_medium=referral&utm_campaign=readme) | Budget purchased items, work hours and reserve |
+| C06 | [Cycle time](https://sujiaomoju.com/calculators/cycle-time/?utm_source=github&utm_medium=referral&utm_campaign=readme) | Compare concurrent and sequential recovery |
+| C07 | [Resin consumption](https://sujiaomoju.com/calculators/resin-consumption/?utm_source=github&utm_medium=referral&utm_campaign=readme) | Estimate shot count, runner mass and purge |
+| C08 | [Quote comparison](https://sujiaomoju.com/calculators/quote-comparison/?utm_source=github&utm_medium=referral&utm_campaign=readme) | Find the break-even quantity in a common price tier |
+
+## Use the module
+
+For 1% linear shrinkage relative to the cavity, a target of 99 mm needs an estimated 100 mm cavity.
+
+```js
+import { calculate, VERSION } from './src/tool-core.js'
+
+const r = calculate('C03', VERSION, {mode: 'cavity', x: 99, s: 1})
+if (!r.valid) throw Error(JSON.stringify(r.errors))
+console.log(r.results.mm) // 100
+```
+
+Use numeric values from `results`, formatted strings and units from `steps`, and check `warnings` and `assumptions`. If `valid` is false, inspect `errors` by field. [All inputs and limits](docs/formulas.md) · [Regression vectors](tests/vectors.mjs)
+
+## Help review a model
+
+A particularly useful case is a cycle where screw recovery overlaps only part of cooling. Share anonymized timestamps, the units and an independently computed cycle. [How to contribute](CONTRIBUTING.md) · [Reporting security issues](SECURITY.md)
+
+## License
+
+[Apache-2.0](LICENSE) covers this repository. The commercial website, its databases, artwork and brand rights are outside the distribution.

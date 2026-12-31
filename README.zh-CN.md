@@ -1,0 +1,83 @@
+![塑胶模具网 · 双穴模具与两件通风外壳的分解图](docs/cover.png)
+
+# 注塑工程计算器
+
+**[塑胶模具网](https://sujiaomoju.com/zh-cn/)** · [在线计算器](https://sujiaomoju.com/zh-cn/calculators/) · [试算模具缩水率](https://sujiaomoju.com/zh-cn/calculators/mold-shrinkage/)
+
+面向注塑工程师、模具厂和采购人员的免费开源工具。可估算零件重量、收缩率、锁模力、成型周期、原料用量、模具费和单件成本，也可以按同一订单量比较两份供应商报价。
+
+[English](README.md) · [简体中文](README.zh-CN.md) · [Deutsch](docs/languages/de.md) · [Español](docs/languages/es.md) · [Français](docs/languages/fr.md) · [Português (Brasil)](docs/languages/pt-br.md) · [日本語](docs/languages/ja.md) · [Italiano](docs/languages/it.md) · [Türkçe](docs/languages/tr.md) · [한국어](docs/languages/ko.md) · [Русский](docs/languages/ru.md) · [العربية](docs/languages/ar.md) · [Tiếng Việt](docs/languages/vi.md)
+
+中英文说明附有完整案例。其余 11 种语言提供快速入门、可手算的示例和对应语言的官网入口。离线演示使用英文。
+
+[工程案例](docs/cases.zh-CN.md) · [公式和单位](docs/formulas.md) · [参与复核](CONTRIBUTING.md)
+
+交付 1,000 件外壳，回料与冷却同时开始，能省下多少机时费？用下面的示例参数计算，每模缩短 **8 秒**，整批 511 模少用约 **68 分钟**，按每小时 60 美元计，机时费减少 **68.13 美元**。
+
+8 款基础工具都可以在浏览器或 Node.js 中离线运行，无需第三方依赖或账号。
+
+> **独立工程复核待完成。** 案例采用合成数据。测试用于核对程序行为。报价、加工或量产前，请按实际材料和工艺复核。
+
+## 一模两穴的最后 5 秒
+
+![开模后两个外壳随动模移动，顶针推出零件并复位，模具闭合](docs/mold-motion.gif)
+
+这段三维动画演示开模、顶出、落件和合模。动作时长为示例分配，模型只演示机构运动，未求解充填、温度场或脱模力。
+
+## 只改变回料时序
+
+![在实际离线计算器中切换同时回料，周期从 30 秒变为 38 秒，再切回 30 秒](docs/cycle-time.gif)
+
+在 **C06 → Simultaneous recovery** 切换回料方式。保压后剩余冷却 15 秒，回料 8 秒。串行需要 23 秒，同时开始则只用 15 秒。部分重叠时应使用实测总周期。
+
+| 案例 | 示例结果 | 复算工具 |
+|---|---|---|
+| 回料能否与冷却同时开始？ | 理论产量从 189.47 增至 240 件/小时 | C06、C01 |
+| 每模水口料从 6 g 降至 2 g | 预计节省 2.044 kg 原料 | C02、C07 |
+| 两家供应商的报价何时持平？ | 7,500 件时均为 15,000 美元 | C08 |
+
+[查看输入与复核步骤](docs/cases.zh-CN.md) · [查看案例源码](examples/cases.mjs)
+
+## 本地运行
+
+解压源码，在项目目录使用 Node.js 22 或更高版本，依次执行示例、测试和离线演示生成命令。
+
+```sh
+node examples/compare.mjs
+node examples/batch.mjs
+node --test tests/calculators.test.mjs
+node examples/build-demo.mjs
+```
+
+双击生成的 **demo.html** 可离线使用英文界面。下表链接可进入官网中文版，在线工具可能有更多模型或不同默认值。
+
+| 编号 | 在线工具 | 开源版用途 |
+|---|---|---|
+| C01 | [注塑单件成本](https://sujiaomoju.com/zh-cn/calculators/injection-molding-cost/?utm_source=github&utm_medium=referral&utm_campaign=readme) | 区分模具摊销与首批现金支出 |
+| C02 | [零件重量](https://sujiaomoju.com/zh-cn/calculators/part-weight/?utm_source=github&utm_medium=referral&utm_campaign=readme) | 按净体积和密度计算克重 |
+| C03 | [模具缩水补偿](https://sujiaomoju.com/zh-cn/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=readme) | 反推型腔尺寸或核算实际线收缩率 |
+| C04 | [锁模力](https://sujiaomoju.com/zh-cn/calculators/clamping-force/?utm_source=github&utm_medium=referral&utm_campaign=readme) | 按投影面积和型腔压力估算 |
+| C05 | [开模成本](https://sujiaomoju.com/zh-cn/calculators/mold-cost/?utm_source=github&utm_medium=referral&utm_campaign=readme) | 汇总钢材、配件、工时、试模与预备费 |
+| C06 | [成型周期](https://sujiaomoju.com/zh-cn/calculators/cycle-time/?utm_source=github&utm_medium=referral&utm_campaign=readme) | 比较冷却与螺杆回料并行或串行的节拍 |
+| C07 | [原料采购量](https://sujiaomoju.com/zh-cn/calculators/resin-consumption/?utm_source=github&utm_medium=referral&utm_campaign=readme) | 计算整模次数、水口和清机料 |
+| C08 | [两份报价比较](https://sujiaomoju.com/zh-cn/calculators/quote-comparison/?utm_source=github&utm_medium=referral&utm_campaign=readme) | 在共同报价有效范围内计算盈亏平衡点 |
+
+## 代码示例
+
+若以型腔尺寸为分母的线收缩率为 1%，成品目标尺寸为 99 mm，估算型腔尺寸为 100 mm。
+
+```js
+import { calculate, VERSION } from './src/tool-core.js'
+
+const r = calculate('C03', VERSION, {mode: 'cavity', x: 99, s: 1})
+if (!r.valid) throw Error(JSON.stringify(r.errors))
+console.log(r.results.mm) // 100
+```
+
+先检查 `valid`。若为假，按 `errors` 中的字段排查。若为真，可从 `results` 取数值，从 `steps` 获取带单位的展示数据，同时关注 `warnings` 和 `assumptions`。
+
+## 参与复核
+
+欢迎提供可匿名公开的对照案例。比如冷却和螺杆回料只有部分重叠时，请列出两个阶段实际的起止时刻、单位、独立计算结果和差异原因。请勿上传客户图纸、采购合同、账号或未获许可的资料。
+
+本仓库采用 [Apache-2.0](LICENSE)。网站后台、商业数据库、官网素材及商标权不在本次开源范围内。
