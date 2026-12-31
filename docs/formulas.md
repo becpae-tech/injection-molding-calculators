@@ -1,6 +1,6 @@
 # Calculation reference
 
-Version 0.3.0 uses formula revision 1.0.0. All eight models await independent engineering review. These are the equations implemented by this package. Example prices, densities, pressures and process times are illustrative.
+Version 0.3.1 uses formula revision 1.0.0. All eight models await independent engineering review. These are the equations implemented by this package. Example prices, densities, pressures and process times are illustrative.
 
 ## Inputs and output
 

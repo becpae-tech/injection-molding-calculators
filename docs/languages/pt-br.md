@@ -1,12 +1,12 @@
 # Calculadoras de moldagem por injeção de plásticos
 
-[SuJiao Mold](https://sujiaomoju.com/pt-br/) · [Calculadoras on-line](https://sujiaomoju.com/pt-br/calculators/) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
+[SuJiao Mold](https://sujiaomoju.com/pt-br/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=pt-br) · [Calculadoras on-line](https://sujiaomoju.com/pt-br/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=pt-br) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
 Oito ferramentas em JavaScript para estimar a massa da peça, a contração, a força de fechamento, o tempo de ciclo, o consumo de resina e os custos da peça e do molde, além de comparar orçamentos. A demonstração em inglês funciona sem conexão.
 
 > A revisão técnica independente ainda está pendente. Confira os resultados antes de elaborar um orçamento ou iniciar a produção.
 
-## [C03 · Calcular a contração](https://sujiaomoju.com/pt-br/calculators/mold-shrinkage/)
+## [C03 · Calcular a contração](https://sujiaomoju.com/pt-br/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=pt-br)
 
 Para uma peça de 99 mm com contração linear de 1% em relação à dimensão da cavidade, o modelo indica uma cavidade de 100 mm.
 

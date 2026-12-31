@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Read the calculation assumptions
+    url: https://github.com/becpae-tech/injection-molding-calculators/blob/main/docs/formulas.md
+    about: Check units, model limits and input conventions before reporting a discrepancy.
+  - name: Security reports
+    url: https://github.com/becpae-tech/injection-molding-calculators/blob/main/SECURITY.md
+    about: Report security problems privately.

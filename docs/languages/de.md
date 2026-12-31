@@ -1,12 +1,12 @@
 # Rechner für den Kunststoffspritzguss
 
-[SuJiao Mold](https://sujiaomoju.com/de/) · [Online-Rechner](https://sujiaomoju.com/de/calculators/) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
+[SuJiao Mold](https://sujiaomoju.com/de/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=de) · [Online-Rechner](https://sujiaomoju.com/de/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=de) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
 Mit acht JavaScript-Rechnern lassen sich Teilegewicht, Schwindung, Schließkraft, Zykluszeit, Materialbedarf sowie Teile- und Werkzeugkosten abschätzen und Angebote vergleichen. Die englische Demo läuft offline.
 
 > Eine unabhängige technische Prüfung steht noch aus. Prüfen Sie die Ergebnisse vor der Kalkulation und Fertigung.
 
-## [C03 · Schwindung berechnen](https://sujiaomoju.com/de/calculators/mold-shrinkage/)
+## [C03 · Schwindung berechnen](https://sujiaomoju.com/de/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=de)
 
 Bei 1 % linearer Schwindung bezogen auf das Kavitätsmaß ergibt sich für ein Sollmaß von 99 mm ein Kavitätsmaß von 100 mm.
 

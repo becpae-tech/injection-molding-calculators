@@ -1,12 +1,12 @@
 # حاسبات حقن البلاستيك
 
-[SuJiao Mold](https://sujiaomoju.com/ar/) · [الحاسبات عبر الإنترنت](https://sujiaomoju.com/ar/calculators/) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
+[SuJiao Mold](https://sujiaomoju.com/ar/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=ar) · [الحاسبات عبر الإنترنت](https://sujiaomoju.com/ar/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=ar) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
 ثماني أدوات بلغة JavaScript لتقدير وزن القطعة وانكماشها وقوة إغلاق القالب وزمن الدورة واستهلاك الراتنج وتكلفة القطعة والقالب ومقارنة عروض الأسعار. يعمل الإصدار التجريبي باللغة الإنجليزية دون اتصال بالإنترنت.
 
 > لم تكتمل المراجعة الهندسية المستقلة بعد. تحقّق من النتائج قبل تقديم عرض سعر أو بدء الإنتاج.
 
-## [C03 · حساب الانكماش](https://sujiaomoju.com/ar/calculators/mold-shrinkage/)
+## [C03 · حساب الانكماش](https://sujiaomoju.com/ar/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=ar)
 
 إذا كان الانكماش الخطي يساوي 1٪ من بُعد تجويف القالب وكان البُعد المطلوب للقطعة 99 مم، فإن بُعد التجويف المحسوب هو 100 مم.
 

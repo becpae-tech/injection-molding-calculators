@@ -2,7 +2,13 @@
 
 # 注塑工程计算器
 
-**[塑胶模具网](https://sujiaomoju.com/zh-cn/)** · [在线计算器](https://sujiaomoju.com/zh-cn/calculators/) · [试算模具缩水率](https://sujiaomoju.com/zh-cn/calculators/mold-shrinkage/)
+[![Release](https://img.shields.io/github/v/release/becpae-tech/injection-molding-calculators?color=0865c4)](https://github.com/becpae-tech/injection-molding-calculators/releases) [![Regression tests](https://github.com/becpae-tech/injection-molding-calculators/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/becpae-tech/injection-molding-calculators/actions/workflows/test.yml) [![License](https://img.shields.io/badge/license-Apache--2.0-155a91)](LICENSE) [![Language guides](https://img.shields.io/badge/guides-13_languages-107867)](https://github.com/becpae-tech/injection-molding-calculators/tree/main/docs/languages) [![Stars](https://img.shields.io/github/stars/becpae-tech/injection-molding-calculators?style=flat)](https://github.com/becpae-tech/injection-molding-calculators/stargazers)
+
+**打造面向全球注塑行业的开源工程计算工具库。**
+
+[下载离线演示](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.3.1/demo.html) · [公式复核](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [提供周期案例](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [纠正术语](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
+
+**[塑胶模具网](https://sujiaomoju.com/zh-cn/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=zh-cn)** · [在线计算器](https://sujiaomoju.com/zh-cn/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=zh-cn) · [试算模具缩水率](https://sujiaomoju.com/zh-cn/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=zh-cn)
 
 面向注塑工程师、模具厂和采购人员的免费开源工具。可估算零件重量、收缩率、锁模力、成型周期、原料用量、模具费和单件成本，也可以按同一订单量比较两份供应商报价。
 
@@ -53,14 +59,14 @@ node examples/build-demo.mjs
 
 | 编号 | 在线工具 | 开源版用途 |
 |---|---|---|
-| C01 | [注塑单件成本](https://sujiaomoju.com/zh-cn/calculators/injection-molding-cost/?utm_source=github&utm_medium=referral&utm_campaign=readme) | 区分模具摊销与首批现金支出 |
-| C02 | [零件重量](https://sujiaomoju.com/zh-cn/calculators/part-weight/?utm_source=github&utm_medium=referral&utm_campaign=readme) | 按净体积和密度计算克重 |
-| C03 | [模具缩水补偿](https://sujiaomoju.com/zh-cn/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=readme) | 反推型腔尺寸或核算实际线收缩率 |
-| C04 | [锁模力](https://sujiaomoju.com/zh-cn/calculators/clamping-force/?utm_source=github&utm_medium=referral&utm_campaign=readme) | 按投影面积和型腔压力估算 |
-| C05 | [开模成本](https://sujiaomoju.com/zh-cn/calculators/mold-cost/?utm_source=github&utm_medium=referral&utm_campaign=readme) | 汇总钢材、配件、工时、试模与预备费 |
-| C06 | [成型周期](https://sujiaomoju.com/zh-cn/calculators/cycle-time/?utm_source=github&utm_medium=referral&utm_campaign=readme) | 比较冷却与螺杆回料并行或串行的节拍 |
-| C07 | [原料采购量](https://sujiaomoju.com/zh-cn/calculators/resin-consumption/?utm_source=github&utm_medium=referral&utm_campaign=readme) | 计算整模次数、水口和清机料 |
-| C08 | [两份报价比较](https://sujiaomoju.com/zh-cn/calculators/quote-comparison/?utm_source=github&utm_medium=referral&utm_campaign=readme) | 在共同报价有效范围内计算盈亏平衡点 |
+| C01 | [注塑单件成本](https://sujiaomoju.com/zh-cn/calculators/injection-molding-cost/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=zh-cn) | 区分模具摊销与首批现金支出 |
+| C02 | [零件重量](https://sujiaomoju.com/zh-cn/calculators/part-weight/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=zh-cn) | 按净体积和密度计算克重 |
+| C03 | [模具缩水补偿](https://sujiaomoju.com/zh-cn/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=zh-cn) | 反推型腔尺寸或核算实际线收缩率 |
+| C04 | [锁模力](https://sujiaomoju.com/zh-cn/calculators/clamping-force/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=zh-cn) | 按投影面积和型腔压力估算 |
+| C05 | [开模成本](https://sujiaomoju.com/zh-cn/calculators/mold-cost/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=zh-cn) | 汇总钢材、配件、工时、试模与预备费 |
+| C06 | [成型周期](https://sujiaomoju.com/zh-cn/calculators/cycle-time/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=zh-cn) | 比较冷却与螺杆回料并行或串行的节拍 |
+| C07 | [原料采购量](https://sujiaomoju.com/zh-cn/calculators/resin-consumption/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=zh-cn) | 计算整模次数、水口和清机料 |
+| C08 | [两份报价比较](https://sujiaomoju.com/zh-cn/calculators/quote-comparison/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=zh-cn) | 在共同报价有效范围内计算盈亏平衡点 |
 
 ## 代码示例
 

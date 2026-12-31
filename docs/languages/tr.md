@@ -1,12 +1,12 @@
 # Plastik enjeksiyon hesaplama araçları
 
-[SuJiao Mold](https://sujiaomoju.com/tr/) · [Çevrimiçi araçlar](https://sujiaomoju.com/tr/calculators/) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
+[SuJiao Mold](https://sujiaomoju.com/tr/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=tr) · [Çevrimiçi araçlar](https://sujiaomoju.com/tr/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=tr) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
 Sekiz JavaScript aracıyla parça ağırlığını, çekme oranını, kalıp kapama kuvvetini, çevrim süresini, reçine tüketimini, parça ve kalıp maliyetlerini hesaplayabilir, teklifleri karşılaştırabilirsiniz. İngilizce demo çevrimdışı çalışır.
 
 > Bağımsız mühendislik incelemesi henüz tamamlanmadı. Teklif vermeden veya üretime başlamadan önce sonuçları doğrulayın.
 
-## [C03 · Çekme hesabı](https://sujiaomoju.com/tr/calculators/mold-shrinkage/)
+## [C03 · Çekme hesabı](https://sujiaomoju.com/tr/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=tr)
 
 Kalıp boşluğu ölçüsüne göre doğrusal çekme %1 ise 99 mm hedef parça ölçüsü için hesaplanan kalıp boşluğu ölçüsü 100 mm olur.
 

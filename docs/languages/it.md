@@ -1,12 +1,12 @@
 # Calcolatori per lo stampaggio a iniezione di materie plastiche
 
-[SuJiao Mold](https://sujiaomoju.com/it/) · [Calcolatori online](https://sujiaomoju.com/it/calculators/) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
+[SuJiao Mold](https://sujiaomoju.com/it/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=it) · [Calcolatori online](https://sujiaomoju.com/it/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=it) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
 Otto strumenti JavaScript per stimare peso del pezzo, ritiro, forza di chiusura, tempo ciclo, consumo di resina e costi del pezzo e dello stampo, oltre a confrontare i preventivi. La demo in inglese funziona offline.
 
 > La verifica tecnica indipendente è ancora in corso di definizione. Controlla i risultati prima di preparare un preventivo o avviare la produzione.
 
-## [C03 · Calcolo del ritiro](https://sujiaomoju.com/it/calculators/mold-shrinkage/)
+## [C03 · Calcolo del ritiro](https://sujiaomoju.com/it/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=it)
 
 Per un pezzo da 99 mm, con un ritiro lineare dell’1% riferito alla dimensione della cavità, il modello restituisce una quota della cavità di 100 mm.
 

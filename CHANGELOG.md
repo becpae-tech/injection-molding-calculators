@@ -1,5 +1,11 @@
 # Changes
 
+## 0.3.1
+
+- Added a downloadable offline demo, project badges and three ways to review the library.
+- Added language-specific referral links to the website and a reproducible shrinkage check.
+- No change to formula revision 1.0.0. All eight models still await independent engineering review.
+
 ## 0.3.0
 
 - Added quick starts in 11 languages alongside the English and Simplified Chinese guides. Each links to the corresponding SuJiao Mold site and calculators.

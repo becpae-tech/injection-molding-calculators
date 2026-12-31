@@ -2,7 +2,13 @@
 
 # Injection molding calculators
 
-**[SuJiao Mold](https://sujiaomoju.com/)** · [Online calculators](https://sujiaomoju.com/calculators/) · [Try mold shrinkage](https://sujiaomoju.com/calculators/mold-shrinkage/)
+[![Release](https://img.shields.io/github/v/release/becpae-tech/injection-molding-calculators?color=0865c4)](https://github.com/becpae-tech/injection-molding-calculators/releases) [![Regression tests](https://github.com/becpae-tech/injection-molding-calculators/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/becpae-tech/injection-molding-calculators/actions/workflows/test.yml) [![License](https://img.shields.io/badge/license-Apache--2.0-155a91)](LICENSE) [![Language guides](https://img.shields.io/badge/guides-13_languages-107867)](https://github.com/becpae-tech/injection-molding-calculators/tree/main/docs/languages) [![Stars](https://img.shields.io/github/stars/becpae-tech/injection-molding-calculators?style=flat)](https://github.com/becpae-tech/injection-molding-calculators/stargazers)
+
+**Open-source engineering calculators for injection molding professionals.**
+
+[Download the offline demo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.3.1/demo.html) · [Check a formula](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [Share a cycle study](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [Improve a translation](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
+
+**[SuJiao Mold](https://sujiaomoju.com/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en)** · [Online calculators](https://sujiaomoju.com/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en) · [Try mold shrinkage](https://sujiaomoju.com/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en)
 
 Eight free, open-source tools for injection molding engineers, mold makers and buyers. Estimate part weight, shrinkage, clamping force, cycle time, resin use and tooling and part costs. Compare two quotes at the same order volume.
 
@@ -53,14 +59,14 @@ Open the generated **demo.html** in a browser. You can move this file to an offl
 
 | ID | Online calculator | What you can do with the library |
 |---|---|---|
-| C01 | [Part cost](https://sujiaomoju.com/calculators/injection-molding-cost/?utm_source=github&utm_medium=referral&utm_campaign=readme) | Separate unit allocation from first-order cash |
-| C02 | [Part weight](https://sujiaomoju.com/calculators/part-weight/?utm_source=github&utm_medium=referral&utm_campaign=readme) | Convert net volume and density to mass |
-| C03 | [Mold shrinkage](https://sujiaomoju.com/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=readme) | Find the cavity size or measure linear shrinkage |
-| C04 | [Clamping force](https://sujiaomoju.com/calculators/clamping-force/?utm_source=github&utm_medium=referral&utm_campaign=readme) | Combine projected area and cavity pressure |
-| C05 | [Mold cost](https://sujiaomoju.com/calculators/mold-cost/?utm_source=github&utm_medium=referral&utm_campaign=readme) | Budget purchased items, work hours and reserve |
-| C06 | [Cycle time](https://sujiaomoju.com/calculators/cycle-time/?utm_source=github&utm_medium=referral&utm_campaign=readme) | Compare concurrent and sequential recovery |
-| C07 | [Resin consumption](https://sujiaomoju.com/calculators/resin-consumption/?utm_source=github&utm_medium=referral&utm_campaign=readme) | Estimate shot count, runner mass and purge |
-| C08 | [Quote comparison](https://sujiaomoju.com/calculators/quote-comparison/?utm_source=github&utm_medium=referral&utm_campaign=readme) | Find the break-even quantity in a common price tier |
+| C01 | [Part cost](https://sujiaomoju.com/calculators/injection-molding-cost/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=en) | Separate unit allocation from first-order cash |
+| C02 | [Part weight](https://sujiaomoju.com/calculators/part-weight/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=en) | Convert net volume and density to mass |
+| C03 | [Mold shrinkage](https://sujiaomoju.com/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=en) | Find the cavity size or measure linear shrinkage |
+| C04 | [Clamping force](https://sujiaomoju.com/calculators/clamping-force/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=en) | Combine projected area and cavity pressure |
+| C05 | [Mold cost](https://sujiaomoju.com/calculators/mold-cost/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=en) | Budget purchased items, work hours and reserve |
+| C06 | [Cycle time](https://sujiaomoju.com/calculators/cycle-time/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=en) | Compare concurrent and sequential recovery |
+| C07 | [Resin consumption](https://sujiaomoju.com/calculators/resin-consumption/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=en) | Estimate shot count, runner mass and purge |
+| C08 | [Quote comparison](https://sujiaomoju.com/calculators/quote-comparison/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=en) | Find the break-even quantity in a common price tier |
 
 ## Use the module
 

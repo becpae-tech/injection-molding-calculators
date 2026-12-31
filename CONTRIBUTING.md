@@ -7,6 +7,12 @@ You can help without writing code. Open a calculation review issue in your prefe
 3. Describe assumptions that could explain the difference. For shrinkage, include direction and conditioning. For cycle time, give actual timestamps and overlaps.
 4. Provide only data you may publish. Omit identifying details, drawings, prices under NDA, customer orders, passwords and proprietary data sheets.
 
+## First contributions
+
+- [Check linear shrinkage by hand](https://github.com/becpae-tech/injection-molding-calculators/issues/1)
+- [Compare a recorded cycle with C06](https://github.com/becpae-tech/injection-molding-calculators/issues/2)
+- [Review a technical term in any language](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
+
 ## Code changes
 
 Use Node.js 22 or newer. Work on a branch. Add a regression test to `tests/calculators.test.mjs`; keep the 48 baseline vectors stable for comparison. Update the formula reference and changelog for changed behavior. Run:
