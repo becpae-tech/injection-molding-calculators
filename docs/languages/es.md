@@ -20,7 +20,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.5.2/demo.html) · [C01–C08](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.6.0/demo.html) · [C01–C08](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Cómo colaborar](../../CONTRIBUTING.md)
 

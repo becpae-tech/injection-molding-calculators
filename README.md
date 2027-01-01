@@ -8,7 +8,7 @@
 
 **Open-source engineering calculators for injection molding professionals.**
 
-[Download the offline demo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.5.2/demo.html) · [Check a formula](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [Share a cycle study](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [Improve a translation](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
+[Download the offline demo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.6.0/demo.html) · [Check a formula](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [Share a cycle study](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [Improve a translation](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
 
 **[SuJiao Mold](https://sujiaomoju.com/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en)** · [Online calculators](https://sujiaomoju.com/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en) · [Try mold shrinkage](https://sujiaomoju.com/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en)
 
@@ -25,6 +25,20 @@ How much machine time could you save on an order for 1,000 housings? In this exa
 Run the JavaScript library offline in a browser or Node.js without an account or third-party dependencies.
 
 > **Independent engineering review pending.** The examples use synthetic inputs. Tests check software behavior. Verify material data and operating conditions before quoting, machining or production.
+
+## Install the JavaScript and TypeScript SDK
+
+```sh
+npm install https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.6.0/injection-molding-calculators-0.6.0.tgz
+```
+
+```js
+import { cycleTime } from "injection-molding-calculators"
+const run = cycleTime({ mode: "measured", n: 2, t: 30 })
+if (run.valid) console.log(run.results.hour) // 240
+```
+
+[SDK · JavaScript / TypeScript](https://github.com/becpae-tech/injection-molding-calculators/blob/v0.6.0/docs/sdk.md) · Node.js 22+ · ESM · GitHub Releases
 
 ## The last five seconds of a two-cavity cycle
 

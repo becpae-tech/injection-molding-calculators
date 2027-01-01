@@ -8,7 +8,7 @@
 
 [在线试算](https://becpae-tech.github.io/injection-molding-calculators/?lang=zh-cn) · [生成嵌入代码](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=zh-cn) · [接入说明](docs/widgets.md)
 
-[下载离线演示](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.5.2/demo.html) · [公式复核](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [提供周期案例](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [纠正术语](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
+[下载离线演示](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.6.0/demo.html) · [公式复核](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [提供周期案例](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [纠正术语](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
 
 **[塑胶模具网](https://sujiaomoju.com/zh-cn/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=zh-cn)** · [在线计算器](https://sujiaomoju.com/zh-cn/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=zh-cn) · [试算模具缩水率](https://sujiaomoju.com/zh-cn/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=zh-cn)
 
@@ -25,6 +25,20 @@
 8 款基础工具都可以在浏览器或 Node.js 中离线运行，无需第三方依赖或账号。
 
 > **独立工程复核待完成。** 案例采用合成数据。测试用于核对程序行为。报价、加工或量产前，请按实际材料和工艺复核。
+
+## 安装 JavaScript 和 TypeScript 开发包
+
+```sh
+npm install https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.6.0/injection-molding-calculators-0.6.0.tgz
+```
+
+```js
+import { cycleTime } from "injection-molding-calculators"
+const run = cycleTime({ mode: "measured", n: 2, t: 30 })
+if (run.valid) console.log(run.results.hour) // 240
+```
+
+[SDK · JavaScript / TypeScript](https://github.com/becpae-tech/injection-molding-calculators/blob/v0.6.0/docs/sdk.md) · Node.js 22+ · ESM · GitHub Releases
 
 ## 一模两穴的最后 5 秒
 

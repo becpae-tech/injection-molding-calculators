@@ -1,5 +1,9 @@
 # Changes
 
+## 0.6.0
+
+Install the versioned GitHub tarball with npm. Eight named ESM functions and TypeScript declarations now accompany the existing calculate API. Formula revision stays at 1.0.0.
+
 ## 0.5.2
 
 Use direct localized SuJiao Mold links in the demo, widget and guides. Cover all eight calculator destinations across 13 languages. No changes to engineering formulas.
