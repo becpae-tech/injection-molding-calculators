@@ -48,8 +48,7 @@ jobs:
           node-version: 22
       - name: Compare JS reference data and test the installed wheel
         run: |
-          node python/tests/compare.mjs
-          git diff --exit-code -- python/tests/expected.json
+          node python/tests/compare.mjs --check
           python -m pip wheel --no-deps -w artifacts ./python
           python -m pip install --no-index artifacts/*.whl
           python -I -m unittest discover -s python/tests
