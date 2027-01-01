@@ -1,121 +1,76 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Run eight open-source calculators for injection molding cost, weight, shrinkage, clamping, cycle time, resin and quotes. No sign-in required.">
 <title>Injection molding calculators · SuJiao Mold</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f2f5f9;color:#122942;font:16px/1.45 system-ui,sans-serif}
-main,header div{width:min(1120px,94%);margin:auto}
-header{background:#112b44;color:white;border-bottom:4px solid #ee9127}
-header div,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header div{padding:17px 0;font-size:20px;letter-spacing:-.4px}
-small{font-size:13px;font-weight:500}
-h1{letter-spacing:-1px;font-size:clamp(24px,4vw,36px);line-height:1.15;margin:30px 0 20px}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-button,input{font:inherit;color:inherit;border:1px solid #bccadc;border-radius:7px;background:white;padding:10px;min-width:0}
-button{cursor:pointer;font-size:15px;font-weight:600}
-nav button{text-align:left}
-nav small{color:#47637d;margin-right:10px;font:13px monospace}
-button[aria-pressed=true],button:hover{background:#0856b4;color:white;border-color:#0856b4}
-button:is([aria-pressed=true],:hover) small{color:white}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 12px}
-section{background:white;border:1px solid #d3dfeb;border-radius:13px;padding:clamp(15px,2.3vw,28px);min-width:0}
+:root{--bg:#f3f6fa;--card:#fff;--ink:#102844;--sub:#47607a;--rule:#cfdaea;--accent:#075ab9;--on:#fff;--error:#ae3218}
+:root[data-dark]{color-scheme:dark;--bg:#071725;--card:#122940;--ink:#f1f6ff;--sub:#b4cbe1;--rule:#37516b;--accent:#77b8ff;--on:#081b30;--error:#ffaf92}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.42 system-ui,sans-serif;overflow-wrap:anywhere}
+header{background:#0c2138;color:white}
+main,.wrap{width:min(1160px,94%);margin:auto}
+.wrap,.row,.line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.wrap{padding:14px 0}
+#brand{display:flex;align-items:center;font-size:21px;gap:9px}
+#brand:before{content:"";width:36px;height:30px;background:linear-gradient(#75bfff 50%,white 50% 74%,#ff8a32 74%);clip-path:polygon(50% 0,100% 22%,50% 45%,0 22%,0 48%,14% 41%,50% 57%,86% 41%,100% 48%,50% 71%,0 48%,0 74%,14% 67%,50% 83%,86% 67%,100% 74%,50% 100%,0 74%,0 22%)}
+h1{font-size:clamp(26px,3.5vw,41px);line-height:1.16;letter-spacing:-.025em;margin:30px 0 20px}
 h2{font-size:20px;margin:0}
-#fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
-label{display:flex;flex-direction:column;justify-content:space-between;font-size:14px;font-weight:600;gap:6px}
+button,input,select,textarea{font:inherit;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink);padding:10px;min-width:0;max-width:100%}
+button,select{cursor:pointer;font-size:14px;font-weight:600;min-height:44px}
+button:hover,a:hover{filter:brightness(.85)}
+:focus-visible{outline:3px solid #f19335;outline-offset:2px}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+nav button{text-align:start;display:flex;gap:10px;align-items:center}
+small{font:13px monospace;opacity:.84}
+button[aria-pressed=true],.primary{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0}
+section{padding:clamp(14px,2vw,24px);background:var(--card);border:1px solid var(--rule);border-radius:14px;min-width:0}
+#fields,.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+label{display:flex;flex-direction:column;justify-content:space-between;gap:5px;font-size:14px;font-weight:600}
 input{font-size:16px;width:100%;font-variant-numeric:tabular-nums}
-input[type=checkbox]{width:22px;height:22px}
-input[aria-invalid=true]{border-color:#b33515}
-.line{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #e5ebf2}
-.line b{font-variant-numeric:tabular-nums;color:#0754ac;overflow-wrap:anywhere}
-.line:first-child{background:#ebf4ff;border:none;margin-top:16px;border-radius:8px;padding:16px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
+input[aria-invalid=true]{border-color:var(--error)}
+#method{white-space:pre-line}#error{color:var(--error)}
+.line{padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.line b{font-variant-numeric:tabular-nums;color:var(--accent)}
+.line:first-child{border:0;margin-top:14px;border-radius:9px;background:color-mix(in srgb,var(--accent) 9%,var(--card));padding:14px}
 .line:first-child b{font-size:24px}
-.note{color:#4a6176;font-size:14px}
-a{color:#0754ac;font-weight:600}
-footer{padding-bottom:30px}
-#errors{color:#9f321a}
-@media(max-width:760px){nav{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}nav button{font-size:14px;padding:10px 7px}nav small{display:block}}
+.note,#method{font-size:14px;color:var(--sub)}
+a{color:var(--accent);font-weight:650;text-decoration:none}
+footer{padding-bottom:24px}
+#study{margin-top:16px;border-radius:10px;color:white;padding:15px;background:#102b47}
+#study svg{display:block;width:100%;max-height:150px}
+#study button{min-height:36px;padding:5px 10px}
+#study p{font-size:14px;margin:5px 0}
+[hidden]{display:none!important}
+@media(max-width:800px){nav{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}nav button{display:block;padding:9px}nav small{display:block}}
+@media(max-width:440px){#fields,.options{grid-template-columns:1fr 1fr;gap:10px}.wrap{gap:8px}#brand{font-size:17px}#language{max-width:46%}}
 </style>
-<header><div><strong>SuJiao Mold</strong><small>OFFLINE DEMO &nbsp; / &nbsp; METRIC &nbsp; / &nbsp; USD</small></div></header>
+</head>
+<body>
+<header><div class="wrap"><strong id="brand"></strong><select id="language"></select></div></header>
 <main>
-<h1>Injection molding calculators</h1>
-<nav aria-label="Choose a calculation"></nav>
+<h1></h1>
+<nav></nav>
 <div class="grid">
-<section><div class="row"><h2 id="name"></h2><button id="reset">Reset example</button></div>
-<div id="fields"></div><p id="errors" role="alert"></p>
-<p class="note" id="limits"></p>
-<a id="online" target="_blank" rel="noopener noreferrer">Open the online calculator ↗</a></section>
-<section><h2>Estimate</h2><div role="status" id="results"></div><p id="warnings"></p><h2>Method</h2><p id="formula"></p></section>
+<section><div class="row"><h2 id="name"></h2><button id="reset"></button></div>
+<div id="fields"></div><p id="error" role="alert"></p>
+<div class="row"><a id="online" target="_blank" rel="noopener noreferrer"></a><small>SI · USD</small></div></section>
+<section><h2 id="estimate"></h2><div role="status" id="results"></div>
+<div id="study" hidden><svg viewBox="0 0 350 132" aria-hidden="true"></svg>
+<div class="row"><p></p><button></button></div></div>
+<p id="warnings"></p><h2 id="formula"></h2><p id="method"></p></section>
 </div>
-<footer class="note">Independent engineering review is pending. Verify inputs and results before quoting, cutting steel or running a press. Inputs stay in this browser.</footer>
+<footer class="note"><p id="limits"></p><a href="https://github.com/becpae-tech/injection-molding-calculators" target="_blank" rel="noopener noreferrer">GitHub ↗</a> · Apache-2.0 · v<!--VERSION--></footer>
 </main>
 <script>
 'use strict'
 /* ENGINE */
-const get = id => document.getElementById(id)
-const names = {C02:'Part weight', C03:'Shrinkage', C04:'Clamp force', C06:'Cycle time',
-  C07:'Resin use', C05:'Mold cost', C01:'Part cost', C08:'Quote comparison'}
-const focusResult = {C01:'unit',C05:'total',C07:'kg',C08:'delta'}
-let current
-function render() {
-  const x = {...specs[current][5]}
-  const inputs = [...get('fields').querySelectorAll('input')]
-  for (const field of inputs) {
-    if (field.value==='') delete x[field.name]
-    else x[field.name]=field.type==='checkbox'?field.checked:field.value
-  }
-  if(current==='C05') x.jobs=[[x.hours0,x.fee0]]
-  if(current==='C08') {x.A=[x.af,x.av];x.B=[x.bf,x.bv]}
-  const a=calculate(current, VERSION, x)
-  for(const field of inputs) field.setAttribute('aria-invalid',String(Object.hasOwn(a.errors,field.name)))
-  get('errors').textContent=[...new Set(Object.values(a.errors))].join(' ')
-  get('results').replaceChildren()
-  get('warnings').textContent=a.valid?a.warnings.join(' '):'Check the inputs to update this estimate.'
-  if(!a.valid)return
-  const first=focusResult[current]
-  for(const item of a.steps.sort((a,b)=>Number(b.k===first)-Number(a.k===first))){
-    const line=document.createElement('div')
-    line.className='line'
-    const value=document.createElement('b')
-    value.textContent=(item.k==='hour'?Number(item.text).toFixed(2):item.text)+' '+item.unit
-    line.append(item.label,value)
-    get('results').append(line)
-  }
-}
-function choose(id){
-  current=id
-  for(const b of document.querySelectorAll('nav button')) b.setAttribute('aria-pressed',String(id===b.value))
-  const [slug,,formula,limits,,preset]=specs[id]
-  get('online').href='https://sujiaomoju.com/calculators/'+slug+'/?utm_source=github&utm_medium=referral&utm_campaign=offline_demo'
-  get('name').textContent=names[id]
-  get('formula').textContent=formula
-  get('limits').textContent=limits
-  get('fields').replaceChildren()
-  const initial=expand(id,preset)
-  const list=fields(id,initial)
-  if(id==='C06')list.push(['overlap','Simultaneous recovery',''])
-  for(const [key,label,unit] of list){
-    const wrapper=document.createElement('label')
-    const input=document.createElement('input')
-    input.name=key
-    if(key==='overlap'){input.type='checkbox';input.checked=initial[key]}
-    else{input.inputMode='decimal';input.value=initial[key]??''}
-    wrapper.append(label+(unit?' ('+unit+')':''),input)
-    get('fields').append(wrapper)
-  }
-  render()
-}
-for(const [id,title] of Object.entries(names)){
-  const b=document.createElement('button')
-  const tag=document.createElement('small')
-  b.value=id;tag.textContent=id
-  b.append(tag,title)
-  b.onclick=()=>choose(id)
-  document.querySelector('nav').append(b)
-}
-get('fields').oninput=render
-get('reset').onclick=()=>choose(current)
-choose('C02')
+const translations = /* LANGUAGES */
+/* APP */
 </script>
+</body>
 </html>

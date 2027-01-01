@@ -1,0 +1,172 @@
+const get=id=>document.getElementById(id)
+const params=new URLSearchParams(location.search)
+const langs={'en':'English','zh-cn':'简体中文',de:'Deutsch',es:'Español',fr:'Français','pt-br':'Português (Brasil)',ja:'日本語',it:'Italiano',tr:'Türkçe',ko:'한국어',ru:'Русский',ar:'العربية',vi:'Tiếng Việt'}
+const titles={C01:'cost',C02:'weight',C03:'shrink',C04:'force',C05:'mold',C06:'cycle',C07:'resin',C08:'quotes'}
+const common={q:'count',n:'count',w:'w',r:'runner',b:'reject',z:'purge'}
+const keys={
+ C01:{...common,t:'duration',price:'price',rate:'machineRate',setup:'setup',post:'finish',mold:'investment',life:'lifetime'},
+ C02:{v:'volume',d:'density',d2:'high'}, C03:{x:'target',s:'rate',s2:'high'},
+ C04:{a:'area',n:'n',r:'runnerArea',p:'pressure',k:'margin'},
+ C05:{steel:'steel',parts:'parts',trial:'trial',other:'other',reserve:'reserve',hours0:'hours',fee0:'fee'},
+ C06:{f:'fill',h:'hold',c:'cool',u:'recover',o:'open',n:'count',overlap:'parallel'}, C07:common,
+ C08:{q:'count',af:'fixed',av:'per',bf:'fixed',bv:'per',min:'min',max:'max'}
+}
+const resultKeys={unit:'cost',g:'weight',oz:'weight',volume:'volume',high:'high',highOz:'high',mm:'cavity',kn:'force',area:'runnerArea',base:'base',tf:'force',short:'force',sec:'duration',hour:'output',kg:'resin',shot:'shot',cycles:'cycles',made:'total',good:'good',surplus:'surplus',runner:'runner',purge:'purge',hours:'machineHours',resin:'resinCost',machine:'machine',setup:'setup',finish:'finish',batch:'subtotal',net:'net',allocation:'alloc',amortized:'total',cash:'cash',steel:'steel',parts:'parts',trial:'trial',other:'other',job0:'hours',subtotal:'subtotal',contingency:'reserve',total:'investment',totalA:'total',totalB:'total',cross:'cross'}
+const focusResult={C01:'unit',C05:'total',C07:'kg',C08:'delta'}
+let lang=Object.hasOwn(langs,params.get('lang'))?params.get('lang'):'en'
+let current=Object.hasOwn(titles,params.get('tool'))?params.get('tool'):'C02'
+const drafts={}
+let t, fmt
+function normalize(v){
+ return v.trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[٫,]/g,'.')
+}
+function unit(u){
+ return ({'cash':'USD','/kg':'USD/kg','/h':'USD/h','/part':'USD/'+t.part,'USD/part':'USD/'+t.part,'parts/h':t.part+'/h',parts:t.part})[u]??u
+}
+function title(k){
+ if(k==='q')return t.order
+ if(current==='C08'&&['af','av','bf','bv'].includes(k))return k[0].toUpperCase()+' · '+t[keys[current][k]]
+ return t[keys[current][k]]
+}
+function label(k,x){
+ if(k==='area')return t.projected
+ if(k==='runner')return t.totalRunner
+ if(k==='job0')return t.hours+' × '+t.fee
+ if(k==='delta')return 'B − A'
+ if(k==='first')return t.lower+' · '+(+x.av>+x.bv?'B':'A')+' (≥)'
+ if(k==='totalA'||k==='totalB')return k.at(-1)+' · '+t.total
+ return t[resultKeys[k]]
+}
+function describe(x){
+ const math={
+  C01:t.subtotal+' ÷ '+t.order+' + '+t.investment+' ÷ '+t.lifetime,
+  C02:t.volume+' × '+t.density,
+  C03:t.target+' ÷ (1 − '+t.rate+' / 100)',
+  C04:'('+t.area+' × '+t.n+' + '+t.runnerArea+') × '+t.pressure+' × '+t.margin+' / 1000',
+  C05:t.subtotal+' × (1 + '+t.reserve+' / 100)',
+  C06:t.fill+' + '+t.hold+' + '+(x.overlap?'max('+t.cool+', '+t.recover+')':t.cool+' + '+t.recover)+' + '+t.open,
+  C07:t.cycles+' × '+t.shot+' / 1000 + '+t.purge,
+  C08:t.fixed+' + '+t.order+' × '+t.per
+ }
+ get('method').textContent=math[current]+'\n'+t['limits'+current.at(-1)]
+}
+function render(){
+ const x={...drafts[current]}
+ for(const k of Object.keys(keys[current]))if(typeof x[k]==='string')x[k]=normalize(x[k])
+ if(current==='C05') x.jobs=[[x.hours0,x.fee0]]
+ if(current==='C08'){x.A=[x.af,x.av];x.B=[x.bf,x.bv]}
+ const a=calculate(current,VERSION,x)
+ describe(x)
+ for(const el of get('fields').querySelectorAll('input')) el.setAttribute('aria-invalid',String(Object.hasOwn(a.errors,el.name)))
+ const errors=Object.entries(a.errors).filter(([k])=>k!=='jobs').map(([k,v])=>{
+  const reason=k==='life'&&v.startsWith('Planned')?t.life:v.startsWith('Outside')?t.validity:v.startsWith('Enter the upper')?t.maxlow:v.includes('whole')?t.positiveCount+' (1 … 10⁹)':v.includes('multiplier')?'≥ 1':v.includes('above zero')?'> 0':v.includes('100%')?'0 ≤ % < 100':v.includes('non-negative')?'0 ≤ x < 10¹²':t.error
+  return title(k)+' · '+reason
+ })
+ get('error').textContent=errors.join(' / ')
+ get('results').replaceChildren()
+ get('warnings').textContent=''
+ showStudy(a.valid && current==='C06'?x:null)
+ if(!a.valid)return
+ if(current==='C08'){
+  const d=a.results.delta
+  get('warnings').textContent=(d===0?t.same:t.lower+' · '+(d>0?'A':'B'))+(a.results.cross===null?' · '+t.noCross:'')
+ }
+ const first=focusResult[current]
+ for(const item of a.steps.sort((a,b)=>Number(b.k===first)-Number(a.k===first))){
+  const row=document.createElement('div'), value=document.createElement('b')
+  row.className='line';value.dir='ltr'
+  const num=Number(item.text)
+  const display=item.k==='hour'&&num>=.01?fmt.format(+num.toFixed(2)):fmt.format(num)
+  value.textContent=display+' '+unit(item.unit)
+  row.append(label(item.k,x),value);get('results').append(row)
+ }
+}
+function choose(id){
+ current=id
+ for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(id===b.value))
+ const [slug,,,,,preset]=specs[id]
+ get('online').href='https://www.sujiaomoju.com/'+(lang==='en'?'':lang+'/')+'calculators/'+slug+'/?utm_source=github&utm_medium=referral&utm_campaign=calculator_demo&utm_content='+lang
+ get('name').textContent=t[titles[id]]
+ get('fields').replaceChildren()
+ const initial=drafts[id]??=expand(id,preset)
+ const list=fields(id,initial)
+ if(id==='C06')list.push(['overlap','',''])
+ for(const [key,,u] of list){
+  const wrapper=document.createElement('label'),input=document.createElement('input')
+  input.name=key;input.dir='ltr'
+  if(key==='overlap'){input.type='checkbox';input.checked=initial[key]}
+  else{input.inputMode='decimal';input.value=initial[key]??''}
+  input.oninput=()=>{initial[key]=key==='overlap'?input.checked:input.value;render()}
+  wrapper.append(title(key)+(u?' ('+unit(u)+')':''),input)
+  get('fields').append(wrapper)
+ }
+ render()
+}
+function translate(){
+ t=translations[lang]
+ document.documentElement.lang=lang
+ document.documentElement.dir=lang==='ar'?'rtl':'ltr'
+ fmt=new Intl.NumberFormat(lang,{maximumSignificantDigits:14})
+ get('brand').textContent=lang==='zh-cn'?'塑胶模具网':'SuJiao Mold'
+ get('language').value=lang;get('language').setAttribute('aria-label',t.language)
+ document.title=t.title+' · '+get('brand').textContent
+ document.querySelector('h1').textContent=t.title
+ get('reset').textContent=t.reset
+ get('online').textContent=t.site+' ↗'
+ get('estimate').textContent=t.result
+ get('formula').textContent=t.method
+ get('limits').textContent=t.warning
+ const nav=document.querySelector('nav')
+ nav.replaceChildren();nav.setAttribute('aria-label',t.tools)
+ for(const [id,key] of Object.entries(titles)){
+  const b=document.createElement('button'),tag=document.createElement('small')
+  b.value=id;tag.textContent=id;b.append(tag,t[key]);b.onclick=()=>choose(id);nav.append(b)
+ }
+ choose(current)
+}
+const study=get('study'), motion=matchMedia('(prefers-reduced-motion: reduce)')
+let frame,playing=!motion.matches,clock=0,last,stages
+const play=study.querySelector('button')
+play.onclick=()=>{playing=!playing;last=0;paint(performance.now())}
+motion.onchange=()=>{playing=!motion.matches;last=0;paint(performance.now())}
+function showStudy(x){
+ cancelAnimationFrame(frame)
+ study.hidden=!x
+ if(!x)return
+ stages=[['fill',+x.f],['hold',+x.h],['cool',+x.c],['recover',x.overlap?Math.max(0,x.u-x.c):+x.u],['open',+x.o]].filter(s=>s[1]>0)
+ clock=0;last=0;paint(performance.now())
+}
+function paint(now){
+ cancelAnimationFrame(frame)
+ if(study.hidden)return
+ const total=stages.reduce((a,s)=>a+s[1],0)
+ clock=(clock+(last&&playing?Math.min(100,now-last)/8000:0))%1
+ last=now
+ let passed=clock*total,offset=0,bars='',stage=null,progress=0
+ const colors={fill:'#ff9449',hold:'#bc9dff',cool:'#52c1ff',recover:'#91a8bb',open:'#34cfb5'}
+ for(const [name,s] of stages){
+  bars+='<rect x="'+offset*350+'" y="115" width="'+s/total*350+'" height="10" fill="'+colors[name]+'"/>'
+  offset+=s/total
+  if(!stage&&passed<s){stage=name;progress=passed/s}
+  passed-=s
+ }
+ stage??=stages.at(-1)[0]
+ const gap=stage==='open'?Math.min(1,progress*4,(1-progress)*4)*100:0
+ const fall=stage==='open'?Math.max(0,Math.min(1,(progress-.39)*4)):0
+ const molten=stage==='fill'?progress:1
+ const plastic=stage==='cool'?'hsl('+(25+177*progress)+' 88% 61%)':stage==='open'||stage==='recover'?'#50bfff':'#ff8628'
+ study.querySelector('svg').innerHTML=`<defs><linearGradient id="steel"><stop stop-color="#7799bf"/><stop offset=".5" stop-color="#e3effa"/><stop offset="1" stop-color="#88a7c8"/></linearGradient></defs>
+ <path d="M20 23H330M20 86H330" stroke="#6284a4" stroke-width="6"/>
+ <g fill="url(#steel)"><rect x="70" y="10" width="46" height="90" rx="4"/><rect x="${134+gap}" y="10" width="55" height="90" rx="4"/><path d="M22 45h38l10 6v6l-10 6H22z"/></g>
+ <path d="M68 54h48" stroke="${plastic}" stroke-width="5"/>
+ <path d="M94 23v63M${159+gap} 23v63" stroke="#2786ba" stroke-width="6" stroke-dasharray="4 4"/>
+ <rect x="${116+gap*(1-fall*.46)}" y="${54-35*molten+fall*fall*110}" width="18" height="${70*molten}" rx="3" fill="${plastic}" opacity="${1-fall}"/>
+ ${bars}<path stroke="white" stroke-width="3" d="M${350*clock} 110v20"/>`
+ study.querySelector('p').textContent=t[stage]+' · '+fmt.format(+((clock*total).toPrecision(3)))+' / '+fmt.format(total)+' s'
+ play.textContent=playing?t.pause:t.play
+ if(playing)frame=requestAnimationFrame(paint)
+}
+for(const [code,name] of Object.entries(langs))get('language').add(new Option(name,code))
+get('language').onchange=e=>{lang=e.target.value;translate()}
+get('reset').onclick=()=>{delete drafts[current];choose(current)}
+translate()

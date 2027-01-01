@@ -1,5 +1,11 @@
 # Changes
 
+## 0.5.0
+
+- Added 13 languages, right-to-left Arabic, localized validation and retained form values across language changes.
+- Added cycle playback with overlapping or sequential recovery and a reproducible GitHub Pages build.
+- Kept all eight calculation models unchanged.
+
 ## 0.3.1
 
 - Added a downloadable offline demo, project badges and three ways to review the library.

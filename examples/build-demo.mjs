@@ -1,7 +1,11 @@
-import {readFile, writeFile} from 'node:fs/promises'
+import {readFile, writeFile, mkdir} from 'node:fs/promises'
 const file = name => new URL(name, import.meta.url)
-const [core, html] = await Promise.all(['../src/tool-core.js','demo.template.html']
-  .map(name => readFile(file(name), 'utf8')))
-if (/<\/script/i.test(core)) throw new Error('Unexpected end tag in source')
-await writeFile(file('../demo.html'), html.replace('/* ENGINE */', () => core.replace(/^export /gm, '')))
-console.log('Open demo.html in a browser. All calculations run locally.')
+const [core, html, ui, app, pkg] = await Promise.all(['../src/tool-core.js','demo.template.html','ui.json','app.js','../package.json'].map(name => readFile(file(name),'utf8')))
+if (/<\/script/i.test(core + app)) throw new Error('Unexpected end tag')
+const bundle = html.replace('<!--VERSION-->',JSON.parse(pkg).version)
+  .replace('/* ENGINE */', () => core.replace(/^export /gm, ''))
+  .replace('/* LANGUAGES */', () => JSON.stringify(JSON.parse(ui)).replaceAll('<','\\u003c'))
+  .replace('/* APP */', () => app)
+await mkdir(file('../public/'),{recursive:true})
+for(const name of ['../demo.html','../public/index.html']) await writeFile(file(name),bundle)
+console.log('Built offline demo and public/index.html')

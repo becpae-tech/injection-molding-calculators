@@ -6,7 +6,7 @@
 
 **打造面向全球注塑行业的开源工程计算工具库。**
 
-[下载离线演示](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.3.1/demo.html) · [公式复核](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [提供周期案例](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [纠正术语](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
+[下载离线演示](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.5.0/demo.html) · [公式复核](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [提供周期案例](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [纠正术语](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
 
 **[塑胶模具网](https://sujiaomoju.com/zh-cn/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=zh-cn)** · [在线计算器](https://sujiaomoju.com/zh-cn/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=zh-cn) · [试算模具缩水率](https://sujiaomoju.com/zh-cn/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=zh-cn)
 
@@ -14,7 +14,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Deutsch](docs/languages/de.md) · [Español](docs/languages/es.md) · [Français](docs/languages/fr.md) · [Português (Brasil)](docs/languages/pt-br.md) · [日本語](docs/languages/ja.md) · [Italiano](docs/languages/it.md) · [Türkçe](docs/languages/tr.md) · [한국어](docs/languages/ko.md) · [Русский](docs/languages/ru.md) · [العربية](docs/languages/ar.md) · [Tiếng Việt](docs/languages/vi.md)
 
-中英文说明附有完整案例。其余 11 种语言提供快速入门、可手算的示例和对应语言的官网入口。离线演示使用英文。
+中英文说明附有完整案例。其余 11 种语言提供快速入门、可手算的示例和对应语言的官网入口。8 款离线工具均支持这 13 种语言。选择 C06 可查看成型周期动画。
 
 [工程案例](docs/cases.zh-CN.md) · [公式和单位](docs/formulas.md) · [参与复核](CONTRIBUTING.md)
 
@@ -34,7 +34,7 @@
 
 ![在实际离线计算器中切换同时回料，周期从 30 秒变为 38 秒，再切回 30 秒](docs/cycle-time.gif)
 
-在 **C06 → Simultaneous recovery** 切换回料方式。保压后剩余冷却 15 秒，回料 8 秒。串行需要 23 秒，同时开始则只用 15 秒。部分重叠时应使用实测总周期。
+在 **C06 → Cooling and recovery start together** 切换回料方式。保压后剩余冷却 15 秒，回料 8 秒。串行需要 23 秒，同时开始则只用 15 秒。部分重叠时应使用实测总周期。
 
 | 案例 | 示例结果 | 复算工具 |
 |---|---|---|
@@ -55,7 +55,7 @@ node --test tests/calculators.test.mjs
 node examples/build-demo.mjs
 ```
 
-双击生成的 **demo.html** 可离线使用英文界面。下表链接可进入官网中文版，在线工具可能有更多模型或不同默认值。
+双击生成的 **demo.html** 可离线使用并切换语言。下表链接可进入官网中文版，在线工具可能有更多模型或不同默认值。
 
 | 编号 | 在线工具 | 开源版用途 |
 |---|---|---|

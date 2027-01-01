@@ -7,3 +7,4 @@ Thumbs.db
 coverage/
 demo.html
 *.zip
+/public/

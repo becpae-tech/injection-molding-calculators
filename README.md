@@ -6,7 +6,7 @@
 
 **Open-source engineering calculators for injection molding professionals.**
 
-[Download the offline demo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.3.1/demo.html) · [Check a formula](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [Share a cycle study](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [Improve a translation](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
+[Download the offline demo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.5.0/demo.html) · [Check a formula](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [Share a cycle study](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [Improve a translation](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
 
 **[SuJiao Mold](https://sujiaomoju.com/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en)** · [Online calculators](https://sujiaomoju.com/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en) · [Try mold shrinkage](https://sujiaomoju.com/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en)
 
@@ -14,7 +14,7 @@ Eight free, open-source tools for injection molding engineers, mold makers and b
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Deutsch](docs/languages/de.md) · [Español](docs/languages/es.md) · [Français](docs/languages/fr.md) · [Português (Brasil)](docs/languages/pt-br.md) · [日本語](docs/languages/ja.md) · [Italiano](docs/languages/it.md) · [Türkçe](docs/languages/tr.md) · [한국어](docs/languages/ko.md) · [Русский](docs/languages/ru.md) · [العربية](docs/languages/ar.md) · [Tiếng Việt](docs/languages/vi.md)
 
-The English and Chinese guides include worked cases. The other 11 languages have quick starts with local links and a calculation you can check by hand. The offline demo is in English.
+The English and Chinese guides include worked cases. The other 11 languages have quick starts with local links and a calculation you can check by hand. All eight calculators support all 13 languages offline. Select C06 for an animated cycle example.
 
 [Worked cases](docs/cases.md) · [Formulas and units](docs/formulas.md) · [Contribute a test case](CONTRIBUTING.md)
 
@@ -34,7 +34,7 @@ The 3D model illustrates the opening, ejection and closing sequence. Individual 
 
 ![The offline cycle calculator switches between 30 and 38 seconds as simultaneous recovery is toggled](docs/cycle-time.gif)
 
-Toggle **C06 → Simultaneous recovery** in the offline demo. After hold, 15 seconds of cooling and 8 seconds of recovery take 23 seconds in sequence or 15 seconds with a shared start. For partial overlap, use the measured cycle time.
+Toggle **C06 → Cooling and recovery start together** in the offline demo. After hold, 15 seconds of cooling and 8 seconds of recovery take 23 seconds in sequence or 15 seconds with a shared start. For partial overlap, use the measured cycle time.
 
 | Question | Example result | Tools |
 |---|---|---|
