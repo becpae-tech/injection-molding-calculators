@@ -8,7 +8,7 @@
 
 **Open-source engineering calculators for injection molding professionals.**
 
-[Download the offline demo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.5.1/demo.html) · [Check a formula](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [Share a cycle study](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [Improve a translation](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
+[Download the offline demo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.5.2/demo.html) · [Check a formula](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [Share a cycle study](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [Improve a translation](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
 
 **[SuJiao Mold](https://sujiaomoju.com/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en)** · [Online calculators](https://sujiaomoju.com/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en) · [Try mold shrinkage](https://sujiaomoju.com/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en)
 

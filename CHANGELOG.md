@@ -1,5 +1,9 @@
 # Changes
 
+## 0.5.2
+
+Use direct localized SuJiao Mold links in the demo, widget and guides. Cover all eight calculator destinations across 13 languages. No changes to engineering formulas.
+
 ## 0.5.1
 
 - Added a live iframe builder with eight tools, 13 locales, light, dark and automatic themes, optional attribution, configurable dimensions and a copy fallback.

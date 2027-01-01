@@ -1,3 +1,6 @@
+function calculatorURL(lang, slug){
+ return 'https://sujiaomoju.com/'+(lang==='en'?'':lang+'/')+'calculators/'+slug+'/?utm_source=github&utm_medium=referral&utm_campaign=calculator_demo&utm_content='+lang
+}
 const get=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
 const langs={'en':'English','zh-cn':'简体中文',de:'Deutsch',es:'Español',fr:'Français','pt-br':'Português (Brasil)',ja:'日本語',it:'Italiano',tr:'Türkçe',ko:'한국어',ru:'Русский',ar:'العربية',vi:'Tiếng Việt'}
@@ -85,7 +88,7 @@ function choose(id){
  current=id
  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(id===b.value))
  const [slug,,,,,preset]=specs[id]
- get('online').href='https://www.sujiaomoju.com/'+(lang==='en'?'':lang+'/')+'calculators/'+slug+'/?utm_source=github&utm_medium=referral&utm_campaign=calculator_demo&utm_content='+lang
+ get('online').href=calculatorURL(lang,slug)
  get('name').textContent=t[titles[id]]
  get('fields').replaceChildren()
  const initial=drafts[id]??=expand(id,preset)
