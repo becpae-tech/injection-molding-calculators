@@ -3,7 +3,7 @@
 Install the GitHub release tarball in your project. Node.js 22 or newer with ES modules is supported. TypeScript resolves the included declarations. There are no runtime dependencies, lifecycle scripts or network requests. The repository stays private to npm publishing and the tarball is public on GitHub.
 
 ```sh
-npm install https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.7.1/injection-molding-calculators-0.7.1.tgz
+npm install https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.0/injection-molding-calculators-0.8.0.tgz
 ```
 
 ```ts

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sujiao-molding"
+version = "0.8.0"
+description = "SuJiao Mold engineering estimates for injection molding"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://sujiaomoju.com/open-source/"
+Repository = "https://github.com/becpae-tech/injection-molding-calculators"
+
+[project.scripts]
+sujiao-orders = "sujiao_orders:main"
+
+[tool.setuptools]
+py-modules = ["sujiao_molding", "sujiao_orders"]

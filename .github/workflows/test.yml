@@ -30,8 +30,45 @@ jobs:
       - run: node examples/compare.mjs
       - run: node examples/build-demo.mjs
 
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Compare JS reference data and test the installed wheel
+        run: |
+          node python/tests/compare.mjs
+          git diff --exit-code -- python/tests/expected.json
+          python -m pip wheel --no-deps -w artifacts ./python
+          python -m pip install --no-index artifacts/*.whl
+          python -I -m unittest discover -s python/tests
+          python -I python/examples/batch.py
+      - name: Validate Excel and run Jupyter with the wheel
+        if: matrix.python-version == '3.12'
+        run: |
+          python -m pip install "nbclient>=0.10,<0.11" "ipykernel>=6.29,<8"
+          python -I python/tests/check_examples.py artifacts
+      - uses: actions/upload-artifact@v4
+        if: matrix.python-version == '3.12'
+        with:
+          name: verified-python
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 5
+
   release:
-    needs: test
+    needs: [test, python]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'becpae-tech/injection-molding-calculators' && startsWith(github.event.head_commit.message, 'Release v')
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -44,6 +81,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-python
+          path: artifacts
       - name: Verify release intent and prepare artifacts
         env:
           MESSAGE: ${{ github.event.head_commit.message }}
@@ -59,7 +100,10 @@ jobs:
           archive="injection-molding-calculators-$tag"
           git archive --format=zip --prefix="$archive/" -o "$archive.zip" HEAD
           package=$(npm pack --silent --ignore-scripts)
-          sha256sum "$package" demo.html "$archive.zip" > SHA256SUMS.txt
+          wheel="sujiao_molding-$version-py3-none-any.whl"
+          cp "artifacts/$wheel" artifacts/production.ipynb python/examples/{production.xlsx,orders.csv} .
+          sha256sum "$package" demo.html "$archive.zip" "$wheel" production.xlsx production.ipynb orders.csv > SHA256SUMS.txt
+          echo "WHEEL=$wheel" >> "$GITHUB_ENV"
           echo "TAG=$tag" >> "$GITHUB_ENV"
           echo "ARCHIVE=$archive.zip" >> "$GITHUB_ENV"
           echo "PACKAGE=$package" >> "$GITHUB_ENV"
@@ -73,4 +117,4 @@ jobs:
             echo "Tag already exists: $TAG"
             exit 1
           fi
-          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG · Injection molding SDK and offline calculators" --notes-file "docs/releases/$TAG.md" "$PACKAGE" demo.html "$ARCHIVE" SHA256SUMS.txt
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG · Injection molding calculators for Python, Excel and Jupyter" --notes-file "docs/releases/$TAG.md" "$PACKAGE" demo.html "$ARCHIVE" "$WHEEL" production.xlsx production.ipynb orders.csv SHA256SUMS.txt

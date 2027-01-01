@@ -1,0 +1,1055 @@
+[
+  {
+    "id": "C02",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "g": 52,
+      "oz": 1.8342460213781815,
+      "volume": 50
+    },
+    "units": {
+      "g": "g",
+      "oz": "oz",
+      "volume": "cm³"
+    }
+  },
+  {
+    "id": "C02",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "g": 52,
+      "oz": 1.8342460213781815,
+      "volume": 50,
+      "high": 54.5,
+      "highOz": 1.9224309262521324
+    },
+    "units": {
+      "g": "g",
+      "oz": "oz",
+      "volume": "cm³",
+      "high": "g",
+      "highOz": "oz"
+    }
+  },
+  {
+    "id": "C02",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "g": 52,
+      "oz": 1.8342460213781815,
+      "volume": 50
+    },
+    "units": {
+      "g": "g",
+      "oz": "oz",
+      "volume": "cm³"
+    }
+  },
+  {
+    "id": "C02",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "v"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C02",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "v"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C02",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "d"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C02",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "d2"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C02",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "v"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C02",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "v"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C02",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "units"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C02",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "mode"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C02",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "g": 0.1,
+      "oz": 0.0035273961949580414,
+      "volume": 0.125
+    },
+    "units": {
+      "g": "g",
+      "oz": "oz",
+      "volume": "cm³"
+    }
+  },
+  {
+    "id": "C03",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "mm": 100
+    },
+    "units": {
+      "mm": "mm"
+    }
+  },
+  {
+    "id": "C03",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "mm": 99
+    },
+    "units": {
+      "mm": "mm"
+    }
+  },
+  {
+    "id": "C03",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "mm": 100,
+      "high": 101.0204081632653
+    },
+    "units": {
+      "mm": "mm",
+      "high": "mm"
+    }
+  },
+  {
+    "id": "C03",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "mm": 97.02,
+      "high": 98.01
+    },
+    "units": {
+      "mm": "mm",
+      "high": "mm"
+    }
+  },
+  {
+    "id": "C03",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "pct": -1.0101010101010102
+    },
+    "units": {
+      "pct": "%"
+    }
+  },
+  {
+    "id": "C03",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "pct": 9.090909090909092
+    },
+    "units": {
+      "pct": "%"
+    }
+  },
+  {
+    "id": "C03",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "s"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C03",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "s"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C03",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "s2"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C03",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "x"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C03",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "mode"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C03",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "s"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C03",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "mm": 9900000000
+    },
+    "units": {
+      "mm": "mm"
+    }
+  },
+  {
+    "id": "C06",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "sec": 30,
+      "hour": 240
+    },
+    "units": {
+      "sec": "s",
+      "hour": "parts/h"
+    }
+  },
+  {
+    "id": "C06",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "sec": 38,
+      "hour": 189.47368421052633
+    },
+    "units": {
+      "sec": "s",
+      "hour": "parts/h"
+    }
+  },
+  {
+    "id": "C06",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "sec": 33,
+      "hour": 218.1818181818182
+    },
+    "units": {
+      "sec": "s",
+      "hour": "parts/h"
+    }
+  },
+  {
+    "id": "C06",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "overlap"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C06",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "sec": 30,
+      "hour": 240
+    },
+    "units": {
+      "sec": "s",
+      "hour": "parts/h"
+    }
+  },
+  {
+    "id": "C06",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "n"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C06",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "t"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C06",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "n"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C06",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "sec": 4,
+      "hour": 1800
+    },
+    "units": {
+      "sec": "s",
+      "hour": "parts/h"
+    }
+  },
+  {
+    "id": "C06",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "o"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C06",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "f"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C06",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "mode"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "hour": 204,
+      "daily": 3264,
+      "days": 16,
+      "minutes": 3.4,
+      "shift": 1632,
+      "totalHours": 247.09803921568627
+    },
+    "units": {
+      "hour": "parts/h",
+      "daily": "parts",
+      "days": "",
+      "minutes": "parts/min",
+      "shift": "parts",
+      "totalHours": "h"
+    }
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "hour": 204,
+      "daily": 3264,
+      "days": 16,
+      "minutes": 3.4,
+      "shift": 1632,
+      "totalHours": 247.10784313725492
+    },
+    "units": {
+      "hour": "parts/h",
+      "daily": "parts",
+      "days": "",
+      "minutes": "parts/min",
+      "shift": "parts",
+      "totalHours": "h"
+    }
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "hour": 204,
+      "daily": 3264,
+      "days": 1,
+      "minutes": 3.4,
+      "shift": 1632,
+      "totalHours": 0.00980392156862745
+    },
+    "units": {
+      "hour": "parts/h",
+      "daily": "parts",
+      "days": "",
+      "minutes": "parts/min",
+      "shift": "parts",
+      "totalHours": "h"
+    }
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "hour": 52224,
+      "daily": 835584,
+      "days": 1,
+      "minutes": 870.4,
+      "shift": 417792,
+      "totalHours": 2.9607843137254903
+    },
+    "units": {
+      "hour": "parts/h",
+      "daily": "parts",
+      "days": "",
+      "minutes": "parts/min",
+      "shift": "parts",
+      "totalHours": "h"
+    }
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "hour": 204,
+      "daily": 4896,
+      "days": 11,
+      "minutes": 3.4,
+      "shift": 2448,
+      "totalHours": 247.09803921568627
+    },
+    "units": {
+      "hour": "parts/h",
+      "daily": "parts",
+      "days": "",
+      "minutes": "parts/min",
+      "shift": "parts",
+      "totalHours": "h"
+    }
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "shifts"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "hours"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "hour": 240,
+      "daily": 3840,
+      "days": 14,
+      "minutes": 4,
+      "shift": 1920,
+      "totalHours": 210.33333333333331
+    },
+    "units": {
+      "hour": "parts/h",
+      "daily": "parts",
+      "days": "",
+      "minutes": "parts/min",
+      "shift": "parts",
+      "totalHours": "h"
+    }
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "oee"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "oee"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "shifts"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "cycle"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "qty"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "n"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "range"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "units"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "currency"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "hour": 240,
+      "daily": 240,
+      "days": 1,
+      "minutes": 4,
+      "shift": 240,
+      "totalHours": 1
+    },
+    "units": {
+      "hour": "parts/h",
+      "daily": "parts",
+      "days": "",
+      "minutes": "parts/min",
+      "shift": "parts",
+      "totalHours": "h"
+    }
+  },
+  {
+    "id": "C02",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "g": 1.04e-12,
+      "oz": 3.668492042756363e-14,
+      "volume": 1e-12
+    },
+    "units": {
+      "g": "g",
+      "oz": "oz",
+      "volume": "cm³"
+    }
+  },
+  {
+    "id": "C02",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "v"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C02",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "g": 1039999999999.48,
+      "oz": 36684920427.54529,
+      "volume": 999999999999.5
+    },
+    "units": {
+      "g": "g",
+      "oz": "oz",
+      "volume": "cm³"
+    }
+  },
+  {
+    "id": "C02",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "H",
+      "L",
+      "W"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C02",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "d"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C03",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "mm": 99,
+      "high": 99
+    },
+    "units": {
+      "mm": "mm",
+      "high": "mm"
+    }
+  },
+  {
+    "id": "C03",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "pct": 0
+    },
+    "units": {
+      "pct": "%"
+    }
+  },
+  {
+    "id": "C03",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "y"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C03",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "s2"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C03",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "mm": 4.122674710910005
+    },
+    "units": {
+      "mm": "mm"
+    }
+  },
+  {
+    "id": "C06",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "n"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C06",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "sec": 0.001,
+      "hour": 7200000
+    },
+    "units": {
+      "sec": "s",
+      "hour": "parts/h"
+    }
+  },
+  {
+    "id": "C06",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "sec": 23,
+      "hour": 313.04347826086956
+    },
+    "units": {
+      "sec": "s",
+      "hour": "parts/h"
+    }
+  },
+  {
+    "id": "C06",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "c",
+      "h"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C06",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "overlap"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "hour": 204,
+      "daily": 4.08,
+      "days": 12355,
+      "minutes": 3.4,
+      "shift": 2.04,
+      "totalHours": 247.09803921568627
+    },
+    "units": {
+      "hour": "parts/h",
+      "daily": "parts",
+      "days": "",
+      "minutes": "parts/min",
+      "shift": "parts",
+      "totalHours": "h"
+    }
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "hours"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "hour": 6120000000,
+      "daily": 97920000000,
+      "days": 1,
+      "minutes": 102000000,
+      "shift": 48960000000,
+      "totalHours": 2.0000081699346404
+    },
+    "units": {
+      "hour": "parts/h",
+      "daily": "parts",
+      "days": "",
+      "minutes": "parts/min",
+      "shift": "parts",
+      "totalHours": "h"
+    }
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "hour": 2.4000000000000003e-7,
+      "daily": 0.0000038400000000000005,
+      "days": 13020833334,
+      "minutes": 4e-9,
+      "shift": 0.0000019200000000000003,
+      "totalHours": 208333333335.33334
+    },
+    "units": {
+      "hour": "parts/h",
+      "daily": "parts",
+      "days": "",
+      "minutes": "parts/min",
+      "shift": "parts",
+      "totalHours": "h"
+    }
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "oee"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "qty"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "hour": 1,
+      "daily": 1,
+      "days": 1,
+      "minutes": 0.016666666666666666,
+      "shift": 1,
+      "totalHours": 1
+    },
+    "units": {
+      "hour": "parts/h",
+      "daily": "parts",
+      "days": "",
+      "minutes": "parts/min",
+      "shift": "parts",
+      "totalHours": "h"
+    }
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "hour": 2,
+      "daily": 2,
+      "days": 2,
+      "minutes": 0.03333333333333333,
+      "shift": 2,
+      "totalHours": 2
+    },
+    "units": {
+      "hour": "parts/h",
+      "daily": "parts",
+      "days": "",
+      "minutes": "parts/min",
+      "shift": "parts",
+      "totalHours": "h"
+    }
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": true,
+    "errors": [],
+    "results": {
+      "hour": 204,
+      "daily": 4896,
+      "days": 11,
+      "minutes": 3.4,
+      "shift": 204,
+      "totalHours": 247.09803921568627
+    },
+    "units": {
+      "hour": "parts/h",
+      "daily": "parts",
+      "days": "",
+      "minutes": "parts/min",
+      "shift": "parts",
+      "totalHours": "h"
+    }
+  },
+  {
+    "id": "C12",
+    "version": "1.0.0",
+    "valid": false,
+    "errors": [
+      "cycle"
+    ],
+    "results": {},
+    "units": {}
+  }
+]
