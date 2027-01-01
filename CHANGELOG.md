@@ -1,5 +1,9 @@
 # Changes
 
+## 0.8.1
+
+Link 13 guides to localized download centers, refresh release links and count aggregate GitHub referrals to the hub from local access logs.
+
 ## 0.8.0
 
 Ship a standalone Python wheel for C02, C03, C06 and C12. Compare screw recovery schedules in Excel and Jupyter and plan orders from CSV. Check Python values, units and error fields against the JavaScript implementation. All 16 JavaScript tools retain formula version 1.0.0.

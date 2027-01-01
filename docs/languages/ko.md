@@ -12,6 +12,12 @@
 
 `99 mm / (1 − 0.01) = 100 mm`
 
+## [다운로드 센터](https://sujiaomoju.com/ko/open-source/?utm_source=github&utm_medium=referral&utm_campaign=downloads&utm_content=ko#downloads)
+
+2캐비티 금형으로 5만 개를 생산할 때 사이클이 30초와 38초인 경우의 소요 일수를 비교하세요.
+
+[Python · 설치 안내](../../python/README.md) · [Excel · 생산 계획표](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/production.xlsx) · [Jupyter · 계산 예제](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/production.ipynb) · [CSV · 주문 예시](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/orders.csv)
+
 ## Node.js 22+
 
 ```sh
@@ -20,7 +26,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.6.0/demo.html) · [C01–C08](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [참여 방법](../../CONTRIBUTING.md)
 

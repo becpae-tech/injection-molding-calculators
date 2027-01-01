@@ -12,6 +12,12 @@
 
 `99 mm / (1 − 0.01) = 100 mm`
 
+## [Центр загрузок](https://sujiaomoju.com/ru/open-source/?utm_source=github&utm_medium=referral&utm_campaign=downloads&utm_content=ru#downloads)
+
+Сравните сроки выпуска 50 000 деталей в двухгнёздной форме при циклах 30 и 38 секунд.
+
+[Python · Инструкция по установке](../../python/README.md) · [Excel · План производства](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/production.xlsx) · [Jupyter · Пример расчёта](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/production.ipynb) · [CSV · Примеры заказов](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/orders.csv)
+
 ## Node.js 22+
 
 ```sh
@@ -20,7 +26,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.6.0/demo.html) · [C01–C08](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Как принять участие](../../CONTRIBUTING.md)
 

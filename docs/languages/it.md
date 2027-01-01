@@ -12,6 +12,12 @@ Per un pezzo da 99 mm, con un ritiro lineare dell’1% riferito alla dimensione 
 
 `99 mm / (1 − 0.01) = 100 mm`
 
+## [Area download](https://sujiaomoju.com/it/open-source/?utm_source=github&utm_medium=referral&utm_campaign=downloads&utm_content=it#downloads)
+
+Confronta i tempi per produrre 50.000 pezzi con uno stampo a due impronte e cicli di 30 e 38 secondi.
+
+[Python · Guida all’installazione](../../python/README.md) · [Excel · Piano di produzione](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/production.xlsx) · [Jupyter · Esempio svolto](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/production.ipynb) · [CSV · Ordini di esempio](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/orders.csv)
+
 ## Node.js 22+
 
 ```sh
@@ -20,7 +26,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.6.0/demo.html) · [C01–C08](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Come contribuire](../../CONTRIBUTING.md)
 

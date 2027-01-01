@@ -12,6 +12,12 @@ Bei 1 % linearer Schwindung bezogen auf das Kavitätsmaß ergibt sich für ein S
 
 `99 mm / (1 − 0.01) = 100 mm`
 
+## [Downloadbereich](https://sujiaomoju.com/de/open-source/?utm_source=github&utm_medium=referral&utm_campaign=downloads&utm_content=de#downloads)
+
+Vergleichen Sie für 50.000 Teile aus einem Zweifachwerkzeug die Lieferzeiten bei 30 und 38 Sekunden Zykluszeit.
+
+[Python · Installationsanleitung](../../python/README.md) · [Excel · Produktionsplanung](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/production.xlsx) · [Jupyter · Rechenbeispiel](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/production.ipynb) · [CSV · Musteraufträge](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/orders.csv)
+
 ## Node.js 22+
 
 ```sh
@@ -20,7 +26,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.6.0/demo.html) · [C01–C08](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Mitwirken](../../CONTRIBUTING.md)
 

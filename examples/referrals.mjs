@@ -6,6 +6,7 @@ import {readFileSync} from 'node:fs'
 const langs = Object.keys(JSON.parse(readFileSync(new URL('./ui.json',import.meta.url),'utf8')))
 const routes = new Map()
 for (const lang of langs) {
+  routes.set((lang==='en'?'':'/'+lang)+'/open-source/',{lang,id:'hub'})
   for (const [id,[slug]] of Object.entries(specs)) {
     routes.set((lang==='en'?'':'/'+lang)+'/calculators/'+slug+'/',{lang,id})
   }
@@ -21,7 +22,7 @@ for await (const row of createInterface({input:process.stdin,crlfDelay:Infinity}
   const campaign = params.get('utm_campaign')
   if (params.get('utm_source')!=='github'||params.get('utm_medium')!=='referral'||
       params.get('utm_content')!==route.lang||
-      !['calculator_demo','widget','readme','library'].includes(campaign)) continue
+      !['calculator_demo','widget','readme','library','downloads'].includes(campaign)) continue
   const key = [route.lang,route.id,campaign].join('/')
   counts.set(key, (counts.get(key)??0)+1)
 }

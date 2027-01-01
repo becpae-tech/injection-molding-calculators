@@ -10,3 +10,10 @@ test('referral summary never emits raw log fields or unknown sources',()=>{
  assert.equal(p.status,0,p.stderr)
  assert.deepEqual(JSON.parse(p.stdout),{'zh-cn/C15/widget':2})
 })
+
+test('download referrals respect the language and suppress query details',()=>{
+ const line='site - - [date] "GET /vi/open-source/?utm_source=github&utm_medium=referral&utm_campaign=downloads&utm_content=vi&secret=ignored HTTP/2.0" 200 123'
+ const p=spawnSync(process.execPath,['examples/referrals.mjs'],{encoding:'utf8',input:[line,line.replace('/vi/','/fr/')].join('\n')})
+ assert.equal(p.status,0,p.stderr)
+ assert.deepEqual(JSON.parse(p.stdout),{'vi/hub/downloads':1})
+})

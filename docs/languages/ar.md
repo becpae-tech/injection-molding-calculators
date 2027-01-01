@@ -12,6 +12,12 @@
 
 `99 mm / (1 − 0.01) = 100 mm`
 
+## [مركز التنزيل](https://sujiaomoju.com/ar/open-source/?utm_source=github&utm_medium=referral&utm_campaign=downloads&utm_content=ar#downloads)
+
+قارن مدة إنتاج 50 ألف قطعة بقالب ذي تجويفين عند زمن دورة يبلغ 30 أو 38 ثانية.
+
+[Python · دليل التثبيت](../../python/README.md) · [Excel · خطة الإنتاج](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/production.xlsx) · [Jupyter · مثال تطبيقي](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/production.ipynb) · [CSV · نماذج طلبات](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/orders.csv)
+
 ## Node.js 22+
 
 ```sh
@@ -20,7 +26,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.6.0/demo.html) · [C01–C08](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [كيفية المساهمة](../../CONTRIBUTING.md)
 

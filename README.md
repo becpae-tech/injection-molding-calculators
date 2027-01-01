@@ -8,7 +8,7 @@
 
 **Open-source engineering calculators for injection molding professionals.**
 
-[Download the offline demo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.0/demo.html) · [Check a formula](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [Share a cycle study](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [Improve a translation](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
+[Download the offline demo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/demo.html) · [Check a formula](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [Share a cycle study](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [Improve a translation](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
 
 **[SuJiao Mold](https://sujiaomoju.com/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en)** · [Online calculators](https://sujiaomoju.com/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en) · [Try mold shrinkage](https://sujiaomoju.com/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en)
 
@@ -28,14 +28,14 @@ Run the JavaScript library offline in a browser or Node.js without an account or
 
 ## Plan a production order in Python, Excel or Jupyter
 
-[Python guide](python/README.md) · [Excel workbook](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.0/production.xlsx) · [Executed notebook](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.0/production.ipynb) · [Sample orders](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.0/orders.csv)
+[Download center](https://sujiaomoju.com/open-source/?utm_source=github&utm_medium=referral&utm_campaign=downloads&utm_content=en#downloads) · [Python guide](python/README.md) · [Excel workbook](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/production.xlsx) · [Executed notebook](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/production.ipynb) · [Sample orders](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/orders.csv)
 
 For 50,000 parts at 85% OEE, a two-cavity mold needs **16 working days** if screw recovery overlaps cooling and **20 days** if the stages run in sequence. Change the yellow inputs in Excel or run the same example in Jupyter. The schedule allows two 8-hour shifts a day and two hours of setup.
 
 Python 3.10+ supports part weight, shrinkage, cycle time and production output. The wheel has no runtime dependencies. Download the sample orders before running the second command.
 
 ```sh
-python -m pip install https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.0/sujiao_molding-0.8.0-py3-none-any.whl
+python -m pip install https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/sujiao_molding-0.8.1-py3-none-any.whl
 python -m sujiao_orders orders.csv -o schedule.csv
 ```
 
@@ -48,7 +48,7 @@ Explore cooling time, draft, steel blanks, throughput, slider and lifter travel,
 ## Install the JavaScript and TypeScript SDK
 
 ```sh
-npm install https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.0/injection-molding-calculators-0.8.0.tgz
+npm install https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/injection-molding-calculators-0.8.1.tgz
 ```
 
 ```js
@@ -57,7 +57,7 @@ const run = cycleTime({ mode: "measured", n: 2, t: 30 })
 if (run.valid) console.log(run.results.hour) // 240
 ```
 
-[SDK · JavaScript / TypeScript](https://github.com/becpae-tech/injection-molding-calculators/blob/v0.8.0/docs/sdk.md) · Node.js 22+ · ESM · GitHub Releases
+[SDK · JavaScript / TypeScript](https://github.com/becpae-tech/injection-molding-calculators/blob/v0.8.1/docs/sdk.md) · Node.js 22+ · ESM · GitHub Releases
 
 ## The last five seconds of a two-cavity cycle
 
