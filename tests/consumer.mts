@@ -17,3 +17,13 @@ cycleTime({mode:'measured', n:2})
 partCost({...specs.C01[5],currency:'xxx'})
 // @ts-expect-error Never silently mix input units.
 partWeight({v:10,d:1,units:'imperial'})
+
+import * as sdk from 'injection-molding-calculators'
+if (!sdk.coolingTime(specs.C09[5]).valid) throw Error('C09')
+if (!sdk.draftAngle(specs.C10[5]).valid) throw Error('C10')
+if (!sdk.steelBlankCost(specs.C11[5]).valid) throw Error('C11')
+if (!sdk.productionOutput(specs.C12[5]).valid) throw Error('C12')
+if (!sdk.sliderStroke(specs.C13[5]).valid) throw Error('C13')
+if (!sdk.lifterStroke(specs.C14[5]).valid) throw Error('C14')
+if (!sdk.gateSize(specs.C15[5]).valid) throw Error('C15')
+if (!sdk.coolingCircuit(specs.C16[5]).valid) throw Error('C16')

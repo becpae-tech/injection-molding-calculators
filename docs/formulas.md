@@ -1,12 +1,12 @@
 # Calculation reference
 
-Version 0.3.1 uses formula revision 1.0.0. All eight models await independent engineering review. These are the equations implemented by this package. Example prices, densities, pressures and process times are illustrative.
+Formula revision 1.0.0 applies to this release. All sixteen models await independent engineering review. These are the equations implemented by this package. Example prices, densities, pressures and process times are illustrative.
 
 ## Inputs and output
 
-Call `calculate(id, VERSION, input)` with a plain object. Use the units below, decimal numbers or strings with a dot, and percentage points (2 means 2%). Use integers for counts. Set `currency` to USD (default), EUR or CNY. The engine does no currency exchange. Numeric input accepts up to 12 digits either side of the decimal point. Use plain decimal strings for very small values. Pass percentages below 100 for rejection and shrinkage.
+Call `calculate(id, VERSION, input)` with a plain object. Use the units below, decimal numbers or strings with a dot, and percentage points (2 means 2%). Use integers for counts. For C01–C08 set `currency` to USD (default), EUR or CNY. The engine does no currency exchange. Numeric input accepts up to 12 digits either side of the decimal point. Use plain decimal strings for very small values. Pass percentages below 100 for rejection and shrinkage.
 
-A successful result contains numeric `results`, ordered `steps` with labels and formatted units, and `warnings`. Always check `valid` before using them. The engine uses rational arithmetic internally. Display precision does not imply measurement accuracy. [Examples for every ID](../tests/vectors.mjs) include invalid inputs.
+A successful result contains numeric `results`, ordered `steps` with labels and formatted units, and `warnings`. Always check `valid` before using them. C01–C08 use rational arithmetic. C09–C16 use floating-point calculations. Display precision does not imply measurement accuracy. [Core examples](../tests/vectors.mjs) and [engineering cases](../tests/engineering.test.mjs) include invalid inputs.
 
 ## C01 · Part cost
 
@@ -70,3 +70,31 @@ C07-01 gives 511 shots of 110 g plus 1 kg purge. Regrind is excluded. Expected y
 Use q delivered parts, A and B each as [fixed charge, per-part charge]. Supply common min and max quantities for the interval where both prices hold. Use identical currency, shipping and quality terms. Set comparable to false if scope differs.
 
 Each total equals fixed + q × rate. delta = totalB − totalA. The intersection is (fixedB − fixedA) / (rateA − rateB). The example [6000,1.2] and [9000,0.8] ties at 7,500 units. Parallel lines have no unique crossing. A null cross can also mean no positive intersection within supplied bounds. Recalculate for each tier.
+
+## Engineering screens
+
+The units below form part of the input contract. Cases are synthetic. Check material, machine and tool data independently.
+
+### C09 · Cooling time
+For a flat wall h in mm, both surfaces stay at the mold temperature. The center temperature ratio is 4/π times the alternating sum of exp(−k²π²Fo)/k over odd k starting at 1. Bisect for the ratio (eject − mold)/(melt − mold) in °C. Time from end of fill is Fo × h² / α with α in mm²/s. Subtract hold in seconds once, with a floor at zero, before passing remaining cooling to C06. Constant diffusivity excludes latent heat, contact resistance and 3D corners. At the preset, 11.900003 s becomes 9.400003 s after hold.
+
+### C10 · Draft
+Use the larger of drawing and supplier minima in degrees. Single-side offset is draw depth times the tangent of that angle. Double it for opposing faces. A 10 mm draw at 45° gives 10 mm per side. Texture minima must come from the finish supplier.
+
+### C11 · Blank mass
+For solid blocks multiply each dimension plus twice the allowance, multiply by count and density in g/cm³ and divide by 10⁶ for kg. A 100 mm cube at 7.8 g/cm³ gives 7.8 kg. Omitting the USD/kg price suppresses cost. Scrap credits and freight are excluded.
+
+### C12 · Effective output
+Hourly output equals 3600 × cavities × (OEE/100) / cycle seconds. At 100% OEE, two cavities and 30 s give 240 parts/h. For the order, round shots up, divide their duration by OEE, add setup hours once and round days up. OEE includes quality. This gives operating days, excluding shipping and calendar shutdowns.
+
+### C13 · Slider
+Travel is undercut plus clearance. Divide by tan(angle from opening axis) for opening, or sin(angle) for engaged length. Add seat length for total pin length. At 30°, 7 mm travel requires 14 mm engaged. Check bearing loads, locks and wear independently.
+
+### C14 · Lifter
+Multiply ejector stroke by tan(angle from ejector axis) for lateral travel. Check excess over required release and unused space separately. At 45°, a 10 mm stroke moves 10 mm sideways. The two margins are a straight-line check only.
+
+### C15 · Gate
+Flow Q in mm³/s equals mass in g × 1000 / melt density in g/cm³ / fill seconds / gates. Minimum depth is wall × fraction / 100. Edge width is at least the depth and 6Q/(limit × depth²). Pin and tunnel diameters are at least the minimum depth and the cube root of 32Q/(π × limit). The limit in 1/s is grade-specific. At 10 cm³/s through a 1 mm edge gate and 30000/s, width is 2 mm. Equal flow and apparent shear are screening assumptions. Confirm land, rheology and filling balance.
+
+### C16 · Cooling circuit
+Rate in kg/h times (cp in kJ/(kg·K) × drop in K + extra latent heat in kJ/kg) divided by 3600 gives kW. For water at 1 kg/L, multiply kW by 60 and divide by 4.184 and water rise in K for L/min. At 36 kg/h and 100 kJ/kg the load is 1 kW. Round up parallel bores using cross section and velocity in m/s. Check pitch and edge spacing against span. The model excludes pump head and internal obstructions.

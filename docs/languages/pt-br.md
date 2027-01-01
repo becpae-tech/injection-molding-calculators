@@ -2,7 +2,7 @@
 
 [SuJiao Mold](https://sujiaomoju.com/pt-br/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=pt-br) · [Calculadoras on-line](https://sujiaomoju.com/pt-br/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=pt-br) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
-Oito ferramentas em JavaScript para estimar a massa da peça, a contração, a força de fechamento, o tempo de ciclo, o consumo de resina e os custos da peça e do molde, além de comparar orçamentos. A demonstração em inglês funciona sem conexão.
+[Calculadoras de código aberto para injeção de plásticos · 16](https://becpae-tech.github.io/injection-molding-calculators/?lang=pt-br) · JavaScript / TypeScript · C01–C16
 
 > A revisão técnica independente ainda está pendente. Confira os resultados antes de elaborar um orçamento ou iniciar a produção.
 
@@ -25,3 +25,16 @@ node --test tests/calculators.test.mjs
 ## [Como contribuir](../../CONTRIBUTING.md)
 
 O resultado foi diferente? Informe os dados de entrada, as unidades, as condições de medição e seu cálculo independente. Compartilhe apenas dados anonimizados com autorização para publicação.
+
+## [C06 · Tempo de ciclo](https://becpae-tech.github.io/injection-molding-calculators/?tool=C06&lang=pt-br)
+
+Com duas cavidades, o resfriamento restante e a dosagem começam juntos. A etapa mais longa determina a duração. Em sequência, a produção teórica cai.
+
+Fechamento e enchimento 4 s · Recalque 6 s · Resfriamento restante 15 s · Dosagem 8 s · Abertura e extração 5 s
+
+| Tempo de ciclo | Produção teórica |
+|---|---|
+| 4 + 6 + max(15, 8) + 5 = 30 s | 2 × 3600 / 30 = 240 peça/h |
+| 4 + 6 + 15 + 8 + 5 = 38 s | 2 × 3600 / 38 ≈ 189.47 peça/h |
+
+Se começarem juntos, use o maior tempo. Caso contrário, some os tempos. Sem paradas.

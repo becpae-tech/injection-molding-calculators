@@ -27,6 +27,6 @@ Check the example in a browser. Submit a small pull request with results and a r
 
 ## Engineering review
 
-Maintainers check reproduction, units and assumptions separately from engineering validity. A passing test or a merged change cannot establish engineering approval. A review record should identify the exact revision, scope, evidence, deviations, limitations, independent reviewer and date with permission. All eight models currently await independent review.
+Maintainers check reproduction, units and assumptions separately from engineering validity. A passing test or a merged change cannot establish engineering approval. A review record should identify the exact revision, scope, evidence, deviations, limitations, independent reviewer and date with permission. All sixteen models currently await independent review.
 
 欢迎用中文提交案例。请提供工具编号、单位、输入、实际输出、独立复算过程和试验条件。仅提供可公开的匿名数据，标明示例或实测。通过测试或合并代码不代表已完成工程复核。

@@ -2,7 +2,7 @@
 
 [SuJiao Mold](https://sujiaomoju.com/it/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=it) · [Calcolatori online](https://sujiaomoju.com/it/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=it) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
-Otto strumenti JavaScript per stimare peso del pezzo, ritiro, forza di chiusura, tempo ciclo, consumo di resina e costi del pezzo e dello stampo, oltre a confrontare i preventivi. La demo in inglese funziona offline.
+[Calcolatori open source per lo stampaggio a iniezione · 16](https://becpae-tech.github.io/injection-molding-calculators/?lang=it) · JavaScript / TypeScript · C01–C16
 
 > La verifica tecnica indipendente è ancora in corso di definizione. Controlla i risultati prima di preparare un preventivo o avviare la produzione.
 
@@ -25,3 +25,16 @@ node --test tests/calculators.test.mjs
 ## [Come contribuire](../../CONTRIBUTING.md)
 
 Hai ottenuto un risultato diverso? Indica dati di ingresso, unità, condizioni di misura e il tuo calcolo indipendente. Condividi solo dati anonimi autorizzati per la pubblicazione.
+
+## [C06 · Tempo di ciclo](https://becpae-tech.github.io/injection-molding-calculators/?tool=C06&lang=it)
+
+Con due impronte, il raffreddamento residuo e la dosatura iniziano insieme. Conta la fase più lunga. In sequenza la produzione teorica diminuisce.
+
+Chiusura e riempimento 4 s · Mantenimento 6 s · Raffreddamento residuo 15 s · Dosaggio 8 s · Apertura ed espulsione 5 s
+
+| Tempo di ciclo | Produzione teorica |
+|---|---|
+| 4 + 6 + max(15, 8) + 5 = 30 s | 2 × 3600 / 30 = 240 pezzo/h |
+| 4 + 6 + 15 + 8 + 5 = 38 s | 2 × 3600 / 38 ≈ 189.47 pezzo/h |
+
+Con inizio simultaneo usa il tempo maggiore, altrimenti somma. Escluse le fermate.

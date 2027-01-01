@@ -21,7 +21,7 @@
 
 | Parameter | Values |
 | --- | --- |
-| tool | C01 part cost, C02 weight, C03 shrinkage, C04 clamp, C05 tooling, C06 cycle, C07 resin, C08 quotes |
+| tool | C01 part cost, C02 weight, C03 shrinkage, C04 clamp, C05 tooling, C06 cycle, C07 resin, C08 quotes, C09 cooling, C10 draft, C11 stock, C12 output, C13 slider, C14 lifter, C15 gate, C16 water circuits |
 | lang | en, zh-cn, de, es, fr, pt-br, ja, it, tr, ko, ru, ar, vi |
 | theme | light, dark, auto |
 | color | Six hexadecimal digits without a hash |

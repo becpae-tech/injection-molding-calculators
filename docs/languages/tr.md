@@ -2,7 +2,7 @@
 
 [SuJiao Mold](https://sujiaomoju.com/tr/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=tr) · [Çevrimiçi araçlar](https://sujiaomoju.com/tr/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=tr) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
-Sekiz JavaScript aracıyla parça ağırlığını, çekme oranını, kalıp kapama kuvvetini, çevrim süresini, reçine tüketimini, parça ve kalıp maliyetlerini hesaplayabilir, teklifleri karşılaştırabilirsiniz. İngilizce demo çevrimdışı çalışır.
+[Plastik enjeksiyon için açık kaynaklı hesaplama araçları · 16](https://becpae-tech.github.io/injection-molding-calculators/?lang=tr) · JavaScript / TypeScript · C01–C16
 
 > Bağımsız mühendislik incelemesi henüz tamamlanmadı. Teklif vermeden veya üretime başlamadan önce sonuçları doğrulayın.
 
@@ -25,3 +25,16 @@ node --test tests/calculators.test.mjs
 ## [Katkıda bulunma](../../CONTRIBUTING.md)
 
 Farklı bir sonuç mu aldınız? Girdi değerlerini, birimleri, ölçüm koşullarını ve kendi hesabınızı ekleyin. Yalnızca yayımlama izniniz olan anonim verileri paylaşın.
+
+## [C06 · Çevrim süresi](https://becpae-tech.github.io/injection-molding-calculators/?tool=C06&lang=tr)
+
+İki gözlü kalıpta kalan soğutma ve vidanın geri dönüşü aynı anda başlarsa uzun süren aşama belirleyicidir. Ardışık çalışmada teorik üretim düşer.
+
+Kapama ve dolum 4 s · Tutma 6 s · Kalan soğutma 15 s · Mal alma 8 s · Açma ve itme 5 s
+
+| Çevrim süresi | Teorik üretim |
+|---|---|
+| 4 + 6 + max(15, 8) + 5 = 30 s | 2 × 3600 / 30 = 240 adet/h |
+| 4 + 6 + 15 + 8 + 5 = 38 s | 2 × 3600 / 38 ≈ 189.47 adet/h |
+
+Eş zamanlı başlangıçta uzun süreyi alın, aksi halde toplayın. Duruşlar hariç.

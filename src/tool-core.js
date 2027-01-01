@@ -1,3 +1,4 @@
+import {engineeringSpecs, solveEngineering} from './engineering.js'
 // All user decimals enter as exact ratios. Round only at presentation boundaries.
 export const VERSION='1.0.0'
 class Ratio{
@@ -49,6 +50,7 @@ export const revive=x=>JSON.parse(JSON.stringify(x),(k,v)=>v&&typeof v==='object
 const production='q:Good parts ordered:,n:Parts per shot:,w:Net part weight:g,r:Cold runner per shot:g,b:Expected reject rate:%,z:Extra purge:kg'
 const batch={q:1000,n:2,w:52,r:6,b:2,z:1}
 export const specs={
+ ...engineeringSpecs,
  C03:['mold-shrinkage','Mold Shrinkage Calculator','Cavity = part / (1 − s/100). Part = cavity × (1 − s/100). Measured % = 100 × (cavity − part) / cavity.','Linear shrinkage uses the cavity denominator. Confirm direction and test conditions. Adding a percentage of finished length differs. Do not cut steel from this estimate.','x:Target part:mm,s:Linear shrinkage:%,s2:Upper shrinkage (optional):%',{mode:'cavity',x:99,s:1},'KEYENCE · injection molding formulas · cavity denominator'],
  C04:['clamping-force','Injection Molding Clamping Force Calculator','Net area = cavities × part projection + runner. Base kN = total mm² × MPa / 1000. Required = base × margin.','Use cavity pressure only. Do not enter hydraulic or injection set pressure. Count projections once. Nonuniform loads and machine suitability require review. No start-up clearance.','a:Part projection per cavity:mm²,n:Pressurized cavities:,r:Runner projection per mold:mm²,p:Cavity pressure:MPa,k:Margin multiplier:×',{a:8000,n:2,r:500,p:40,k:1.1},'KEYENCE · pressure and projection · SI conversion'],
  C06:['cycle-time','Injection Molding Cycle Time Calculator','Cycle = fill + hold + cooling and recovery + open. Use max for simultaneous starts, sum for serial stages. Output = 3600 × cavities / seconds.','Cooling starts after hold. Overlap only with a shared start. For partial overlap enter measured total. Theoretical output excludes downtime and rejects. No thermal prediction.','f:Close and fill:s,h:Hold:s,c:Remaining cooling:s,u:Screw recovery:s,o:Open and eject plus other serial time:s,n:Parts per shot:',{f:4,h:6,c:15,u:8,o:5,n:2,overlap:true},'Critical path scheduling · supplied times'],
@@ -58,8 +60,8 @@ export const specs={
  C08:['quote-comparison','Injection Mold Quote Comparison Calculator','Total = fixed + delivered quantity × unit charge. Difference = B − A. Intersection = (fixed B − fixed A) / (unit A − unit B).','Match specifications, delivery, quality, tax and freight. Use only the common valid constant-price tier, including minimum order and mold life. If tooling is embedded enter zero separate tooling. Price does not rank suppliers.','q:Delivered quantity:,af:A · fixed:cash,av:A · per part:/part,bf:B · fixed:cash,bv:B · per part:/part,min:Common minimum quantity:,max:Common maximum quantity:',{q:1000,A:[6000,1.2],B:[9000,0.8],min:1,max:30000},'Two linear quotes · fixed delivery scope'],
  C02:['part-weight','Plastic Part Weight Calculator','Volume × solid density. For a solid block, volume = L × W × H / 1000.','Use net CAD volume for hollow parts. Excludes inserts, runners and waste. Check grade density.','v:Net plastic volume:cm³,d:Solid density:g/cm³,d2:Upper density (optional):g/cm³',{v:50,d:1.04},'Mass balance · dimensional identity'],
 }
-export const codes=['cost','weight','shrink','force','tooling','cycle','resin','compare-quotes']
-export const codeFor=id=>'C0'+(codes.indexOf(id)+1)
+export const codes=['cost','weight','shrink','force','tooling','cycle','resin','compare-quotes','cooling','draft','stock','output','slider','lifter','gate','water']
+export const codeFor=id=>'C'+String(codes.indexOf(id)+1).padStart(2,'0')
 export const pathFor=id=>'/calculators/'+specs[codeFor(id)][0]+'/'
 export function fields(id,x){
  let list=specs[id][4].split(',').map(s=>s.split(':'))
@@ -74,6 +76,7 @@ export function calculate(id,version,x){
  const errors={},results={},steps=[],warnings=[],exact={}
  const out={id,version,valid:false,errors,results,steps,warnings,exact,inputs:{},material:x?.material||null,assumptions:specs[id]?.[3]}
  if(version!==VERSION||!Object.hasOwn(specs,id)||!x||typeof x!=='object'){errors.version='Unsupported formula or inputs';return out}
+ if(Object.hasOwn(engineeringSpecs,id))return solveEngineering(out,x,parse)
  const val=(k,v=x[k],kind='nonnegative')=>{
   try{
    const a=parse(v)

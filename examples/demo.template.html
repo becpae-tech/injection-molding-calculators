@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Run eight open-source calculators for injection molding cost, weight, shrinkage, clamping, cycle time, resin and quotes. No sign-in required.">
+<meta name="description" content="Run sixteen open-source calculators for injection molding cost, weight, shrinkage, clamping, cycle time, resin and quotes. No sign-in required.">
 <title>Injection molding calculators · SuJiao Mold</title>
 <style>
 *{box-sizing:border-box}
@@ -68,6 +68,15 @@ footer{padding-bottom:24px}
 @media(min-width:690px){.embedded .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:870px){#designer{grid-template-columns:1fr}}
 @media(max-width:335px){#fields,#designer .options{grid-template-columns:1fr}}
+#diagram{margin:16px 0;border-radius:12px;background:#102b47;overflow:hidden}
+#diagram svg{width:100%;display:block;max-height:214px}
+#diagram text{fill:white;font:600 12px system-ui}
+#diagram .flow{stroke-dasharray:5 6}
+@media(prefers-reduced-motion:no-preference){#diagram .flow{animation:flow 1.25s linear infinite}}
+@keyframes flow{to{stroke-dashoffset:-44}}
+#warnings:not(:empty){color:var(--error);font-weight:600}
+#fields label{min-width:0}
+#fields input,#fields select{width:100%}
 </style>
 </head>
 <body>
@@ -96,6 +105,7 @@ footer{padding-bottom:24px}
 <div id="fields"></div><p id="error" role="alert"></p>
 <div class="row"><a id="online" target="_blank" rel="noopener noreferrer"></a><small>SI · USD</small></div></section>
 <section><h2 id="estimate"></h2><div role="status" id="results"></div>
+<div id="diagram" hidden><svg viewBox="0 0 360 146" aria-hidden="true"></svg></div>
 <div id="study" hidden><svg viewBox="0 0 350 132" aria-hidden="true"></svg>
 <div class="row"><p></p><button></button></div></div>
 <p id="warnings"></p><h2 id="formula"></h2><p id="method"></p></section>

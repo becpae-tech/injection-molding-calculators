@@ -1,5 +1,17 @@
 # Changes
 
+## 0.7.1
+
+Track scope, limitations and pending evidence for 16 models. Add checks for complete review records.
+
+## 0.7.0
+
+Add C09–C16 engineering screens with units, examples and 13 localized interfaces. Preserve all 48 original vectors.
+
+## 0.6.1
+
+Derive release artifacts from the manifest. Keep signed-off release intent separate from ordinary pushes. Add referral and multilingual cycle checks.
+
 ## 0.6.0
 
 Install the versioned GitHub tarball with npm. Eight named ESM functions and TypeScript declarations now accompany the existing calculate API. Formula revision stays at 1.0.0.

@@ -14,6 +14,15 @@ const keys={
  C06:{f:'fill',h:'hold',c:'cool',u:'recover',o:'open',n:'count',overlap:'parallel'}, C07:common,
  C08:{q:'count',af:'fixed',av:'per',bf:'fixed',bv:'per',min:'min',max:'max'}
 }
+for(const [id,m] of Object.entries(models)){
+ titles[id]='eng.'+m.title
+ keys[id]=Object.fromEntries(m.fields.map(f=>[f.key,f.label]))
+}
+function term(key){
+ const alias={'Angle margin':'Margin','Opening margin':'Margin','Release margin':'Margin','Wall margin':'Margin','Spare positions':'Margin','Side travel':'Slide travel','Pin angle':'Proposed angle','Lifter angle':'Proposed angle','Gate width':'Width','Bore diameter':'Diameter','Available width':'Width','Cooling duty':'Heat load'}
+ const existing={'Hold time':'hold','Density':'density','Order quantity':'order','Cycle time':'duration','Cavities':'n','Part mass':'weight','Fill time':'fill'}
+ return t['eng.'+(alias[key]||key)]??t[existing[key]]??key
+}
 const resultKeys={unit:'cost',g:'weight',oz:'weight',volume:'volume',high:'high',highOz:'high',mm:'cavity',kn:'force',area:'runnerArea',base:'base',tf:'force',short:'force',sec:'duration',hour:'output',kg:'resin',shot:'shot',cycles:'cycles',made:'total',good:'good',surplus:'surplus',runner:'runner',purge:'purge',hours:'machineHours',resin:'resinCost',machine:'machine',setup:'setup',finish:'finish',batch:'subtotal',net:'net',allocation:'alloc',amortized:'total',cash:'cash',steel:'steel',parts:'parts',trial:'trial',other:'other',job0:'hours',subtotal:'subtotal',contingency:'reserve',total:'investment',totalA:'total',totalB:'total',cross:'cross'}
 const focusResult={C01:'unit',C05:'total',C07:'kg',C08:'delta'}
 let lang=Object.hasOwn(langs,params.get('lang'))?params.get('lang'):'en'
@@ -24,9 +33,10 @@ function normalize(v){
  return v.trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[٫,]/g,'.')
 }
 function unit(u){
- return ({'cash':'USD','/kg':'USD/kg','/h':'USD/h','/part':'USD/'+t.part,'USD/part':'USD/'+t.part,'parts/h':t.part+'/h',parts:t.part})[u]??u
+ return ({'cash':'USD','/kg':'USD/kg','/h':'USD/h','/part':'USD/'+t.part,'USD/part':'USD/'+t.part,'parts/min':t.part+'/min','parts/h':t.part+'/h',parts:t.part})[u]??u
 }
 function title(k){
+ if(models[current])return term(keys[current][k])
  if(k==='q')return t.order
  if(current==='C08'&&['af','av','bf','bv'].includes(k))return k[0].toUpperCase()+' · '+t[keys[current][k]]
  return t[keys[current][k]]
@@ -41,6 +51,11 @@ function label(k,x){
  return t[resultKeys[k]]
 }
 function describe(x){
+ if(models[current]){
+  const m=models[current]
+  get('method').textContent=m.formula+'\n'+term('limit'+current)
+  return
+ }
  const math={
   C01:t.subtotal+' ÷ '+t.order+' + '+t.investment+' ÷ '+t.lifetime,
   C02:t.volume+' × '+t.density,
@@ -60,8 +75,9 @@ function render(){
  if(current==='C08'){x.A=[x.af,x.av];x.B=[x.bf,x.bv]}
  const a=calculate(current,VERSION,x)
  describe(x)
- for(const el of get('fields').querySelectorAll('input')) el.setAttribute('aria-invalid',String(Object.hasOwn(a.errors,el.name)))
+ for(const el of get('fields').querySelectorAll('input,select')) el.setAttribute('aria-invalid',String(Object.hasOwn(a.errors,el.name)))
  const errors=Object.entries(a.errors).filter(([k])=>k!=='jobs').map(([k,v])=>{
+  if(models[current])return (keys[current][k]?title(k):t.error)+' · '+(k==='range'?t.error:v)
   const reason=k==='life'&&v.startsWith('Planned')?t.life:v.startsWith('Outside')?t.validity:v.startsWith('Enter the upper')?t.maxlow:v.includes('whole')?t.positiveCount+' (1 … 10⁹)':v.includes('multiplier')?'≥ 1':v.includes('above zero')?'> 0':v.includes('100%')?'0 ≤ % < 100':v.includes('non-negative')?'0 ≤ x < 10¹²':t.error
   return title(k)+' · '+reason
  })
@@ -69,7 +85,12 @@ function render(){
  get('results').replaceChildren()
  get('warnings').textContent=''
  showStudy(!builder && a.valid && current==='C06'?x:null)
+ get('diagram').hidden=!models[current]||!a.valid
  if(!a.valid)return
+ if(models[current]){
+  drawEngineering(current,x,a.results)
+  if(a.warnings.length)get('warnings').textContent='⚠ '+term('Negative margin')
+ }
  if(current==='C08'){
   const d=a.results.delta
   get('warnings').textContent=(d===0?t.same:t.lower+' · '+(d>0?'A':'B'))+(a.results.cross===null?' · '+t.noCross:'')
@@ -79,9 +100,9 @@ function render(){
   const row=document.createElement('div'), value=document.createElement('b')
   row.className='line';value.dir='ltr'
   const num=Number(item.text)
-  const display=item.k==='hour'&&num>=.01?fmt.format(+num.toFixed(2)):fmt.format(num)
+  const display=models[current]?fmt.format(+num.toPrecision(7)):item.k==='hour'&&num>=.01?fmt.format(+num.toFixed(2)):fmt.format(num)
   value.textContent=display+' '+unit(item.unit)
-  row.append(label(item.k,x),value);get('results').append(row)
+  row.append(models[current]?term(item.label):label(item.k,x),value);get('results').append(row)
  }
 }
 function choose(id){
@@ -95,12 +116,14 @@ function choose(id){
  const list=fields(id,initial)
  if(id==='C06')list.push(['overlap','',''])
  for(const [key,,u] of list){
-  const wrapper=document.createElement('label'),input=document.createElement('input')
+  const f=models[id]?.fields.find(f=>f.key===key)
+  const wrapper=document.createElement('label'),input=document.createElement(f?.options?'select':'input')
+  if(f?.options)for(const v of f.options)input.add(new Option(term(v),v))
   input.name=key;input.dir='ltr'
   if(key==='overlap'){input.type='checkbox';input.checked=initial[key]}
-  else{input.inputMode='decimal';input.value=initial[key]??''}
+  else{if(!f?.options)input.inputMode='decimal';input.value=initial[key]??''}
   input.oninput=()=>{initial[key]=key==='overlap'?input.checked:input.value;render()}
-  wrapper.append(title(key)+(u?' ('+unit(u)+')':''),input)
+  wrapper.append(title(key)+(u&&!(id==='C10'&&key==='depth')?' ('+unit(u)+')':''),input)
   get('fields').append(wrapper)
  }
  render()

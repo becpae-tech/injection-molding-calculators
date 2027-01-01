@@ -2,7 +2,7 @@
 
 [SuJiao Mold](https://sujiaomoju.com/ko/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=ko) · [온라인 계산 도구](https://sujiaomoju.com/ko/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=ko) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
-부품 중량, 성형 수축률, 형체력, 사이클 시간, 수지 소요량, 부품 단가, 금형 비용을 추정하고 견적을 비교하는 자바스크립트 도구 8종입니다. 영어 데모는 오프라인에서 실행됩니다.
+[사출 성형용 오픈 소스 계산기 · 16](https://becpae-tech.github.io/injection-molding-calculators/?lang=ko) · JavaScript / TypeScript · C01–C16
 
 > 독립적인 기술 검증이 아직 완료되지 않았습니다. 견적을 내거나 생산을 시작하기 전에 결과를 확인하세요.
 
@@ -25,3 +25,16 @@ node --test tests/calculators.test.mjs
 ## [참여 방법](../../CONTRIBUTING.md)
 
 결과가 다르면 입력값과 단위, 측정 조건, 직접 계산한 과정을 알려 주세요. 공개 허가를 받은 익명 데이터만 공유해 주세요.
+
+## [C06 · 성형 주기](https://becpae-tech.github.io/injection-molding-calculators/?tool=C06&lang=ko)
+
+2개 캐비티에서 보압 후 냉각과 계량을 동시에 시작하면 더 긴 공정 시간이 적용됩니다. 순차 진행하면 이론 생산량이 감소합니다.
+
+형폐 및 충전 4 s · 보압 6 s · 잔여 냉각 15 s · 계량 8 s · 형개 및 취출 5 s
+
+| 성형 주기 | 이론 생산량 |
+|---|---|
+| 4 + 6 + max(15, 8) + 5 = 30 s | 2 × 3600 / 30 = 240 개/h |
+| 4 + 6 + 15 + 8 + 5 = 38 s | 2 × 3600 / 38 ≈ 189.47 개/h |
+
+동시 시작 시 긴 시간, 순차 진행 시 합산합니다. 정지 시간 제외.

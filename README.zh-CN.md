@@ -8,7 +8,7 @@
 
 [在线试算](https://becpae-tech.github.io/injection-molding-calculators/?lang=zh-cn) · [生成嵌入代码](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=zh-cn) · [接入说明](docs/widgets.md)
 
-[下载离线演示](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.6.0/demo.html) · [公式复核](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [提供周期案例](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [纠正术语](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
+[下载离线演示](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.7.1/demo.html) · [公式复核](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [提供周期案例](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [纠正术语](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
 
 **[塑胶模具网](https://sujiaomoju.com/zh-cn/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=zh-cn)** · [在线计算器](https://sujiaomoju.com/zh-cn/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=zh-cn) · [试算模具缩水率](https://sujiaomoju.com/zh-cn/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=zh-cn)
 
@@ -16,20 +16,26 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Deutsch](docs/languages/de.md) · [Español](docs/languages/es.md) · [Français](docs/languages/fr.md) · [Português (Brasil)](docs/languages/pt-br.md) · [日本語](docs/languages/ja.md) · [Italiano](docs/languages/it.md) · [Türkçe](docs/languages/tr.md) · [한국어](docs/languages/ko.md) · [Русский](docs/languages/ru.md) · [العربية](docs/languages/ar.md) · [Tiếng Việt](docs/languages/vi.md)
 
-中英文说明附有完整案例。其余 11 种语言提供快速入门、可手算的示例和对应语言的官网入口。8 款离线工具均支持这 13 种语言。选择 C06 可查看成型周期动画。
+中英文说明附有完整案例。其余 11 种语言提供快速入门、可手算的示例和对应语言的官网入口。16 款离线工具均支持这 13 种语言。选择 C06 可查看成型周期动画。
 
 [工程案例](docs/cases.zh-CN.md) · [公式和单位](docs/formulas.md) · [参与复核](CONTRIBUTING.md)
 
 交付 1,000 件外壳，回料与冷却同时开始，能省下多少机时费？用下面的示例参数计算，每模缩短 **8 秒**，整批 511 模少用约 **68 分钟**，按每小时 60 美元计，机时费减少 **68.13 美元**。
 
-8 款基础工具都可以在浏览器或 Node.js 中离线运行，无需第三方依赖或账号。
+16 款工具都可以在浏览器或 Node.js 中离线运行，无需第三方依赖或账号。
 
 > **独立工程复核待完成。** 案例采用合成数据。测试用于核对程序行为。报价、加工或量产前，请按实际材料和工艺复核。
+
+## 工程计算与复核
+
+C09–C16 覆盖冷却时间、拔模斜度、钢材毛坯、产能、滑块、斜顶、浇口和冷却水路。以每模 2 件、周期 30 秒、OEE 85% 为例，有效产量为每小时 204 件，每天开机 16 小时可生产 3,264 件。准备时间单独扣除。OEE 已含良率时请勿重复扣减。
+
+[复核要求](docs/review.md) · [逐项证据清单](docs/review.json) · [SDK 输入与输出](docs/sdk.md)
 
 ## 安装 JavaScript 和 TypeScript 开发包
 
 ```sh
-npm install https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.6.0/injection-molding-calculators-0.6.0.tgz
+npm install https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.7.1/injection-molding-calculators-0.7.1.tgz
 ```
 
 ```js
@@ -38,7 +44,7 @@ const run = cycleTime({ mode: "measured", n: 2, t: 30 })
 if (run.valid) console.log(run.results.hour) // 240
 ```
 
-[SDK · JavaScript / TypeScript](https://github.com/becpae-tech/injection-molding-calculators/blob/v0.6.0/docs/sdk.md) · Node.js 22+ · ESM · GitHub Releases
+[SDK · JavaScript / TypeScript](https://github.com/becpae-tech/injection-molding-calculators/blob/v0.7.1/docs/sdk.md) · Node.js 22+ · ESM · GitHub Releases
 
 ## 一模两穴的最后 5 秒
 
@@ -67,7 +73,7 @@ if (run.valid) console.log(run.results.hour) // 240
 ```sh
 node examples/compare.mjs
 node examples/batch.mjs
-node --test tests/calculators.test.mjs
+npm test
 node examples/build-demo.mjs
 ```
 
@@ -83,6 +89,14 @@ node examples/build-demo.mjs
 | C06 | [成型周期](https://sujiaomoju.com/zh-cn/calculators/cycle-time/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=zh-cn) | 比较冷却与螺杆回料并行或串行的节拍 |
 | C07 | [原料采购量](https://sujiaomoju.com/zh-cn/calculators/resin-consumption/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=zh-cn) | 计算整模次数、水口和清机料 |
 | C08 | [两份报价比较](https://sujiaomoju.com/zh-cn/calculators/quote-comparison/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=zh-cn) | 在共同报价有效范围内计算盈亏平衡点 |
+| C09 | [塑料冷却时间](https://sujiaomoju.com/zh-cn/calculators/plastic-cooling-time/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=zh-cn) | 分开计算总冷却时间与保压后剩余冷却时间 |
+| C10 | [拔模斜度](https://sujiaomoju.com/zh-cn/calculators/draft-angle/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=zh-cn) | 核对单边偏移和双边尺寸差 |
+| C11 | [钢材毛坯成本](https://sujiaomoju.com/zh-cn/calculators/mold-steel-weight/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=zh-cn) | 按加工余量估算毛坯重量和采购价 |
+| C12 | [产能与交期](https://sujiaomoju.com/zh-cn/calculators/production-output/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=zh-cn) | 按周期和 OEE 估算产能与工期 |
+| C13 | [滑块与斜导柱](https://sujiaomoju.com/zh-cn/calculators/slider-stroke/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=zh-cn) | 核对侧向抽芯需要的开模行程 |
+| C14 | [斜顶行程](https://sujiaomoju.com/zh-cn/calculators/lifter-stroke/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=zh-cn) | 检查脱扣行程和剩余空间 |
+| C15 | [浇口尺寸](https://sujiaomoju.com/zh-cn/calculators/gate-size/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=zh-cn) | 比较圆形和侧浇口截面 |
+| C16 | [冷却水路与热负荷](https://sujiaomoju.com/zh-cn/calculators/cooling-channel-heat-load/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=zh-cn) | 估算热负荷与冷却水流量 |
 
 ## 代码示例
 

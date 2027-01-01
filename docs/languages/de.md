@@ -2,7 +2,7 @@
 
 [SuJiao Mold](https://sujiaomoju.com/de/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=de) · [Online-Rechner](https://sujiaomoju.com/de/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=de) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
-Mit acht JavaScript-Rechnern lassen sich Teilegewicht, Schwindung, Schließkraft, Zykluszeit, Materialbedarf sowie Teile- und Werkzeugkosten abschätzen und Angebote vergleichen. Die englische Demo läuft offline.
+[Open-Source-Rechner für den Kunststoffspritzguss · 16](https://becpae-tech.github.io/injection-molding-calculators/?lang=de) · JavaScript / TypeScript · C01–C16
 
 > Eine unabhängige technische Prüfung steht noch aus. Prüfen Sie die Ergebnisse vor der Kalkulation und Fertigung.
 
@@ -25,3 +25,16 @@ node --test tests/calculators.test.mjs
 ## [Mitwirken](../../CONTRIBUTING.md)
 
 Abweichung gefunden? Bitte nennen Sie Eingaben, Einheiten, Messbedingungen und Ihre eigene Rechnung. Teilen Sie nur freigegebene, anonymisierte Daten.
+
+## [C06 · Zykluszeit](https://becpae-tech.github.io/injection-molding-calculators/?tool=C06&lang=de)
+
+Bei zwei Kavitäten laufen Nachkühlen und Dosieren gleichzeitig an. Die längere Phase bestimmt die Dauer. Bei nacheinander ablaufenden Phasen sinkt der theoretische Ausstoß.
+
+Schließen und Füllen 4 s · Nachdruck 6 s · Restkühlung 15 s · Dosieren 8 s · Öffnen und Auswerfen 5 s
+
+| Zykluszeit | Theoretischer Ausstoß |
+|---|---|
+| 4 + 6 + max(15, 8) + 5 = 30 s | 2 × 3600 / 30 = 240 Stück/h |
+| 4 + 6 + 15 + 8 + 5 = 38 s | 2 × 3600 / 38 ≈ 189.47 Stück/h |
+
+Bei gemeinsamem Start gilt die längere Zeit, sonst die Summe. Ohne Stillstände.

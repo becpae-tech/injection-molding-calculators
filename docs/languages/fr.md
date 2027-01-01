@@ -2,7 +2,7 @@
 
 [SuJiao Mold](https://sujiaomoju.com/fr/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=fr) · [Calculateurs en ligne](https://sujiaomoju.com/fr/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=fr) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
-Huit outils JavaScript pour estimer la masse de la pièce, le retrait, la force de fermeture, le temps de cycle, la consommation de matière et les coûts de la pièce et du moule, puis comparer les devis. La démo en anglais fonctionne hors ligne.
+[Calculateurs libres pour l’injection plastique · 16](https://becpae-tech.github.io/injection-molding-calculators/?lang=fr) · JavaScript / TypeScript · C01–C16
 
 > La validation technique indépendante reste à faire. Vérifiez les résultats avant tout devis ou lancement en production.
 
@@ -25,3 +25,16 @@ node --test tests/calculators.test.mjs
 ## [Contribuer](../../CONTRIBUTING.md)
 
 Un écart à signaler ? Précisez les valeurs saisies, les unités, les conditions de mesure et votre propre calcul. Ne publiez que des données anonymisées dont la diffusion est autorisée.
+
+## [C06 · Temps de cycle](https://becpae-tech.github.io/injection-molding-calculators/?tool=C06&lang=fr)
+
+Avec deux empreintes, le refroidissement restant et le dosage démarrent ensemble. La phase la plus longue fixe la durée. En séquence, la production théorique diminue.
+
+Fermeture et remplissage 4 s · Maintien 6 s · Refroidissement restant 15 s · Dosage 8 s · Ouverture et éjection 5 s
+
+| Temps de cycle | Cadence théorique |
+|---|---|
+| 4 + 6 + max(15, 8) + 5 = 30 s | 2 × 3600 / 30 = 240 pièce/h |
+| 4 + 6 + 15 + 8 + 5 = 38 s | 2 × 3600 / 38 ≈ 189.47 pièce/h |
+
+Départ simultané, retenir le temps le plus long. Sinon additionner. Hors arrêts.

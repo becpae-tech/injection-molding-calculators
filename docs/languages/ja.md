@@ -2,7 +2,7 @@
 
 [SuJiao Mold](https://sujiaomoju.com/ja/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=ja) · [オンライン計算ツール](https://sujiaomoju.com/ja/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=ja) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
-部品重量、成形収縮率、型締力、成形サイクル、樹脂使用量、部品単価、金型費の試算と見積もりの比較ができる、8 種類の JavaScript ツールです。英語版のデモはオフラインで動作します。
+[射出成形のためのオープンソース計算ツール · 16](https://becpae-tech.github.io/injection-molding-calculators/?lang=ja) · JavaScript / TypeScript · C01–C16
 
 > 第三者による技術検証は未完了です。見積もりや製造に使う前に必ず結果を確認してください。
 
@@ -25,3 +25,16 @@ node --test tests/calculators.test.mjs
 ## [参加方法](../../CONTRIBUTING.md)
 
 結果が異なる場合は、入力値、単位、測定条件、ご自身の計算方法をお知らせください。公開許可を得た匿名データのみを使用してください。
+
+## [C06 · 成形サイクル](https://becpae-tech.github.io/injection-molding-calculators/?tool=C06&lang=ja)
+
+2個取りで、保圧後の冷却と計量を同時に始めると、長い方の時間だけが必要です。順番に行うと理論生産量は下がります。
+
+型閉じと充填 4 s · 保圧 6 s · 残りの冷却 15 s · 計量 8 s · 型開きと突き出し 5 s
+
+| 成形サイクル | 理論生産数 |
+|---|---|
+| 4 + 6 + max(15, 8) + 5 = 30 s | 2 × 3600 / 30 = 240 個/h |
+| 4 + 6 + 15 + 8 + 5 = 38 s | 2 × 3600 / 38 ≈ 189.47 個/h |
+
+同時開始は長い方、順次開始は合計を使用。停止時間を除く。

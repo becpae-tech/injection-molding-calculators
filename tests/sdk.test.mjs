@@ -2,9 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as sdk from 'injection-molding-calculators'
 
-const names = ['partCost','partWeight','moldShrinkage','clampingForce','moldCost','cycleTime','resinConsumption','compareQuotes']
+const names = ['partCost','partWeight','moldShrinkage','clampingForce','moldCost','cycleTime','resinConsumption','compareQuotes','coolingTime','draftAngle','steelBlankCost','productionOutput','sliderStroke','lifterStroke','gateSize','coolingCircuit']
 for (const [i, name] of names.entries()) {
- const id = 'C0'+(i+1)
+ const id = 'C'+String(i+1).padStart(2,'0')
  test(name+' uses the same engine as '+id, () => {
   const input = sdk.specs[id][5]
   const actual = sdk[name](input)

@@ -1,8 +1,8 @@
 {
   "name": "injection-molding-calculators",
-  "version": "0.6.0",
+  "version": "0.7.1",
   "private": true,
-  "description": "Eight injection molding calculations for Node.js and browsers, with reproducible examples",
+  "description": "Sixteen injection molding calculations for Node.js and browsers, with reproducible examples",
   "type": "module",
   "exports": {
     ".": {
@@ -45,7 +45,10 @@
     "src/tool-core.js",
     "NOTICE",
     "docs/sdk.md",
-    "docs/formulas.md"
+    "docs/formulas.md",
+    "src/engineering.js",
+    "docs/review.json",
+    "docs/review.md"
   ],
   "sideEffects": false
 }

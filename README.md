@@ -2,21 +2,21 @@
 
 # Injection molding calculators
 
-[Try all 8 calculators](https://becpae-tech.github.io/injection-molding-calculators/) · [Embed a calculator](https://becpae-tech.github.io/injection-molding-calculators/?builder=1) · [Integration guide](docs/widgets.md)
+[Try all 16 calculators](https://becpae-tech.github.io/injection-molding-calculators/) · [Embed a calculator](https://becpae-tech.github.io/injection-molding-calculators/?builder=1) · [Integration guide](docs/widgets.md)
 
 [![Release](https://img.shields.io/github/v/release/becpae-tech/injection-molding-calculators?color=0865c4)](https://github.com/becpae-tech/injection-molding-calculators/releases) [![Regression tests](https://github.com/becpae-tech/injection-molding-calculators/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/becpae-tech/injection-molding-calculators/actions/workflows/test.yml) [![License](https://img.shields.io/badge/license-Apache--2.0-155a91)](LICENSE) [![Language guides](https://img.shields.io/badge/guides-13_languages-107867)](https://github.com/becpae-tech/injection-molding-calculators/tree/main/docs/languages) [![Stars](https://img.shields.io/github/stars/becpae-tech/injection-molding-calculators?style=flat)](https://github.com/becpae-tech/injection-molding-calculators/stargazers)
 
 **Open-source engineering calculators for injection molding professionals.**
 
-[Download the offline demo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.6.0/demo.html) · [Check a formula](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [Share a cycle study](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [Improve a translation](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
+[Download the offline demo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.7.1/demo.html) · [Check a formula](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [Share a cycle study](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [Improve a translation](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
 
 **[SuJiao Mold](https://sujiaomoju.com/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en)** · [Online calculators](https://sujiaomoju.com/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en) · [Try mold shrinkage](https://sujiaomoju.com/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en)
 
-Eight free, open-source tools for injection molding engineers, mold makers and buyers. Estimate part weight, shrinkage, clamping force, cycle time, resin use and tooling and part costs. Compare two quotes at the same order volume.
+Sixteen free, open-source tools for injection molding engineers, mold makers and buyers. Estimate part weight, shrinkage, clamping force, cycle time, resin use and tooling and part costs. Compare two quotes at the same order volume.
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Deutsch](docs/languages/de.md) · [Español](docs/languages/es.md) · [Français](docs/languages/fr.md) · [Português (Brasil)](docs/languages/pt-br.md) · [日本語](docs/languages/ja.md) · [Italiano](docs/languages/it.md) · [Türkçe](docs/languages/tr.md) · [한국어](docs/languages/ko.md) · [Русский](docs/languages/ru.md) · [العربية](docs/languages/ar.md) · [Tiếng Việt](docs/languages/vi.md)
 
-The English and Chinese guides include worked cases. The other 11 languages have quick starts with local links and a calculation you can check by hand. All eight calculators support all 13 languages offline. Select C06 for an animated cycle example.
+The English and Chinese guides include worked cases. The other 11 languages include localized shrinkage and cycle checks. All sixteen calculators support all 13 languages offline. Select C06 for an animated cycle example.
 
 [Worked cases](docs/cases.md) · [Formulas and units](docs/formulas.md) · [Contribute a test case](CONTRIBUTING.md)
 
@@ -26,10 +26,16 @@ Run the JavaScript library offline in a browser or Node.js without an account or
 
 > **Independent engineering review pending.** The examples use synthetic inputs. Tests check software behavior. Verify material data and operating conditions before quoting, machining or production.
 
+## Engineering screens C09–C16
+
+Explore cooling time, draft, steel blanks, throughput, slider and lifter travel, gates and cooling circuits. For a two-cavity tool with a 30 s cycle, 85% OEE gives 204 parts/h. At 16 operating hours per day that is 3,264 parts before one-time setup. Check the OEE basis before adding a reject allowance.
+
+[Review scope](docs/review.md) · [Evidence register](docs/review.json) · [Distribution checks](docs/reach.md)
+
 ## Install the JavaScript and TypeScript SDK
 
 ```sh
-npm install https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.6.0/injection-molding-calculators-0.6.0.tgz
+npm install https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.7.1/injection-molding-calculators-0.7.1.tgz
 ```
 
 ```js
@@ -38,7 +44,7 @@ const run = cycleTime({ mode: "measured", n: 2, t: 30 })
 if (run.valid) console.log(run.results.hour) // 240
 ```
 
-[SDK · JavaScript / TypeScript](https://github.com/becpae-tech/injection-molding-calculators/blob/v0.6.0/docs/sdk.md) · Node.js 22+ · ESM · GitHub Releases
+[SDK · JavaScript / TypeScript](https://github.com/becpae-tech/injection-molding-calculators/blob/v0.7.1/docs/sdk.md) · Node.js 22+ · ESM · GitHub Releases
 
 ## The last five seconds of a two-cavity cycle
 
@@ -67,7 +73,7 @@ Unpack the source and run these commands from the project folder with Node.js 22
 ```sh
 node examples/compare.mjs
 node examples/batch.mjs
-node --test tests/calculators.test.mjs
+npm test
 node examples/build-demo.mjs
 ```
 
@@ -83,6 +89,14 @@ Open the generated **demo.html** in a browser. You can move this file to an offl
 | C06 | [Cycle time](https://sujiaomoju.com/calculators/cycle-time/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=en) | Compare concurrent and sequential recovery |
 | C07 | [Resin consumption](https://sujiaomoju.com/calculators/resin-consumption/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=en) | Estimate shot count, runner mass and purge |
 | C08 | [Quote comparison](https://sujiaomoju.com/calculators/quote-comparison/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=en) | Find the break-even quantity in a common price tier |
+| C09 | [Plastic cooling time](https://sujiaomoju.com/calculators/plastic-cooling-time/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=en) | Separate cooling from post-hold time |
+| C10 | [Draft angle](https://sujiaomoju.com/calculators/draft-angle/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=en) | Check the two-sided dimensional change |
+| C11 | [Steel blank cost](https://sujiaomoju.com/calculators/mold-steel-weight/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=en) | Allow for machining and price rectangular blanks |
+| C12 | [Output and lead time](https://sujiaomoju.com/calculators/production-output/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=en) | Convert cycle time and OEE to working days |
+| C13 | [Slider and angle pin](https://sujiaomoju.com/calculators/slider-stroke/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=en) | Check the opening required for a side action |
+| C14 | [Lifter travel](https://sujiaomoju.com/calculators/lifter-stroke/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=en) | Check release travel and remaining space |
+| C15 | [Gate size](https://sujiaomoju.com/calculators/gate-size/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=en) | Compare round and edge gate sections |
+| C16 | [Cooling circuit sizing](https://sujiaomoju.com/calculators/cooling-channel-heat-load/?utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=en) | Estimate heat removal and water flow |
 
 ## Use the module
 

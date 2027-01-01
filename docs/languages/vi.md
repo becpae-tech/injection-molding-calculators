@@ -2,7 +2,7 @@
 
 [SuJiao Mold](https://sujiaomoju.com/vi/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=vi) · [Công cụ trực tuyến](https://sujiaomoju.com/vi/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=vi) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
-Tám công cụ JavaScript giúp ước tính khối lượng chi tiết, độ co ngót, lực kẹp khuôn, thời gian chu kỳ, lượng nhựa tiêu thụ, giá thành chi tiết và chi phí làm khuôn, đồng thời so sánh các báo giá. Bản demo tiếng Anh chạy ngoại tuyến.
+[Bộ công cụ tính toán ép phun nhựa mã nguồn mở · 16](https://becpae-tech.github.io/injection-molding-calculators/?lang=vi) · JavaScript / TypeScript · C01–C16
 
 > Các mô hình chưa được thẩm định kỹ thuật độc lập. Hãy kiểm tra lại kết quả trước khi báo giá hoặc sản xuất.
 
@@ -25,3 +25,16 @@ node --test tests/calculators.test.mjs
 ## [Cách đóng góp](../../CONTRIBUTING.md)
 
 Bạn có kết quả khác? Hãy ghi rõ dữ liệu đầu vào, đơn vị, điều kiện đo và cách tính độc lập của bạn. Chỉ chia sẻ dữ liệu đã ẩn danh mà bạn được phép công bố.
+
+## [C06 · Thời gian chu kỳ](https://becpae-tech.github.io/injection-molding-calculators/?tool=C06&lang=vi)
+
+Với khuôn hai lòng, nếu bắt đầu làm nguội còn lại và hồi trục vít cùng lúc thì thời gian phụ thuộc vào bước dài hơn. Khi thực hiện tuần tự, sản lượng lý thuyết giảm.
+
+Đóng và điền đầy 4 s · Giữ áp 6 s · Làm mát còn lại 15 s · Hồi trục vít 8 s · Mở và đẩy sản phẩm 5 s
+
+| Thời gian chu kỳ | Sản lượng lý thuyết |
+|---|---|
+| 4 + 6 + max(15, 8) + 5 = 30 s | 2 × 3600 / 30 = 240 chiếc/h |
+| 4 + 6 + 15 + 8 + 5 = 38 s | 2 × 3600 / 38 ≈ 189.47 chiếc/h |
+
+Nếu bắt đầu cùng lúc lấy thời gian dài hơn, nếu không thì cộng. Không tính dừng máy.

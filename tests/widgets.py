@@ -31,13 +31,13 @@ with sync_playwright() as pw:
   p.select_option('#language',lang)
   p.wait_for_function('l=>document.getElementById("code").value.includes("lang="+l)',arg=lang)
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),lang
-  for i in range(1,9):
-   p.select_option('#tool','C0'+str(i))
-   fr.locator('html[lang="'+lang+'"] nav button[value=C0'+str(i)+'][aria-pressed=true]').wait_for(state='attached')
+  for i in range(1,17):
+   p.select_option('#tool','C'+str(i).zfill(2))
+   fr.locator('html[lang="'+lang+'"] nav button[value=C'+str(i).zfill(2)+'][aria-pressed=true]').wait_for(state='attached')
    fr.locator('#results b').first.wait_for()
    issues=fr.locator('body').evaluate("""b=>[b.scrollWidth>b.clientWidth,b.innerText.includes('undefined'),!!b.querySelector('#error').textContent,!b.querySelector('#online').hidden]""")
    assert not any(issues),(lang,i,issues,errors)
   print(lang,flush=True)
  assert not errors,errors
- print('widget 104 PASS')
+ print('widget 208 PASS')
  b.close()

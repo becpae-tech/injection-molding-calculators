@@ -2,7 +2,7 @@
 
 [SuJiao Mold](https://sujiaomoju.com/es/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=es) · [Calculadoras en línea](https://sujiaomoju.com/es/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=es) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
-Ocho herramientas en JavaScript para estimar el peso de la pieza, la contracción, la fuerza de cierre, el tiempo de ciclo, el consumo de resina y los costos de la pieza y del molde, y para comparar cotizaciones. La demostración en inglés funciona sin conexión.
+[Calculadoras de código abierto para moldeo por inyección · 16](https://becpae-tech.github.io/injection-molding-calculators/?lang=es) · JavaScript / TypeScript · C01–C16
 
 > La revisión técnica independiente está pendiente. Verifica los resultados antes de cotizar o fabricar.
 
@@ -25,3 +25,16 @@ node --test tests/calculators.test.mjs
 ## [Cómo colaborar](../../CONTRIBUTING.md)
 
 ¿Obtuviste otro resultado? Incluye los datos de entrada, las unidades, las condiciones de medición y tu cálculo independiente. Comparte solo datos anónimos que puedas publicar.
+
+## [C06 · Tiempo de ciclo](https://becpae-tech.github.io/injection-molding-calculators/?tool=C06&lang=es)
+
+Con dos cavidades, el enfriamiento restante y la recuperación del husillo empiezan juntos. La etapa más larga determina la duración. Si se realizan en serie, baja la producción teórica.
+
+Cierre y llenado 4 s · Mantenimiento 6 s · Enfriamiento restante 15 s · Dosificación 8 s · Apertura y expulsión 5 s
+
+| Tiempo de ciclo | Producción teórica |
+|---|---|
+| 4 + 6 + max(15, 8) + 5 = 30 s | 2 × 3600 / 30 = 240 pieza/h |
+| 4 + 6 + 15 + 8 + 5 = 38 s | 2 × 3600 / 38 ≈ 189.47 pieza/h |
+
+Si empiezan a la vez, usa el mayor tiempo. Si no, suma ambos. Sin paradas.
