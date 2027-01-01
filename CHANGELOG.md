@@ -1,5 +1,10 @@
 # Changes
 
+## 0.5.1
+
+- Added a live iframe builder with eight tools, 13 locales, light, dark and automatic themes, optional attribution, configurable dimensions and a copy fallback.
+- Added installation examples for HTML, WordPress and Shopify.
+
 ## 0.5.0
 
 - Added 13 languages, right-to-left Arabic, localized validation and retained form values across language changes.

@@ -2,11 +2,13 @@
 
 # Injection molding calculators
 
+[Try all 8 calculators](https://becpae-tech.github.io/injection-molding-calculators/) · [Embed a calculator](https://becpae-tech.github.io/injection-molding-calculators/?builder=1) · [Integration guide](docs/widgets.md)
+
 [![Release](https://img.shields.io/github/v/release/becpae-tech/injection-molding-calculators?color=0865c4)](https://github.com/becpae-tech/injection-molding-calculators/releases) [![Regression tests](https://github.com/becpae-tech/injection-molding-calculators/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/becpae-tech/injection-molding-calculators/actions/workflows/test.yml) [![License](https://img.shields.io/badge/license-Apache--2.0-155a91)](LICENSE) [![Language guides](https://img.shields.io/badge/guides-13_languages-107867)](https://github.com/becpae-tech/injection-molding-calculators/tree/main/docs/languages) [![Stars](https://img.shields.io/github/stars/becpae-tech/injection-molding-calculators?style=flat)](https://github.com/becpae-tech/injection-molding-calculators/stargazers)
 
 **Open-source engineering calculators for injection molding professionals.**
 
-[Download the offline demo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.5.0/demo.html) · [Check a formula](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [Share a cycle study](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [Improve a translation](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
+[Download the offline demo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.5.1/demo.html) · [Check a formula](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [Share a cycle study](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [Improve a translation](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
 
 **[SuJiao Mold](https://sujiaomoju.com/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en)** · [Online calculators](https://sujiaomoju.com/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en) · [Try mold shrinkage](https://sujiaomoju.com/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en)
 

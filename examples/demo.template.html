@@ -48,13 +48,49 @@ footer{padding-bottom:24px}
 [hidden]{display:none!important}
 @media(max-width:800px){nav{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}nav button{display:block;padding:9px}nav small{display:block}}
 @media(max-width:440px){#fields,.options{grid-template-columns:1fr 1fr;gap:10px}.wrap{gap:8px}#brand{font-size:17px}#language{max-width:46%}}
+#modeLink{color:white;font-size:14px}
+.embedded main{width:96%}
+.embedded .wrap{justify-content:end;padding:6px 0}
+.embedded header{background:var(--bg);border-top:5px solid var(--stripe,var(--accent))}
+.embedded .grid{gap:10px;margin:6px 0}
+.embedded section{padding:14px}
+.embedded :is(nav,h1,#modeLink,footer a),.builder nav,.builder main>.grid:not(#designer){display:none}
+.embedded footer{font-size:0}
+.embedded footer p{font-size:13px}
+#designer{grid-template-columns:minmax(280px,360px) minmax(0,1fr);align-items:start}
+#designer section{padding:18px}
+#designer .options{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#designer .wide{grid-column:1/-1}
+#designer label.inline{flex-direction:row;align-items:center;justify-content:start}
+#color{height:44px;cursor:pointer;padding:4px}
+#code{width:100%;resize:vertical;font:13px/1.55 monospace;direction:ltr;margin:10px 0;background:var(--bg)}
+#preview{display:block;border:0;max-width:100%;margin:12px auto 0}
+@media(min-width:690px){.embedded .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:870px){#designer{grid-template-columns:1fr}}
+@media(max-width:335px){#fields,#designer .options{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><strong id="brand"></strong><select id="language"></select></div></header>
+<header><div class="wrap"><strong id="brand"></strong><a id="modeLink"></a><select id="language"></select></div></header>
 <main>
 <h1></h1>
 <nav></nav>
+<div id="designer" class="grid" hidden>
+<section>
+<div class="options">
+<label class="wide"><span data-key="tools"></span><select id="tool"></select></label>
+<label><span data-key="theme"></span><select id="theme"><option value="light" data-key="light"></option><option value="dark" data-key="dark"></option><option value="auto" data-key="auto"></option></select></label>
+<label><span data-key="accent"></span><input type="color" id="color" value="#0856b4"></label>
+<label><span data-key="width"></span><input type="number" id="width" value="900" min="280" max="1600" disabled></label>
+<label><span data-key="height"></span><input type="number" id="height" value="760" min="320" max="2400"></label>
+<label class="inline wide"><input type="checkbox" id="fluid" checked><span data-key="auto"></span> (100%)</label>
+<label class="inline wide"><input type="checkbox" id="credit"><span data-key="credit"></span></label>
+</div>
+<textarea id="code" readonly rows="7" spellcheck="false"></textarea>
+<div class="row"><button id="copy" class="primary" data-key="copy"></button><span role="status" id="status"></span></div>
+</section>
+<section><h2 data-key="preview"></h2><iframe id="preview" referrerpolicy="no-referrer"></iframe></section>
+</div>
 <div class="grid">
 <section><div class="row"><h2 id="name"></h2><button id="reset"></button></div>
 <div id="fields"></div><p id="error" role="alert"></p>

@@ -24,7 +24,6 @@ jobs:
         with:
           path: public
   deploy:
-    if: github.event_name == 'workflow_dispatch' || github.event.repository.has_pages
     needs: build
     runs-on: ubuntu-latest
     permissions:

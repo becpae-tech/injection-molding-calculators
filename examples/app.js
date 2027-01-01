@@ -65,7 +65,7 @@ function render(){
  get('error').textContent=errors.join(' / ')
  get('results').replaceChildren()
  get('warnings').textContent=''
- showStudy(a.valid && current==='C06'?x:null)
+ showStudy(!builder && a.valid && current==='C06'?x:null)
  if(!a.valid)return
  if(current==='C08'){
   const d=a.results.delta
@@ -120,9 +120,10 @@ function translate(){
  nav.replaceChildren();nav.setAttribute('aria-label',t.tools)
  for(const [id,key] of Object.entries(titles)){
   const b=document.createElement('button'),tag=document.createElement('small')
-  b.value=id;tag.textContent=id;b.append(tag,t[key]);b.onclick=()=>choose(id);nav.append(b)
+  b.value=id;tag.textContent=id;b.append(tag,t[key]);b.onclick=()=>{choose(id);widgetLabels()};nav.append(b)
  }
  choose(current)
+ widgetLabels()
 }
 const study=get('study'), motion=matchMedia('(prefers-reduced-motion: reduce)')
 let frame,playing=!motion.matches,clock=0,last,stages
@@ -169,4 +170,97 @@ function paint(now){
 for(const [code,name] of Object.entries(langs))get('language').add(new Option(name,code))
 get('language').onchange=e=>{lang=e.target.value;translate()}
 get('reset').onclick=()=>{delete drafts[current];choose(current)}
+const embedded=params.get('embed')==='1'
+const builder=params.get('builder')==='1'&&!embedded
+const pageBase='https://becpae-tech.github.io/injection-molding-calculators/'
+function linkMode(mode){
+ const url=new URL(location.href)
+ url.search='';url.hash=''
+ if(mode)url.searchParams.set(mode,'1')
+ url.searchParams.set('tool',current);url.searchParams.set('lang',lang)
+ return url
+}
+const scheme=matchMedia('(prefers-color-scheme:dark)')
+function styleWidget(){
+ const dark=params.get('theme')==='dark'||(params.get('theme')==='auto'&&scheme.matches)
+ const root=document.documentElement
+ root.toggleAttribute('data-dark',dark)
+ const hex=params.get('color')
+ if(!/^[a-f0-9]{6}$/i.test(hex))return
+ const rgb=hex.match(/../g).map(v=>parseInt(v,16))
+ const luminance=channels=>channels.reduce((sum,c,i)=>{
+  const x=c/255
+  return sum+[.2126,.7152,.0722][i]*(x<=.04045?x/12.92:((x+.055)/1.055)**2.4)
+ },0)
+ // Keep text readable on both the card and the tinted result background.
+ const adjusted=rgb.slice()
+ while(dark?luminance(adjusted)<.55:luminance(adjusted)>.139){
+  for(let i=0;i<3;i++)adjusted[i]=dark?Math.min(255,adjusted[i]+6):Math.max(0,adjusted[i]-6)
+ }
+ root.style.setProperty('--accent','rgb('+adjusted.join(',')+')')
+ root.style.setProperty('--on',dark?'#071725':'#fff')
+ root.style.setProperty('--stripe','#'+hex)
+}
+function widgetLabels(){
+ const link=get('modeLink')
+ link.textContent=builder?t.tools+' ↗':t.embed+' ↗'
+ link.href=linkMode(builder?null:'builder')
+ if(embedded){
+  document.title=t[titles[current]]
+  get('brand').hidden=true
+  get('online').hidden=params.get('brand')!=='1'
+  get('online').textContent=(lang==='zh-cn'?'塑胶模具网':'SuJiao Mold')+' ↗'
+  get('online').href=get('online').href.replace('calculator_demo','widget')
+ }
+ if(!builder)return
+ document.title=t.embed+' · '+get('brand').textContent
+ document.querySelector('h1').textContent=t.embed
+ get('tool').replaceChildren(...Object.entries(titles).map(([id,k])=>new Option(t[k],id)))
+ get('tool').value=current
+ for(const el of document.querySelectorAll('[data-key]'))el.textContent=t[el.dataset.key]
+ get('code').setAttribute('aria-label',t.embed)
+ updateCode()
+}
+function updateCode(){
+ current=get('tool').value
+ const url=linkMode('embed')
+ const brand=get('credit').checked
+ url.searchParams.set('theme',get('theme').value)
+ url.searchParams.set('color',get('color').value.slice(1))
+ url.searchParams.set('brand',brand?'1':'0')
+ const w=Math.min(1600,Math.max(280,Math.round(+get('width').value)||900))
+ const width=get('fluid').checked?'100%':String(w)
+ get('width').disabled=get('fluid').checked
+ const height=Math.min(2400,Math.max(320,Math.round(+get('height').value)||760))
+ const iframe=get('preview')
+ iframe.title=t[titles[current]]
+ iframe.width=width
+ iframe.height=height
+ if(iframe.src!==url.href)iframe.src=url.href
+ const host=location.protocol!=='https:'||['localhost','127.0.0.1'].includes(location.hostname)?pageBase:url.origin+url.pathname
+ const src=(host+url.search).replaceAll('&','&amp;')
+ get('code').value='<iframe src="'+src+'" title="'+iframe.title.replaceAll('&','&amp;').replaceAll('"','&quot;')+'" width="'+width+'" height="'+height+'" style="border:0;max-width:100%" loading="lazy" referrerpolicy="no-referrer"></iframe>'
+ get('modeLink').href=linkMode(null)
+ get('status').textContent=''
+}
+if(embedded){
+ document.body.classList.add('embedded')
+ styleWidget()
+ scheme.addEventListener('change',styleWidget)
+}
+if(builder){
+ document.body.classList.add('builder')
+ get('designer').hidden=false
+ get('tool').onchange=updateCode
+ get('designer').oninput=updateCode
+ for(const name of ['width','height'])get(name).onchange=()=>{
+  get(name).value=get('preview')[name]
+  updateCode()
+ }
+ get('copy').onclick=async()=>{
+  const code=get('code')
+  try{await navigator.clipboard.writeText(code.value);get('status').textContent=t.copied}
+  catch{code.focus();code.select();get('status').textContent=t.manual}
+ }
+}
 translate()
