@@ -3,6 +3,7 @@
     "id": "C02",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "g": 52,
@@ -19,6 +20,7 @@
     "id": "C02",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "g": 52,
@@ -39,6 +41,7 @@
     "id": "C02",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "g": 52,
@@ -55,6 +58,7 @@
     "id": "C02",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "v"
     ],
@@ -65,6 +69,7 @@
     "id": "C02",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "v"
     ],
@@ -75,6 +80,7 @@
     "id": "C02",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "d"
     ],
@@ -85,6 +91,7 @@
     "id": "C02",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "d2"
     ],
@@ -95,6 +102,7 @@
     "id": "C02",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "v"
     ],
@@ -105,6 +113,7 @@
     "id": "C02",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "v"
     ],
@@ -115,6 +124,7 @@
     "id": "C02",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "units"
     ],
@@ -125,6 +135,7 @@
     "id": "C02",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "mode"
     ],
@@ -135,6 +146,7 @@
     "id": "C02",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "g": 0.1,
@@ -151,6 +163,7 @@
     "id": "C03",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "mm": 100
@@ -163,6 +176,7 @@
     "id": "C03",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "mm": 99
@@ -175,6 +189,7 @@
     "id": "C03",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "mm": 100,
@@ -189,6 +204,7 @@
     "id": "C03",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "mm": 97.02,
@@ -203,6 +219,9 @@
     "id": "C03",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [
+      "Expansion detected. Check measurement and conditioning."
+    ],
     "errors": [],
     "results": {
       "pct": -1.0101010101010102
@@ -215,6 +234,7 @@
     "id": "C03",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "pct": 9.090909090909092
@@ -227,6 +247,7 @@
     "id": "C03",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "s"
     ],
@@ -237,6 +258,7 @@
     "id": "C03",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "s"
     ],
@@ -247,6 +269,7 @@
     "id": "C03",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "s2"
     ],
@@ -257,6 +280,7 @@
     "id": "C03",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "x"
     ],
@@ -267,6 +291,7 @@
     "id": "C03",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "mode"
     ],
@@ -277,6 +302,7 @@
     "id": "C03",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "s"
     ],
@@ -287,6 +313,7 @@
     "id": "C03",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "mm": 9900000000
@@ -299,6 +326,7 @@
     "id": "C06",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "sec": 30,
@@ -313,6 +341,7 @@
     "id": "C06",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "sec": 38,
@@ -327,6 +356,7 @@
     "id": "C06",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "sec": 33,
@@ -341,6 +371,7 @@
     "id": "C06",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "overlap"
     ],
@@ -351,6 +382,7 @@
     "id": "C06",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "sec": 30,
@@ -365,6 +397,7 @@
     "id": "C06",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "n"
     ],
@@ -375,6 +408,7 @@
     "id": "C06",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "t"
     ],
@@ -385,6 +419,7 @@
     "id": "C06",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "n"
     ],
@@ -395,6 +430,7 @@
     "id": "C06",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "sec": 4,
@@ -409,6 +445,7 @@
     "id": "C06",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "o"
     ],
@@ -419,6 +456,7 @@
     "id": "C06",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "f"
     ],
@@ -429,6 +467,7 @@
     "id": "C06",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "mode"
     ],
@@ -439,6 +478,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "hour": 204,
@@ -461,6 +501,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "hour": 204,
@@ -483,6 +524,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "hour": 204,
@@ -505,6 +547,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "hour": 52224,
@@ -527,6 +570,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "hour": 204,
@@ -549,6 +593,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "shifts"
     ],
@@ -559,6 +604,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "hours"
     ],
@@ -569,6 +615,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "hour": 240,
@@ -591,6 +638,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "oee"
     ],
@@ -601,6 +649,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "oee"
     ],
@@ -611,6 +660,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "shifts"
     ],
@@ -621,6 +671,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "cycle"
     ],
@@ -631,6 +682,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "qty"
     ],
@@ -641,6 +693,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "n"
     ],
@@ -651,6 +704,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "range"
     ],
@@ -661,6 +715,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "units"
     ],
@@ -671,6 +726,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "currency"
     ],
@@ -681,6 +737,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "hour": 240,
@@ -703,6 +760,7 @@
     "id": "C02",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "g": 1.04e-12,
@@ -719,6 +777,7 @@
     "id": "C02",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "v"
     ],
@@ -729,6 +788,7 @@
     "id": "C02",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "g": 1039999999999.48,
@@ -745,6 +805,7 @@
     "id": "C02",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "H",
       "L",
@@ -757,6 +818,7 @@
     "id": "C02",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "d"
     ],
@@ -767,6 +829,7 @@
     "id": "C03",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "mm": 99,
@@ -781,6 +844,7 @@
     "id": "C03",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "pct": 0
@@ -793,6 +857,7 @@
     "id": "C03",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "y"
     ],
@@ -803,6 +868,7 @@
     "id": "C03",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "s2"
     ],
@@ -813,6 +879,7 @@
     "id": "C03",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "mm": 4.122674710910005
@@ -825,6 +892,7 @@
     "id": "C06",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "n"
     ],
@@ -835,6 +903,7 @@
     "id": "C06",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "sec": 0.001,
@@ -849,6 +918,7 @@
     "id": "C06",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "sec": 23,
@@ -863,6 +933,7 @@
     "id": "C06",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "c",
       "h"
@@ -874,6 +945,7 @@
     "id": "C06",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "overlap"
     ],
@@ -884,6 +956,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "hour": 204,
@@ -906,6 +979,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "hours"
     ],
@@ -916,6 +990,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "hour": 6120000000,
@@ -938,6 +1013,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "hour": 2.4000000000000003e-7,
@@ -960,6 +1036,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "oee"
     ],
@@ -970,6 +1047,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "qty"
     ],
@@ -980,6 +1058,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "hour": 1,
@@ -1002,6 +1081,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "hour": 2,
@@ -1024,6 +1104,7 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": true,
+    "warnings": [],
     "errors": [],
     "results": {
       "hour": 204,
@@ -1046,10 +1127,2096 @@
     "id": "C12",
     "version": "1.0.0",
     "valid": false,
+    "warnings": [],
     "errors": [
       "cycle"
     ],
     "results": {},
     "units": {}
+  },
+  {
+    "id": "C01",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "kg": 57.21,
+      "shot": 110,
+      "cycles": 511,
+      "made": 1022,
+      "good": 1001.56,
+      "surplus": 1.56,
+      "runner": 3.066,
+      "purge": 1,
+      "hours": 4.258333333333334,
+      "resin": 171.63,
+      "machine": 255.5,
+      "setup": 100,
+      "finish": 200,
+      "batch": 727.13,
+      "net": 0.72713,
+      "allocation": 0.33,
+      "unit": 1.05713,
+      "amortized": 1057.13,
+      "cash": 10627.13
+    },
+    "units": {
+      "kg": "kg",
+      "shot": "g",
+      "cycles": "",
+      "made": "",
+      "good": "",
+      "surplus": "",
+      "runner": "kg",
+      "purge": "kg",
+      "hours": "h",
+      "resin": "USD",
+      "machine": "USD",
+      "setup": "USD",
+      "finish": "USD",
+      "batch": "USD",
+      "net": "USD/part",
+      "allocation": "USD/part",
+      "unit": "USD/part",
+      "amortized": "USD",
+      "cash": "USD"
+    }
+  },
+  {
+    "id": "C01",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "life"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C01",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "kg": 57.21,
+      "shot": 110,
+      "cycles": 511,
+      "made": 1022,
+      "good": 1001.56,
+      "surplus": 1.56,
+      "runner": 3.066,
+      "purge": 1,
+      "hours": 4.258333333333334,
+      "resin": 171.63,
+      "machine": 255.5,
+      "setup": 100,
+      "finish": 200,
+      "batch": 727.13,
+      "net": 0.72713,
+      "allocation": 0.33,
+      "unit": 1.05713,
+      "amortized": 1057.13,
+      "cash": 10627.13
+    },
+    "units": {
+      "kg": "kg",
+      "shot": "g",
+      "cycles": "",
+      "made": "",
+      "good": "",
+      "surplus": "",
+      "runner": "kg",
+      "purge": "kg",
+      "hours": "h",
+      "resin": "CNY",
+      "machine": "CNY",
+      "setup": "CNY",
+      "finish": "CNY",
+      "batch": "CNY",
+      "net": "CNY/part",
+      "allocation": "CNY/part",
+      "unit": "CNY/part",
+      "amortized": "CNY",
+      "cash": "CNY"
+    }
+  },
+  {
+    "id": "C01",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "price"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C01",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "kg": 1.162,
+      "shot": 162,
+      "cycles": 1,
+      "made": 3,
+      "good": 3,
+      "surplus": 1,
+      "runner": 0.006,
+      "purge": 1,
+      "hours": 0.008333333333333333,
+      "resin": 3.486,
+      "machine": 0.5,
+      "setup": 100,
+      "finish": 0.4,
+      "batch": 104.386,
+      "net": 52.193,
+      "allocation": 0.33,
+      "unit": 52.523,
+      "amortized": 105.046,
+      "cash": 10004.386
+    },
+    "units": {
+      "kg": "kg",
+      "shot": "g",
+      "cycles": "",
+      "made": "",
+      "good": "",
+      "surplus": "",
+      "runner": "kg",
+      "purge": "kg",
+      "hours": "h",
+      "resin": "USD",
+      "machine": "USD",
+      "setup": "USD",
+      "finish": "USD",
+      "batch": "USD",
+      "net": "USD/part",
+      "allocation": "USD/part",
+      "unit": "USD/part",
+      "amortized": "USD",
+      "cash": "USD"
+    }
+  },
+  {
+    "id": "C01",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "b"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C01",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "life"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C01",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "currency"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C01",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "kg": 57.21,
+      "shot": 110,
+      "cycles": 511,
+      "made": 1022,
+      "good": 1001.56,
+      "surplus": 1.56,
+      "runner": 3.066,
+      "purge": 1,
+      "hours": 4.258333333333334,
+      "resin": 171.63,
+      "machine": 255.5,
+      "setup": 100,
+      "finish": 3,
+      "batch": 530.13,
+      "net": 0.53013,
+      "allocation": 0.33,
+      "unit": 0.86013,
+      "amortized": 860.13,
+      "cash": 10430.13
+    },
+    "units": {
+      "kg": "kg",
+      "shot": "g",
+      "cycles": "",
+      "made": "",
+      "good": "",
+      "surplus": "",
+      "runner": "kg",
+      "purge": "kg",
+      "hours": "h",
+      "resin": "USD",
+      "machine": "USD",
+      "setup": "USD",
+      "finish": "USD",
+      "batch": "USD",
+      "net": "USD/part",
+      "allocation": "USD/part",
+      "unit": "USD/part",
+      "amortized": "USD",
+      "cash": "USD"
+    }
+  },
+  {
+    "id": "C04",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "kn": 726,
+      "area": 16500,
+      "base": 660,
+      "tf": 74.03139706219758,
+      "short": 81.6056463451949
+    },
+    "units": {
+      "kn": "kN",
+      "area": "mm²",
+      "base": "kN",
+      "tf": "tf",
+      "short": "tonf"
+    }
+  },
+  {
+    "id": "C04",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "kn": 352,
+      "area": 8000,
+      "base": 320,
+      "tf": 35.894010696823074,
+      "short": 39.56637398554904
+    },
+    "units": {
+      "kn": "kN",
+      "area": "mm²",
+      "base": "kN",
+      "tf": "tf",
+      "short": "tonf"
+    }
+  },
+  {
+    "id": "C04",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "p"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C04",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "kn": 704,
+      "area": 16000,
+      "base": 640,
+      "tf": 71.78802139364615,
+      "short": 79.13274797109808
+    },
+    "units": {
+      "kn": "kN",
+      "area": "mm²",
+      "base": "kN",
+      "tf": "tf",
+      "short": "tonf"
+    }
+  },
+  {
+    "id": "C04",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "mode"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C04",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "k"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C04",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "n"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C04",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "kn": 22.186864197442823,
+      "area": 504.246913578246,
+      "base": 20.16987654312984,
+      "tf": 2.262430513727198,
+      "short": 2.4939027454619636
+    },
+    "units": {
+      "kn": "kN",
+      "area": "mm²",
+      "base": "kN",
+      "tf": "tf",
+      "short": "tonf"
+    }
+  },
+  {
+    "id": "C04",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "units"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C05",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "steel": 3000,
+      "parts": 1000,
+      "trial": 500,
+      "other": 500,
+      "job0": 4000,
+      "subtotal": 9000,
+      "contingency": 900,
+      "total": 9900
+    },
+    "units": {
+      "steel": "USD",
+      "parts": "USD",
+      "trial": "USD",
+      "other": "USD",
+      "job0": "USD",
+      "subtotal": "USD",
+      "contingency": "USD",
+      "total": "USD"
+    }
+  },
+  {
+    "id": "C05",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "steel": 3000,
+      "parts": 1000,
+      "trial": 500,
+      "other": 500,
+      "subtotal": 5000,
+      "contingency": 500,
+      "total": 5500
+    },
+    "units": {
+      "steel": "USD",
+      "parts": "USD",
+      "trial": "USD",
+      "other": "USD",
+      "subtotal": "USD",
+      "contingency": "USD",
+      "total": "USD"
+    }
+  },
+  {
+    "id": "C05",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "steel": 3000,
+      "parts": 1000,
+      "trial": 500,
+      "other": 500,
+      "job0": 2,
+      "job1": 12,
+      "subtotal": 5014,
+      "contingency": 501.4,
+      "total": 5515.4
+    },
+    "units": {
+      "steel": "USD",
+      "parts": "USD",
+      "trial": "USD",
+      "other": "USD",
+      "job0": "USD",
+      "job1": "USD",
+      "subtotal": "USD",
+      "contingency": "USD",
+      "total": "USD"
+    }
+  },
+  {
+    "id": "C05",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "fee0",
+      "jobs"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C05",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "jobs"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C05",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "jobs"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C05",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "steel": 3000,
+      "parts": 1000,
+      "trial": 500,
+      "other": 500,
+      "job0": 4000,
+      "subtotal": 9000,
+      "contingency": 0,
+      "total": 9000
+    },
+    "units": {
+      "steel": "EUR",
+      "parts": "EUR",
+      "trial": "EUR",
+      "other": "EUR",
+      "job0": "EUR",
+      "subtotal": "EUR",
+      "contingency": "EUR",
+      "total": "EUR"
+    }
+  },
+  {
+    "id": "C05",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "steel"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C05",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "jobs"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C07",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "kg": 57.21,
+      "shot": 110,
+      "cycles": 511,
+      "made": 1022,
+      "good": 1001.56,
+      "surplus": 1.56,
+      "runner": 3.066,
+      "purge": 1
+    },
+    "units": {
+      "kg": "kg",
+      "shot": "g",
+      "cycles": "",
+      "made": "",
+      "good": "",
+      "surplus": "",
+      "runner": "kg",
+      "purge": "kg"
+    }
+  },
+  {
+    "id": "C07",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "kg": 6.5,
+      "shot": 110,
+      "cycles": 50,
+      "made": 100,
+      "good": 99,
+      "surplus": 0,
+      "runner": 0.3,
+      "purge": 1
+    },
+    "units": {
+      "kg": "kg",
+      "shot": "g",
+      "cycles": "",
+      "made": "",
+      "good": "",
+      "surplus": "",
+      "runner": "kg",
+      "purge": "kg"
+    }
+  },
+  {
+    "id": "C07",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "kg": 0.058,
+      "shot": 58,
+      "cycles": 1,
+      "made": 1,
+      "good": 1,
+      "surplus": 0,
+      "runner": 0.006,
+      "purge": 0
+    },
+    "units": {
+      "kg": "kg",
+      "shot": "g",
+      "cycles": "",
+      "made": "",
+      "good": "",
+      "surplus": "",
+      "runner": "kg",
+      "purge": "kg"
+    }
+  },
+  {
+    "id": "C07",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "n"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C07",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "w"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C07",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "r"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C07",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "b"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C07",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "b"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C07",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "q"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C08",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [
+      "A costs less at this quantity.",
+      "A lower before intersection. B lower after. Equal at 7500 parts."
+    ],
+    "errors": [],
+    "results": {
+      "totalA": 7200,
+      "totalB": 9800,
+      "delta": 2600,
+      "cross": 7500,
+      "first": 7501
+    },
+    "units": {
+      "totalA": "USD",
+      "totalB": "USD",
+      "delta": "USD",
+      "cross": "parts",
+      "first": "parts"
+    }
+  },
+  {
+    "id": "C08",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [
+      "Equal at this quantity.",
+      "A lower before intersection. B lower after. Equal at 7500 parts."
+    ],
+    "errors": [],
+    "results": {
+      "totalA": 15000,
+      "totalB": 15000,
+      "delta": 0,
+      "cross": 7500,
+      "first": 7501
+    },
+    "units": {
+      "totalA": "USD",
+      "totalB": "USD",
+      "delta": "USD",
+      "cross": "parts",
+      "first": "parts"
+    }
+  },
+  {
+    "id": "C08",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "q"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C08",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [
+      "Equal at this quantity.",
+      "Identical cost lines."
+    ],
+    "errors": [],
+    "results": {
+      "totalA": 1001,
+      "totalB": 1001,
+      "delta": 0,
+      "cross": null
+    },
+    "units": {
+      "totalA": "USD",
+      "totalB": "USD",
+      "delta": "USD"
+    }
+  },
+  {
+    "id": "C08",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [
+      "A costs less at this quantity.",
+      "Parallel costs. No tie."
+    ],
+    "errors": [],
+    "results": {
+      "totalA": 1001,
+      "totalB": 1002,
+      "delta": 1,
+      "cross": null
+    },
+    "units": {
+      "totalA": "USD",
+      "totalB": "USD",
+      "delta": "USD"
+    }
+  },
+  {
+    "id": "C08",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "comparable"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C08",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "comparable"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C08",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [
+      "A costs less at this quantity.",
+      "A lower before intersection. B lower after. Equal at 7500 parts."
+    ],
+    "errors": [],
+    "results": {
+      "totalA": 13200,
+      "totalB": 13800,
+      "delta": 600,
+      "cross": 7500
+    },
+    "units": {
+      "totalA": "USD",
+      "totalB": "USD",
+      "delta": "USD",
+      "cross": "parts"
+    }
+  },
+  {
+    "id": "C08",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [
+      "A costs less at this quantity.",
+      "B lower before intersection. A lower after. Equal at 80 parts."
+    ],
+    "errors": [],
+    "results": {
+      "totalA": 210,
+      "totalB": 302,
+      "delta": 92,
+      "cross": 80,
+      "first": 81
+    },
+    "units": {
+      "totalA": "USD",
+      "totalB": "USD",
+      "delta": "USD",
+      "cross": "parts",
+      "first": "parts"
+    }
+  },
+  {
+    "id": "C08",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [
+      "B costs less at this quantity.",
+      "A lower before intersection. B lower after."
+    ],
+    "errors": [],
+    "results": {
+      "totalA": 3000,
+      "totalB": 1007,
+      "delta": -1993,
+      "cross": 3.5,
+      "first": 4
+    },
+    "units": {
+      "totalA": "USD",
+      "totalB": "USD",
+      "delta": "USD",
+      "cross": "parts",
+      "first": "parts"
+    }
+  },
+  {
+    "id": "C08",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "A",
+      "av"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C08",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [
+      "A costs less at this quantity.",
+      "No positive intersection in the valid range."
+    ],
+    "errors": [],
+    "results": {
+      "totalA": 7200,
+      "totalB": 9800,
+      "delta": 2600,
+      "cross": null
+    },
+    "units": {
+      "totalA": "USD",
+      "totalB": "USD",
+      "delta": "USD"
+    }
+  },
+  {
+    "id": "C08",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [
+      "B costs less at this quantity.",
+      "No positive intersection in the valid range."
+    ],
+    "errors": [],
+    "results": {
+      "totalA": 1003,
+      "totalB": 2,
+      "delta": -1001,
+      "cross": null
+    },
+    "units": {
+      "totalA": "USD",
+      "totalB": "USD",
+      "delta": "USD"
+    }
+  },
+  {
+    "id": "C09",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "seconds": 11.900003090830866,
+      "remaining": 9.400003090830866,
+      "fourier": 0.19040004945329386
+    },
+    "units": {
+      "seconds": "s",
+      "remaining": "s",
+      "fourier": ""
+    }
+  },
+  {
+    "id": "C09",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "eject"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C09",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "seconds": 11.900003090830866,
+      "remaining": 0,
+      "fourier": 0.19040004945329386
+    },
+    "units": {
+      "seconds": "s",
+      "remaining": "s",
+      "fourier": ""
+    }
+  },
+  {
+    "id": "C09",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "seconds": 190.40004945329386,
+      "remaining": 187.90004945329386,
+      "fourier": 0.19040004945329386
+    },
+    "units": {
+      "seconds": "s",
+      "remaining": "s",
+      "fourier": ""
+    }
+  },
+  {
+    "id": "C09",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "wall"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C09",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "eject"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C09",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "eject"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C09",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "alpha"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C09",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "seconds": 5.349202000939249,
+      "remaining": 2.8492020009392487,
+      "fourier": 0.08558723201502799
+    },
+    "units": {
+      "seconds": "s",
+      "remaining": "s",
+      "fourier": ""
+    }
+  },
+  {
+    "id": "C09",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "seconds": 0.038080009890658774,
+      "remaining": 0,
+      "fourier": 0.19040004945329386
+    },
+    "units": {
+      "seconds": "s",
+      "remaining": "s",
+      "fourier": ""
+    }
+  },
+  {
+    "id": "C09",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "seconds": 0.49704829829168296,
+      "remaining": 0,
+      "fourier": 0.007952772772666927
+    },
+    "units": {
+      "seconds": "s",
+      "remaining": "s",
+      "fourier": ""
+    }
+  },
+  {
+    "id": "C10",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "minimum": 2,
+      "offset": 1.1174646237359274,
+      "both": 2.2349292474718547,
+      "margin": 0
+    },
+    "units": {
+      "minimum": "°",
+      "offset": "mm",
+      "both": "mm",
+      "margin": "°"
+    }
+  },
+  {
+    "id": "C10",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "minimum": 2,
+      "offset": 1.1174646237359274,
+      "both": 2.2349292474718547,
+      "margin": 0
+    },
+    "units": {
+      "minimum": "°",
+      "offset": "in",
+      "both": "in",
+      "margin": "°"
+    }
+  },
+  {
+    "id": "C10",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "unit"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C10",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [
+      "Negative design margin"
+    ],
+    "errors": [],
+    "results": {
+      "minimum": 2,
+      "offset": 1.1174646237359274,
+      "both": 2.2349292474718547,
+      "margin": -2
+    },
+    "units": {
+      "minimum": "°",
+      "offset": "mm",
+      "both": "mm",
+      "margin": "°"
+    }
+  },
+  {
+    "id": "C10",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "textureMin"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C10",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "minimum": 0,
+      "offset": 0,
+      "both": 0,
+      "margin": 2
+    },
+    "units": {
+      "minimum": "°",
+      "offset": "mm",
+      "both": "mm",
+      "margin": "°"
+    }
+  },
+  {
+    "id": "C10",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "depth"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C10",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "minimum": 2,
+      "offset": 3.492076949174773e-8,
+      "both": 6.984153898349546e-8,
+      "margin": 0
+    },
+    "units": {
+      "minimum": "°",
+      "offset": "mm",
+      "both": "mm",
+      "margin": "°"
+    }
+  },
+  {
+    "id": "C10",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "currency"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C11",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "kg": 60.1675776,
+      "net": 52.65,
+      "cost": 240.6703104
+    },
+    "units": {
+      "kg": "kg",
+      "net": "kg",
+      "cost": "USD"
+    }
+  },
+  {
+    "id": "C11",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "kg": 60.1675776,
+      "net": 52.65
+    },
+    "units": {
+      "kg": "kg",
+      "net": "kg"
+    }
+  },
+  {
+    "id": "C11",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "kg": 60.1675776,
+      "net": 52.65
+    },
+    "units": {
+      "kg": "kg",
+      "net": "kg"
+    }
+  },
+  {
+    "id": "C11",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "kg": 60.1675776,
+      "net": 52.65,
+      "cost": 0
+    },
+    "units": {
+      "kg": "kg",
+      "net": "kg",
+      "cost": "USD"
+    }
+  },
+  {
+    "id": "C11",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "kg": 52.65,
+      "net": 52.65,
+      "cost": 210.6
+    },
+    "units": {
+      "kg": "kg",
+      "net": "kg",
+      "cost": "USD"
+    }
+  },
+  {
+    "id": "C11",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "blocks"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C11",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "price"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C11",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "kg": 12636001516320.045,
+      "net": 11700000000000,
+      "cost": 50544006065280.18
+    },
+    "units": {
+      "kg": "kg",
+      "net": "kg",
+      "cost": "USD"
+    }
+  },
+  {
+    "id": "C11",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "density"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C13",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "travel": 7,
+      "opening": 21.543784760226778,
+      "pin": 34.65247584249853,
+      "margin": 8.456215239773222
+    },
+    "units": {
+      "travel": "mm",
+      "opening": "mm",
+      "pin": "mm",
+      "margin": "mm"
+    }
+  },
+  {
+    "id": "C13",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [
+      "Negative design margin"
+    ],
+    "errors": [],
+    "results": {
+      "travel": 7,
+      "opening": 4010.700493480014,
+      "pin": 4022.706602133946,
+      "margin": -3980.700493480014
+    },
+    "units": {
+      "travel": "mm",
+      "opening": "mm",
+      "pin": "mm",
+      "margin": "mm"
+    }
+  },
+  {
+    "id": "C13",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "travel": 7,
+      "opening": 1.8756443470178588,
+      "pin": 19.24693326287058,
+      "margin": 28.124355652982143
+    },
+    "units": {
+      "travel": "mm",
+      "opening": "mm",
+      "pin": "mm",
+      "margin": "mm"
+    }
+  },
+  {
+    "id": "C13",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "angle"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C13",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [
+      "Negative design margin"
+    ],
+    "errors": [],
+    "results": {
+      "travel": 7,
+      "opening": 21.543784760226778,
+      "pin": 34.65247584249853,
+      "margin": -20.543784760226778
+    },
+    "units": {
+      "travel": "mm",
+      "opening": "mm",
+      "pin": "mm",
+      "margin": "mm"
+    }
+  },
+  {
+    "id": "C13",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "seat"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C13",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "travel": 5,
+      "opening": 15.388417685876268,
+      "pin": 28.18033988749895,
+      "margin": 14.611582314123732
+    },
+    "units": {
+      "travel": "mm",
+      "opening": "mm",
+      "pin": "mm",
+      "margin": "mm"
+    }
+  },
+  {
+    "id": "C13",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "under"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C13",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "clear"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C14",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "minimum": 8.841814560191672,
+      "travel": 7.934714131880924,
+      "spaceLeft": 2.0652858681190764,
+      "margin": 0.9347141318809236
+    },
+    "units": {
+      "minimum": "°",
+      "travel": "mm",
+      "spaceLeft": "mm",
+      "margin": "mm"
+    }
+  },
+  {
+    "id": "C14",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [
+      "Negative design margin"
+    ],
+    "errors": [],
+    "results": {
+      "minimum": 8.841814560191672,
+      "travel": 0,
+      "spaceLeft": 10,
+      "margin": -7
+    },
+    "units": {
+      "minimum": "°",
+      "travel": "mm",
+      "spaceLeft": "mm",
+      "margin": "mm"
+    }
+  },
+  {
+    "id": "C14",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [
+      "Negative design margin"
+    ],
+    "errors": [],
+    "results": {
+      "minimum": 8.841814560191672,
+      "travel": 123.63648387545797,
+      "spaceLeft": -113.63648387545797,
+      "margin": 116.63648387545797
+    },
+    "units": {
+      "minimum": "°",
+      "travel": "mm",
+      "spaceLeft": "mm",
+      "margin": "mm"
+    }
+  },
+  {
+    "id": "C14",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "angle"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C14",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [
+      "Negative design margin"
+    ],
+    "errors": [],
+    "results": {
+      "minimum": 8.841814560191672,
+      "travel": 7.934714131880924,
+      "spaceLeft": -6.934714131880924,
+      "margin": 0.9347141318809236
+    },
+    "units": {
+      "minimum": "°",
+      "travel": "mm",
+      "spaceLeft": "mm",
+      "margin": "mm"
+    }
+  },
+  {
+    "id": "C14",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "stroke"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C14",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "clear"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C14",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "minimum": 2.544805650542556,
+      "travel": 7.934714131880924,
+      "spaceLeft": 2.0652858681190764,
+      "margin": 5.934713131880923
+    },
+    "units": {
+      "minimum": "°",
+      "travel": "mm",
+      "spaceLeft": "mm",
+      "margin": "mm"
+    }
+  },
+  {
+    "id": "C14",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "minimum": 34.99202019855866,
+      "travel": 9.999999999999998,
+      "spaceLeft": 1.7763568394002505e-15,
+      "margin": 2.9999999999999982
+    },
+    "units": {
+      "minimum": "°",
+      "travel": "mm",
+      "spaceLeft": "mm",
+      "margin": "mm"
+    }
+  },
+  {
+    "id": "C15",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "size": 1,
+      "width": 5.673758865248227,
+      "flow": 28.36879432624114,
+      "shear": 30000.000000000004,
+      "margin": 1
+    },
+    "units": {
+      "size": "mm",
+      "width": "mm",
+      "flow": "cm³/s",
+      "shear": "1/s",
+      "margin": "mm"
+    }
+  },
+  {
+    "id": "C15",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [
+      "Negative design margin"
+    ],
+    "errors": [],
+    "results": {
+      "size": 2.1276812995278873,
+      "width": 2.1276812995278873,
+      "flow": 28.36879432624114,
+      "shear": 30000.000000000004,
+      "margin": -0.12768129952788732
+    },
+    "units": {
+      "size": "mm",
+      "width": "mm",
+      "flow": "cm³/s",
+      "shear": "1/s",
+      "margin": "mm"
+    }
+  },
+  {
+    "id": "C15",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [
+      "Negative design margin"
+    ],
+    "errors": [],
+    "results": {
+      "size": 14.243399691776178,
+      "width": 14.243399691776178,
+      "flow": 28.36879432624114,
+      "shear": 99.99999999999999,
+      "margin": -12.243399691776178
+    },
+    "units": {
+      "size": "mm",
+      "width": "mm",
+      "flow": "cm³/s",
+      "shear": "1/s",
+      "margin": "mm"
+    }
+  },
+  {
+    "id": "C15",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "shape"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C15",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "gates"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C15",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "limit"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C15",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "fraction"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C15",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "size": 1,
+      "width": 1.4184397163120568,
+      "flow": 7.092198581560285,
+      "shear": 30000.000000000004,
+      "margin": 1
+    },
+    "units": {
+      "size": "mm",
+      "width": "mm",
+      "flow": "cm³/s",
+      "shear": "1/s",
+      "margin": "mm"
+    }
+  },
+  {
+    "id": "C15",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "size": 5e-7,
+      "width": 22695035460992.91,
+      "flow": 28.36879432624114,
+      "shear": 29999.999999999996,
+      "margin": 5e-7
+    },
+    "units": {
+      "size": "mm",
+      "width": "mm",
+      "flow": "cm³/s",
+      "shear": "1/s",
+      "margin": "mm"
+    }
+  },
+  {
+    "id": "C15",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "size": 2,
+      "width": 2,
+      "flow": 28.36879432624114,
+      "shear": 36120.27077262873,
+      "margin": 0
+    },
+    "units": {
+      "size": "mm",
+      "width": "mm",
+      "flow": "cm³/s",
+      "shear": "1/s",
+      "margin": "mm"
+    }
+  },
+  {
+    "id": "C15",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "rho"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C16",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "kw": 3.111111111111111,
+      "flow": 14.871468026343742,
+      "circuits": 3,
+      "btu": 10615.55288888889,
+      "positions": 5,
+      "margin": 2
+    },
+    "units": {
+      "kw": "kW",
+      "flow": "L/min",
+      "circuits": "",
+      "btu": "BTU/h",
+      "positions": "",
+      "margin": ""
+    }
+  },
+  {
+    "id": "C16",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "rise"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C16",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "edge"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C16",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "pitch"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C16",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [
+      "Negative design margin"
+    ],
+    "errors": [],
+    "results": {
+      "kw": 3.111111111111111,
+      "flow": 14.871468026343742,
+      "circuits": 3,
+      "btu": 10615.55288888889,
+      "positions": 0,
+      "margin": -3
+    },
+    "units": {
+      "kw": "kW",
+      "flow": "L/min",
+      "circuits": "",
+      "btu": "BTU/h",
+      "positions": "",
+      "margin": ""
+    }
+  },
+  {
+    "id": "C16",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [
+      "Negative design margin"
+    ],
+    "errors": [],
+    "results": {
+      "kw": 3.111111111111111,
+      "flow": 14.871468026343742,
+      "circuits": 316,
+      "btu": 10615.55288888889,
+      "positions": 5,
+      "margin": -311
+    },
+    "units": {
+      "kw": "kW",
+      "flow": "L/min",
+      "circuits": "",
+      "btu": "BTU/h",
+      "positions": "",
+      "margin": ""
+    }
+  },
+  {
+    "id": "C16",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "kw": 3.4027777777777777,
+      "flow": 16.26566815381347,
+      "circuits": 3,
+      "btu": 11610.76097222222,
+      "positions": 5,
+      "margin": 2
+    },
+    "units": {
+      "kw": "kW",
+      "flow": "L/min",
+      "circuits": "",
+      "btu": "BTU/h",
+      "positions": "",
+      "margin": ""
+    }
+  },
+  {
+    "id": "C16",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "cp"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C16",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "edge"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C16",
+    "version": "1.0.0",
+    "valid": false,
+    "warnings": [],
+    "errors": [
+      "range"
+    ],
+    "results": {},
+    "units": {}
+  },
+  {
+    "id": "C16",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "kw": 3.111111111111111,
+      "flow": 7.435734013171871,
+      "circuits": 2,
+      "btu": 10615.55288888889,
+      "positions": 5,
+      "margin": 3
+    },
+    "units": {
+      "kw": "kW",
+      "flow": "L/min",
+      "circuits": "",
+      "btu": "BTU/h",
+      "positions": "",
+      "margin": ""
+    }
+  },
+  {
+    "id": "C04",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "kn": 726,
+      "area": 16500,
+      "base": 660,
+      "tf": 74.03139706219758,
+      "short": 81.6056463451949
+    },
+    "units": {
+      "kn": "kN",
+      "area": "mm²",
+      "base": "kN",
+      "tf": "tf",
+      "short": "tonf"
+    }
+  },
+  {
+    "id": "C15",
+    "version": "1.0.0",
+    "valid": true,
+    "warnings": [],
+    "errors": [],
+    "results": {
+      "size": 1.688741766561817,
+      "width": 1.688741766561817,
+      "flow": 14.18439716312057,
+      "shear": 30000.000000000004,
+      "margin": 0.31125823343818304
+    },
+    "units": {
+      "size": "mm",
+      "width": "mm",
+      "flow": "cm³/s",
+      "shear": "1/s",
+      "margin": "mm"
+    }
   }
 ]

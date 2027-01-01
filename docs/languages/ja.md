@@ -16,7 +16,7 @@
 
 2個取りの金型で5万個を生産する場合の所要日数を、サイクルタイム30秒と38秒で比較します。
 
-[Python · インストール手順](../../python/README.md) · [Excel · 生産計画表](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/production.xlsx) · [Jupyter · 計算例](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/production.ipynb) · [CSV · 受注データ例](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/orders.csv)
+[Python · インストール手順](../../python/README.md) · [Excel · 生産計画表](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.0/production.xlsx) · [Jupyter · 計算例](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.0/production.ipynb) · [CSV · 受注データ例](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.0/orders.csv)
 
 ## Node.js 22+
 
@@ -26,7 +26,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.0/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [参加方法](../../CONTRIBUTING.md)
 

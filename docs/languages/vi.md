@@ -16,7 +16,7 @@ Với độ co ngót tuyến tính bằng 1% kích thước lòng khuôn và kí
 
 So sánh thời gian sản xuất 50.000 sản phẩm bằng khuôn hai lòng với chu kỳ 30 và 38 giây.
 
-[Python · Hướng dẫn cài đặt](../../python/README.md) · [Excel · Kế hoạch sản xuất](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/production.xlsx) · [Jupyter · Ví dụ tính toán](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/production.ipynb) · [CSV · Đơn hàng mẫu](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/orders.csv)
+[Python · Hướng dẫn cài đặt](../../python/README.md) · [Excel · Kế hoạch sản xuất](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.0/production.xlsx) · [Jupyter · Ví dụ tính toán](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.0/production.ipynb) · [CSV · Đơn hàng mẫu](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.0/orders.csv)
 
 ## Node.js 22+
 
@@ -26,7 +26,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.8.1/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.0/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Cách đóng góp](../../CONTRIBUTING.md)
 

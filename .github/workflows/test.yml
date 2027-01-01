@@ -101,8 +101,8 @@ jobs:
           git archive --format=zip --prefix="$archive/" -o "$archive.zip" HEAD
           package=$(npm pack --silent --ignore-scripts)
           wheel="sujiao_molding-$version-py3-none-any.whl"
-          cp "artifacts/$wheel" artifacts/production.ipynb python/examples/{production.xlsx,orders.csv} .
-          sha256sum "$package" demo.html "$archive.zip" "$wheel" production.xlsx production.ipynb orders.csv > SHA256SUMS.txt
+          cp "artifacts/$wheel" artifacts/production.ipynb python/examples/{production.xlsx,orders.csv,models.json} .
+          sha256sum "$package" demo.html "$archive.zip" "$wheel" production.xlsx production.ipynb orders.csv models.json > SHA256SUMS.txt
           echo "WHEEL=$wheel" >> "$GITHUB_ENV"
           echo "TAG=$tag" >> "$GITHUB_ENV"
           echo "ARCHIVE=$archive.zip" >> "$GITHUB_ENV"
@@ -117,4 +117,4 @@ jobs:
             echo "Tag already exists: $TAG"
             exit 1
           fi
-          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG · Injection molding calculators for Python, Excel and Jupyter" --notes-file "docs/releases/$TAG.md" "$PACKAGE" demo.html "$ARCHIVE" "$WHEEL" production.xlsx production.ipynb orders.csv SHA256SUMS.txt
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG · Injection molding calculators for Python, Excel and Jupyter" --notes-file "docs/releases/$TAG.md" "$PACKAGE" demo.html "$ARCHIVE" "$WHEEL" production.xlsx production.ipynb orders.csv models.json SHA256SUMS.txt

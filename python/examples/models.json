@@ -1,0 +1,193 @@
+{
+  "C01": {
+    "function": "part_cost",
+    "input": {
+      "q": 1000,
+      "n": 2,
+      "w": 52,
+      "r": 6,
+      "b": 2,
+      "z": 1,
+      "t": 30,
+      "price": 3,
+      "rate": 60,
+      "setup": 100,
+      "post": 0.2,
+      "mold": 9900,
+      "life": 30000
+    }
+  },
+  "C02": {
+    "function": "part_weight",
+    "input": {
+      "v": 50,
+      "d": 1.04
+    }
+  },
+  "C03": {
+    "function": "mold_shrinkage",
+    "input": {
+      "mode": "cavity",
+      "x": 99,
+      "s": 1
+    }
+  },
+  "C04": {
+    "function": "clamping_force",
+    "input": {
+      "a": 8000,
+      "n": 2,
+      "r": 500,
+      "p": 40,
+      "k": 1.1
+    }
+  },
+  "C05": {
+    "function": "mold_cost",
+    "input": {
+      "steel": 3000,
+      "parts": 1000,
+      "jobs": [
+        [
+          80,
+          50
+        ]
+      ],
+      "trial": 500,
+      "other": 500,
+      "reserve": 10
+    }
+  },
+  "C06": {
+    "function": "cycle_time",
+    "input": {
+      "f": 4,
+      "h": 6,
+      "c": 15,
+      "u": 8,
+      "o": 5,
+      "n": 2,
+      "overlap": true
+    }
+  },
+  "C07": {
+    "function": "resin_consumption",
+    "input": {
+      "q": 1000,
+      "n": 2,
+      "w": 52,
+      "r": 6,
+      "b": 2,
+      "z": 1
+    }
+  },
+  "C08": {
+    "function": "compare_quotes",
+    "input": {
+      "q": 1000,
+      "A": [
+        6000,
+        1.2
+      ],
+      "B": [
+        9000,
+        0.8
+      ],
+      "min": 1,
+      "max": 30000
+    }
+  },
+  "C09": {
+    "function": "cooling_time",
+    "input": {
+      "wall": 2.5,
+      "alpha": 0.1,
+      "melt": 240,
+      "mold": 60,
+      "eject": 95,
+      "hold": 2.5
+    }
+  },
+  "C10": {
+    "function": "draft_angle",
+    "input": {
+      "depth": 32,
+      "unit": "mm",
+      "base": 1,
+      "textureMin": 2,
+      "angle": 2
+    }
+  },
+  "C11": {
+    "function": "steel_blank_cost",
+    "input": {
+      "l": 250,
+      "w": 180,
+      "h": 75,
+      "density": 7.8,
+      "extra": 3,
+      "blocks": 2,
+      "price": 4
+    }
+  },
+  "C12": {
+    "function": "production_output",
+    "input": {
+      "qty": 50000,
+      "cycle": 30,
+      "n": 2,
+      "oee": 85,
+      "hours": 8,
+      "shifts": 2,
+      "setup": 2
+    }
+  },
+  "C13": {
+    "function": "slider_stroke",
+    "input": {
+      "under": 5,
+      "clear": 2,
+      "angle": 18,
+      "open": 30,
+      "seat": 12
+    }
+  },
+  "C14": {
+    "function": "lifter_stroke",
+    "input": {
+      "under": 5,
+      "clear": 2,
+      "stroke": 45,
+      "angle": 10,
+      "space": 10
+    }
+  },
+  "C15": {
+    "function": "gate_size",
+    "input": {
+      "shape": "edge",
+      "wall": 2,
+      "g": 32,
+      "rho": 0.94,
+      "fill": 1.2,
+      "gates": 1,
+      "fraction": 50,
+      "limit": 30000
+    }
+  },
+  "C16": {
+    "function": "cooling_circuit",
+    "input": {
+      "rate": 35,
+      "cp": 2,
+      "drop": 160,
+      "latent": 0,
+      "rise": 3,
+      "d": 10,
+      "speed": 1.5,
+      "span": 220,
+      "pitch": 35,
+      "edge": 25
+    }
+  }
+}

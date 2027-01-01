@@ -1,5 +1,9 @@
 # Changes
 
+## 0.9.0
+
+Extend the dependency-free Python wheel to C01–C16 with one sample input per tool. Test all shortcuts and compare 200 cases with JavaScript. Keep the CSV command focused on order schedules.
+
 ## 0.8.1
 
 Link 13 guides to localized download centers, refresh release links and count aggregate GitHub referrals to the hub from local access logs.
