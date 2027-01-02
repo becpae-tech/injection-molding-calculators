@@ -1,0 +1,12 @@
+[
+  {
+    "id": "C02",
+    "question": "Which PP specimen and feed system were weighed? Reconcile scale, volume and sample definition.",
+    "status": "open"
+  },
+  {
+    "id": "C12",
+    "question": "Which scheduled-time denominator and weighting produced the reported OEE?",
+    "status": "open"
+  }
+]

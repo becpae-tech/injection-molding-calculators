@@ -1,5 +1,7 @@
 # Calculadoras de moldeo por inyección de plásticos
 
+[Centro de desarrolladores ↗](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=es) · [Casos industriales · C06](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=es&case=cube) · [Contribuir](../../CONTRIBUTING.md) · [Lista de verificación · v1.0](../../docs/stable.md)
+
 [Entorno de pruebas API ↗](https://becpae-tech.github.io/injection-molding-calculators/sandbox/?lang=es)
 
 [API local y ejemplos](../api.md) · `npm run api` · [MCP Server](../mcp.md) · [Validación](../evidence.md) · [API de materiales](../materials.md)
@@ -20,7 +22,7 @@ Si la contracción lineal es del 1 % respecto a la dimensión de la cavidad y la
 
 Compare los plazos para 50.000 piezas con un molde de dos cavidades y ciclos de 30 y 38 segundos.
 
-[Python · Guía de instalación](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.xlsx) · [Jupyter · Ejemplo resuelto](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.ipynb) · [CSV · Pedidos de ejemplo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/orders.csv)
+[Python · Guía de instalación](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.9/production.xlsx) · [Jupyter · Ejemplo resuelto](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.9/production.ipynb) · [CSV · Pedidos de ejemplo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.9/orders.csv)
 
 ## Node.js 22+
 
@@ -30,7 +32,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.9/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Cómo colaborar](../../CONTRIBUTING.md)
 

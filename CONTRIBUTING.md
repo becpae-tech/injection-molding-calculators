@@ -30,3 +30,12 @@ Check the example in a browser. Submit a small pull request with results and a r
 Maintainers check reproduction, units and assumptions separately from engineering validity. A passing test or a merged change cannot establish engineering approval. A review record should identify the exact revision, scope, evidence, deviations, limitations, independent reviewer and date with permission. All sixteen models currently await independent review.
 
 欢迎用中文提交案例。请提供工具编号、单位、输入、实际输出、独立复算过程和试验条件。仅提供可公开的匿名数据，标明示例或实测。通过测试或合并代码不代表已完成工程复核。
+
+
+## From an observation to a decision
+
+Find the tool in the [developer center](https://becpae-tech.github.io/injection-molding-calculators/developers/), then choose Submit evidence. The link preselects the tool ID and formula revision only. Review all text before submitting a public issue. Never attach private CAD or unredacted business records. Include the test conditions, rounding policy, uncertainty and a tolerance chosen before comparison. Link a reproducible, licensed source.
+
+Maintainers first reproduce the calculation, then request an independent review and check any conflicting observations. Record provenance and the scoped decision against the exact revision. The [stable checklist](docs/stable.md) describes required fields. Check progress with `npm run review:status`. For UI changes build with `npm run demo`, then run `python tests/developers.py` with Python Playwright and Chrome.
+
+在[开发者中心](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=zh-cn)搜索工具编号，点击“提交复核资料”。链接仅预填工具编号和公式版本。请自行审核拟公开的信息。维护者先复现结果，再核验独立复核与适用范围。

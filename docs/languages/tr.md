@@ -1,5 +1,7 @@
 # Plastik enjeksiyon hesaplama araçları
 
+[Geliştirici merkezi ↗](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=tr) · [Endüstriyel örnekler · C06](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=tr&case=cube) · [Katkıda bulun](../../CONTRIBUTING.md) · [Sürüm kontrol listesi · v1.0](../../docs/stable.md)
+
 [API deneme alanı ↗](https://becpae-tech.github.io/injection-molding-calculators/sandbox/?lang=tr)
 
 [Yerel API ve örnekler](../api.md) · `npm run api` · [MCP Server](../mcp.md) · [Doğrulama](../evidence.md) · [Malzeme API’si](../materials.md)
@@ -20,7 +22,7 @@ Kalıp boşluğu ölçüsüne göre doğrusal çekme %1 ise 99 mm hedef parça �
 
 İki gözlü kalıpta 50.000 parça için 30 ve 38 saniyelik çevrimlerin üretim sürelerini karşılaştırın.
 
-[Python · Kurulum kılavuzu](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.xlsx) · [Jupyter · Çözümlü örnek](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.ipynb) · [CSV · Örnek siparişler](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/orders.csv)
+[Python · Kurulum kılavuzu](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.9/production.xlsx) · [Jupyter · Çözümlü örnek](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.9/production.ipynb) · [CSV · Örnek siparişler](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.9/orders.csv)
 
 ## Node.js 22+
 
@@ -30,7 +32,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.9/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Katkıda bulunma](../../CONTRIBUTING.md)
 

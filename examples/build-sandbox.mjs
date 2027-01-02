@@ -1,3 +1,5 @@
+import {run} from '../service/run.mjs'
+import {readiness} from './readiness.mjs'
 import {readFile,writeFile,mkdir} from 'node:fs/promises'
 const file=p=>new URL(p,import.meta.url)
 const read=p=>readFile(file(p),'utf8')
@@ -31,6 +33,9 @@ export async function engine(version){
 
 export async function buildSandbox(languages,version){
  const ui=JSON.parse(await read('sandbox/labels.json'))
+ const developer=JSON.parse(await read('developers/labels.json'))
+ const cases=JSON.parse(await read('industry.json')).map(c=>({...c,hour:run('C06',c.input).results.hour}))
+ const labels={}
  const locales=Object.keys(languages)
  const titles=['cost','weight','shrink','force','mold','cycle','resin','quotes',
   'Plastic cooling time','Draft angle','Steel blank cost','Output and lead time','Slider and angle pin','Lifter travel','Gate size','Cooling circuit sizing']
@@ -42,6 +47,11 @@ export async function buildSandbox(languages,version){
    if(values.length!==locales.length||!values[i]?.trim())throw Error('Missing '+key+' '+label)
    t[label]=values[i]
   }
+  for(const [label,values] of Object.entries(developer)){
+   if(values.length!==locales.length||!values[i]?.trim())throw Error('Missing '+key+' '+label)
+   t[label]=values[i]
+  }
+  lang.dev=t.dev
   lang.sandbox=t.title
   for(const label of ['reset','copied','language','weight','cavity','warning','tools','volume','density','target','method','total','cycle','shot','rate'])t[label]=lang[label]
   titles.forEach((title,k)=>{
@@ -49,11 +59,21 @@ export async function buildSandbox(languages,version){
    if(!translated)throw Error('Unknown title '+title)
    t['C'+String(k+1).padStart(2,'0')]=translated
   })
+  labels[key]={...t,review:lang.review,embed:lang.embed,count:lang.count,sandbox:t.title}
+  t.sources=lang.review.sources
  }
- const script="'use strict'\n"+await engine(version)+'\nconst translations='+encode(translations)+'\n'+await read('sandbox/app.js')
+ const script="'use strict'\n"+await engine(version)+'\nconst industryCases='+encode(cases)+'\nconst translations='+encode(translations)+'\n'+await read('sandbox/app.js')
  if(/<\/script/i.test(script))throw Error('Unexpected end tag')
  const css=await read('sandbox/app.css')
  const html=(await read('sandbox/index.html')).replace('/* STYLE */',()=>css).replace('/* SCRIPT */',()=>script).replaceAll('<!--VERSION-->',version)
  await mkdir(file('../public/sandbox/'),{recursive:true})
  await writeFile(file('../public/sandbox/index.html'),html)
+ const report=readiness()
+ const tools=JSON.parse(await read('../docs/review.json')).map(({id,slug,status,formula})=>({id,slug,status,formula}))
+ const bundle=encode({version,labels,cases,tools,accepted:report.accepted})
+ const page=(await read('developers/index.html')).replace('/* DATA */',()=>bundle).replace('<!--VERSION-->',version)
+ const app=await read('developers/app.js')
+ if(/<\/script/i.test(app))throw Error('Unexpected end tag')
+ await mkdir(file('../public/developers/'),{recursive:true})
+ await writeFile(file('../public/developers/index.html'),page.replace('/* APP */',()=>app))
 }

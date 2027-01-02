@@ -1,0 +1,32 @@
+[
+  {
+    "key": "closures",
+    "machine": "ENGEL e-cap 380",
+    "url": "https://www.engelglobal.com/us/company/media-center/news-press/engel-presents-energy-saving-e-cap-production-cell-with-innovative-features",
+    "input": {
+      "mode": "measured",
+      "n": 48,
+      "t": 4
+    }
+  },
+  {
+    "key": "cups",
+    "machine": "ARBURG 720 A",
+    "url": "https://www.arburg.com/en/us/company/news-press-releases/detail/allrounder-720-a-efficient-injection-compression-molding-of-iml-thin-walled-cups/",
+    "input": {
+      "mode": "measured",
+      "n": 4,
+      "t": 3.95
+    }
+  },
+  {
+    "key": "cube",
+    "machine": "ARBURG CUBE 1800",
+    "url": "https://www.arburg.com/en/company/news-press/detail/allrounder-cube-1800-compact-cube-mould-machine-reduces-cycle-times/",
+    "input": {
+      "mode": "measured",
+      "n": 4,
+      "t": 9
+    }
+  }
+]

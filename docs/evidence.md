@@ -32,3 +32,17 @@ In PowerShell run `Get-Content -Raw examples/benchmarks.json | node examples/dev
 ## 中文说明
 
 16 款均已提供数值对照样例。C12 使用公开工厂月报中的 OEE 回算，预计合格品比记录少约 0.40%。该指标本身使用产量计算，不能据此推断未来排产精度。C02 的公开 PP 实验中，单件、双件和整模含流道的计算重量与记录均不一致，须核实称重对象、模型版本和比例。两家设备商案例只核对理论时产。各项仍待独立工程复核。
+
+## C06 · Replay manufacturer demonstrations
+
+The [developer center](https://becpae-tech.github.io/injection-molding-calculators/developers/) converts reported seconds and finished parts per shot with C06 measured mode. The sources describe demonstrations. The derived rates assume continuous steady-state operation. They do not measure saleable output, yield or sustained shifts.
+
+| Source and scope | Finished parts per cycle | Seconds | Calculated parts/h | Replay |
+| --- | ---: | ---: | ---: | --- |
+| [ENGEL e-cap 380, 38 mm closures](https://www.engelglobal.com/us/company/media-center/news-press/engel-presents-energy-saving-e-cap-production-cell-with-innovative-features) | 48 | 4 | 43,200 | [C06](https://becpae-tech.github.io/injection-molding-calculators/developers/?case=closures) |
+| [ARBURG 720 A, thin-wall PP cups](https://www.arburg.com/en/us/company/news-press-releases/detail/allrounder-720-a-efficient-injection-compression-molding-of-iml-thin-walled-cups/) | 4 | 3.95 | ≈ 3,645.57 | [C06](https://becpae-tech.github.io/injection-molding-calculators/developers/?case=cups) |
+| [ARBURG CUBE 1800, two-color caps](https://www.arburg.com/en/company/news-press/detail/allrounder-cube-1800-compact-cube-mould-machine-reduces-cycle-times/) | 4 | ≈ 9 | ≈ 1,600 | [C06](https://becpae-tech.github.io/injection-molding-calculators/developers/?case=cube) |
+
+The CUBE example uses four first-stage positions and four second-stage positions. Counting eight finished caps would double the output incorrectly. These cases check throughput arithmetic only. See the [inputs and sources](../examples/industry.json).
+
+[中文案例](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=zh-cn&case=cube)使用设备商公开演示数据。双色模两工位各有四穴，稳定运行时每周期完成四个成品。换算出的理论时产不能代替合格产量、实测工厂节拍或独立工程复核。

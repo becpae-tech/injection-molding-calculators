@@ -1,0 +1,51 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {spawnSync} from 'node:child_process'
+import {readiness} from '../examples/readiness.mjs'
+import {run} from '../service/run.mjs'
+
+const json=file=>JSON.parse(readFileSync(file,'utf8'))
+const records=json('docs/review.json'),questions=json('docs/open-questions.json')
+test('Strict status exits nonzero when evidence is missing',()=>{
+ const result=spawnSync(process.execPath,['examples/readiness.mjs','--strict'],{encoding:'utf8'})
+ const report=JSON.parse(result.stdout)
+ assert.deepEqual(report,readiness())
+ assert.equal(result.status,report.ready?0:1)
+ assert.throws(()=>readiness(records.slice(1),questions))
+ assert.throws(()=>readiness([...records.slice(1),records[1]],questions))
+ assert.throws(()=>readiness(records,[]))
+})
+test('A decision cannot bypass independent verification, traceability or open issues',()=>{
+ // Synthetic test fixtures only. Never write these to the register.
+ const mock=records.map(r=>({...r,status:'reviewed',decision:'accepted',reviewer:'fixture A',verifiedBy:'fixture B',
+  acceptanceCriteria:'fixture',deviations:'fixture',date:'2020-01-01',independenceVerified:true,reference:'https://example.org/test'}))
+ const closed=questions.map(q=>({...q,status:'resolved',resolution:'fixture',reference:'https://example.org/test'}))
+ assert.equal(readiness(mock,closed).ready,true)
+ assert.equal(readiness(mock,closed.map(q=>({...q,status:'open'}))).ready,false)
+ for(const change of [{date:'2023-02-29'},{date:'2999-01-01'},{status:'rework'},{decision:'rejected'},{verifiedBy:'fixture A'},
+  {independenceVerified:false},{formula:'stale'},{reference:'file:///test'},{acceptanceCriteria:' '}])
+  assert.equal(readiness([{...mock[0],...change},...mock.slice(1)],closed).ready,false)
+})
+test('Developer center shares case inputs, register, translations and language links',()=>{
+ const html=readFileSync('public/developers/index.html','utf8')
+ const data=JSON.parse(html.split('const data=')[1].split('\n')[0])
+ assert.equal(data.version,json('package.json').version)
+ assert.equal(data.accepted,readiness().accepted)
+ assert.deepEqual(data.tools,records.map(({id,status,formula,slug})=>({id,status,formula,slug})))
+ assert.equal(data.cases.length,3)
+ assert.deepEqual(data.cases.map(c=>c.hour),[43200,14400/3.95,1600])
+ assert.deepEqual(data.cases,json('examples/industry.json').map(c=>({...c,hour:run('C06',c.input).results.hour})))
+ for(const item of data.cases)assert.ok(readFileSync('docs/evidence.md','utf8').includes(item.url))
+ const ui=json('examples/ui.json')
+ assert.deepEqual(Object.keys(data.labels),Object.keys(ui))
+ for(const [lang,t] of Object.entries(data.labels)){
+  const file=({en:'README.md','zh-cn':'README.zh-CN.md'})[lang]||'docs/languages/'+lang+'.md'
+  assert.ok(readFileSync(file,'utf8').includes('/developers/?lang='+lang))
+  assert.equal(t.C06,ui[lang].cycle)
+  for(const tool of data.tools){
+   assert.ok(t[tool.id])
+   assert.equal(t.review[tool.status],json('examples/review-ui.json')[lang][tool.status])
+  }
+ }
+})

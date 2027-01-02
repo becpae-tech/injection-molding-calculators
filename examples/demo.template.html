@@ -48,13 +48,13 @@ footer{padding-bottom:24px}
 [hidden]{display:none!important}
 @media(max-width:800px){nav{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}nav button{display:block;padding:9px}nav small{display:block}}
 @media(max-width:440px){#fields,.options{grid-template-columns:1fr 1fr;gap:10px}.wrap{gap:8px}#brand{font-size:17px}#language{max-width:46%}}
-#sandboxLink,#modeLink{color:white;font-size:14px}
+#devCenter,#sandboxLink,#modeLink{color:white;font-size:14px}
 .embedded main{width:96%}
 .embedded .wrap{justify-content:end;padding:6px 0}
 .embedded header{background:var(--bg);border-top:5px solid var(--stripe,var(--accent))}
 .embedded .grid{gap:10px;margin:6px 0}
 .embedded section{padding:14px}
-.embedded :is(nav,h1,#modeLink,#sandboxLink,footer a),.builder nav,.builder main>.grid:not(#designer){display:none}
+.embedded :is(nav,h1,#modeLink,#devCenter,#sandboxLink,footer a),.builder nav,.builder main>.grid:not(#designer){display:none}
 .embedded footer{font-size:0}
 .embedded footer p{font-size:13px}
 #designer{grid-template-columns:minmax(300px,386px) minmax(0,1fr);align-items:start}
@@ -104,7 +104,7 @@ footer{padding-bottom:24px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><strong id="brand"></strong><a id="sandboxLink" target="_blank" rel="noopener noreferrer">API</a><a id="modeLink"></a><select id="language"></select></div></header>
+<header><div class="wrap"><strong id="brand"></strong><a id="devCenter" target="_blank" rel="noopener noreferrer"></a><a id="sandboxLink" target="_blank" rel="noopener noreferrer">API</a><a id="modeLink"></a><select id="language"></select></div></header>
 <main>
 <h1></h1>
 <nav></nav>

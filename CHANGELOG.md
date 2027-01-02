@@ -1,5 +1,9 @@
 # Changes
 
+## 0.9.9
+
+The developer center connects 16 calculators, the API sandbox and widget builder in 13 languages. Three published molding examples can be replayed in C06. The readiness report checks evidence records and outstanding discrepancies. The stable release check stays blocked until independent review. No formula changes.
+
 ## 0.9.8
 
 Generate HTML, React JSX, Vue SFC and Web Component integrations for 16 calculators in 13 languages. Preview narrow layouts, share configuration links and download a test page. The optional element resizes each iframe separately. Existing iframe URLs and calculation methods remain unchanged.

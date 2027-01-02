@@ -8,6 +8,9 @@ let t,reply,inputView='input',resultView='summary',timer
 const requests=new Map()
 const apiBase='http://127.0.0.1:7316'
 const pretty=value=>JSON.stringify(value,null,2)
+const industry=current.id==='C06'&&industryCases.find(c=>c.key===params.get('case'))
+if(industry)requests.set(current.path,pretty(industry.input))
+function caseVisible(){return industry&&current.id==='C06'&&requests.get(current.path)===pretty(industry.input)}
 function node(tag,text,cls){
  const n=document.createElement(tag)
  if(text!==undefined)n.textContent=text
@@ -36,6 +39,7 @@ function shareURL(){
  url.search='';url.hash=''
  url.searchParams.set('lang',lang)
  url.searchParams.set('api',current.id||current.path)
+ if(caseVisible())url.searchParams.set('case',industry.key)
  return url.href
 }
 function menu(){
@@ -177,6 +181,12 @@ function choose(x,reset=false){
  $('body').readOnly=get
  $('body').placeholder=get?t.noBody:''
  if(reset)requests.delete(x.path)
+ $('industry').hidden=!caseVisible()
+ if(caseVisible()){
+  const ref=node('a',industry.machine+' ↗')
+  ref.href=industry.url
+  $('industry').replaceChildren(ref,' · '+t[industry.key]+' · '+t.note)
+ }
  $('body').value=requests.get(x.path)??(get?'':pretty(x.example))
  $('body').scrollTop=0
  $('reset').disabled=get
@@ -201,6 +211,7 @@ function translate(){
  $('filter').placeholder=t.search
  $('filter').value=''
  for(const el of [$('filter'),$('smallMenu'),document.querySelector('nav')])el.setAttribute('aria-label',t.search)
+ $('devLink').href=location.protocol==='file:'?'https://becpae-tech.github.io/injection-molding-calculators/developers/?lang='+lang:'../developers/?lang='+lang
  $('docs').href=$('repo').href+'/blob/v'+spec.info.version+'/docs/api.md'
  choose(current)
 }
@@ -212,7 +223,9 @@ $('filter').onkeydown=e=>{
 }
 $('smallMenu').onchange=e=>{if(e.target.value)choose(byPath(e.target.value))}
 $('body').onscroll=syncLines
-$('body').oninput=()=>{requests.set(current.path,$('body').value);reply=null;lines();show()}
+$('body').oninput=()=>{requests.set(current.path,$('body').value);$('industry').hidden=!caseVisible()
+ if(location.protocol.startsWith('http'))history.replaceState(null,'',shareURL())
+ reply=null;lines();show()}
 $('body').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();execute()}}
 $('reset').onclick=()=>choose(current,true)
 $('run').onclick=()=>{execute();if(matchMedia('(max-width:720px)').matches)$('status').scrollIntoView({block:'center'})}

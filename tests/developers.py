@@ -1,0 +1,55 @@
+"""Run against built pages in a local browser, with external requests blocked."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import sys, json
+dest=Path(sys.argv[1]) if len(sys.argv)>1 else None
+if dest: dest.mkdir(exist_ok=True,parents=True)
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(channel='chrome')
+    page=browser.new_page(reduced_motion='reduce')
+    errors=[]
+    page.on('pageerror',lambda error:errors.append(str(error)))
+    page.set_default_timeout(6000)
+    base='https://site.test/open-source/'
+    def route(r):
+        path=r.request.url.split('?')[0]
+        if path not in [base+'developers/',base+'sandbox/']:
+            errors.append(path)
+            return r.abort()
+        r.fulfill(content_type='text/html; charset=utf-8',body=Path('public',path[len(base):],'index.html').read_bytes())
+    page.route('**/*',route)
+    page.goto(base+'developers/?lang=zh-cn')
+    for lang in json.loads(Path('examples/ui.json').read_text('utf8')):
+        page.select_option('#language',lang)
+        assert page.locator('.tool').count()==16
+        assert page.locator('html').get_attribute('lang')==lang
+        for width in [1440,768,320]:
+            page.evaluate('window.scrollTo(0,0)')
+            page.set_viewport_size({'width':width,'height':950})
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,width)
+            if dest and (lang,width) in [('zh-cn',1440),('ar',320),('en',768)]:
+                page.screenshot(path=dest/f'dev-{lang}.png')
+        page.fill('#filter','C06')
+        assert page.locator('.tool').count()==1
+        assert page.inner_text('.tool strong')==json.loads(Path('examples/ui.json').read_text('utf8'))[lang]['cycle']
+        assert 'tool=C06' in page.locator('.tool a').nth(1).get_attribute('href')
+        review=json.loads(Path('examples/review-ui.json').read_text('utf8'))[lang]
+        assert any(review[key] in page.inner_text('.tool small') for key in ['pending','rework','reviewed'])
+        page.fill('#filter','')
+    for key,n,t in [('closures',48,4),('cups',4,3.95),('cube',4,9)]:
+        page.goto(base+'developers/?lang=zh-cn')
+        page.click(f'#choices button[value="{key}"]')
+        page.click('#tryCase')
+        assert page.locator('#industry').is_visible()
+        assert page.input_value('#language')=='zh-cn'
+        assert json.loads(page.input_value('#body'))==dict(mode='measured',n=n,t=t)
+        assert page.inner_text('#status')=='200 OK'
+        assert abs(json.loads(page.locator('#raw').text_content())['results']['hour']-3600*n/t)<1e-6
+        page.fill('#body','{"mode":"measured","n":12,"t":7.25}')
+        assert page.locator('#industry').is_hidden()
+        assert 'case=' not in page.url and '7.25' not in page.url
+        page.click('#devLink')
+        assert page.locator('.tool').count()==16
+    assert not errors,errors
+    browser.close()
+    print('PASS 13 locales, 39 layouts, all three industry cases and sandbox handoff')

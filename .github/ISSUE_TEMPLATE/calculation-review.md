@@ -14,6 +14,12 @@ title: "[Review] "
 
 **Measured or synthetic? Source, conditions and uncertainty / 实测或示例、来源、条件与误差**
 
+**Sample count, direction, time basis and overlap where relevant / 样本数、方向、工时口径与重叠阶段**
+
+**Tolerance set before comparison and signed deviation / 事先约定的容差与带正负号的偏差**
+
+**Public evidence URL, license and relationship to the work / 公开证据链接、许可及与项目的关系**
+
 **Limitations / 适用边界**
 
 - [ ] I have permission to share this anonymized example. 我有权限公开这份匿名案例。

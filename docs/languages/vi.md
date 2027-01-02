@@ -1,5 +1,7 @@
 # Công cụ tính toán ép phun nhựa
 
+[Trung tâm nhà phát triển ↗](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=vi) · [Ví dụ công nghiệp · C06](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=vi&case=cube) · [Đóng góp](../../CONTRIBUTING.md) · [Danh sách kiểm tra · v1.0](../../docs/stable.md)
+
 [Môi trường thử API ↗](https://becpae-tech.github.io/injection-molding-calculators/sandbox/?lang=vi)
 
 [API cục bộ và ví dụ](../api.md) · `npm run api` · [MCP Server](../mcp.md) · [Kiểm chứng](../evidence.md) · [API vật liệu](../materials.md)
@@ -20,7 +22,7 @@ Với độ co ngót tuyến tính bằng 1% kích thước lòng khuôn và kí
 
 So sánh thời gian sản xuất 50.000 sản phẩm bằng khuôn hai lòng với chu kỳ 30 và 38 giây.
 
-[Python · Hướng dẫn cài đặt](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.xlsx) · [Jupyter · Ví dụ tính toán](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.ipynb) · [CSV · Đơn hàng mẫu](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/orders.csv)
+[Python · Hướng dẫn cài đặt](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.9/production.xlsx) · [Jupyter · Ví dụ tính toán](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.9/production.ipynb) · [CSV · Đơn hàng mẫu](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.9/orders.csv)
 
 ## Node.js 22+
 
@@ -30,7 +32,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.9/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Cách đóng góp](../../CONTRIBUTING.md)
 
