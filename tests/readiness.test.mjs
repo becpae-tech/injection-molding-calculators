@@ -41,6 +41,16 @@ test('Developer center shares case inputs, register, translations and language l
  assert.deepEqual(data.cases.map(c=>c.hour),[43200,14400/3.95,1600,19200,57600,7200/51])
  assert.deepEqual(data.cases,json('examples/industry.json').map(c=>({...c,hour:run('C06',c.input).results.hour})))
  assert.equal(new Set(data.cases.map(c=>c.key)).size,6)
+ assert.deepEqual(Object.keys(data.exercises),records.map(r=>r.id))
+ for(const {tool,input,field,unit} of json('examples/benchmarks.json')){
+  const ex=data.exercises[tool]
+  assert.equal(ex.value,run(tool,input).results[field])
+  assert.equal(ex.unit,unit)
+  assert.equal(ex.field,field)
+  assert.deepEqual(Object.fromEntries(ex.inputs.map(v=>[v.key,v.value])),input)
+  assert.ok(ex.inputs.every(v=>v.label?.trim()))
+  assert.ok(data.forms[tool].includes(ex.target))
+ }
  assert.deepEqual(Object.keys(data.forms),records.map(r=>r.id))
  for(const tool of records){
   assert.ok(data.forms[tool.id].includes(tool.requestedEvidence))
@@ -52,6 +62,8 @@ test('Developer center shares case inputs, register, translations and language l
  for(const [lang,t] of Object.entries(data.labels)){
   const file=({en:'README.md','zh-cn':'README.zh-CN.md'})[lang]||'docs/languages/'+lang+'.md'
   assert.ok(readFileSync(file,'utf8').includes('/developers/?lang='+lang))
+  for(const id of ['C03','C04','C06'])
+   assert.ok(readFileSync(file,'utf8').includes('/developers/?lang='+lang+'#review-'+id))
   for(const item of data.cases)assert.ok(t[item.key]?.trim())
   for(const report of data.reports)for(const metric of report.metrics)assert.ok(t[metric.label]?.trim())
   assert.equal(t.checklist.split(' | ').length,5)

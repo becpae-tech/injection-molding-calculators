@@ -54,6 +54,43 @@ with sync_playwright() as pw:
         assert page.inner_text('.tool strong') in body
         assert 'Software outputs' not in body
         page.fill('#filter','')
+        page.locator('.practice[value="C03"]').click()
+        page.wait_for_selector('#exercise:visible')
+        assert page.input_value('#share').endswith('/developers/?lang='+lang+'#review-C03')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),lang
+        assert page.inner_text('#verdict')==''
+        page.fill('#reference','٩٨٫٠١' if lang=='ar' else '98,01')
+        page.fill('#tolerance','0')
+        page.click('#compare')
+        assert page.get_attribute('#verdict','data-state')=='within'
+        page.click('#dismiss')
+        assert page.locator('#exercise').is_hidden()
+        assert '#' not in page.url
+    initial_stats=page.inner_text("#stats")
+    for case in json.loads(Path('examples/benchmarks.json').read_text('utf8')):
+        tool=case['tool']
+        page.goto(base+'developers/?lang=en#review-'+tool)
+        page.wait_for_selector('#exercise:visible')
+        assert tool in page.inner_text('#challenge')
+        assert page.locator('#given dd').count()==len(case['input'])
+        assert not page.input_value('#reference') and not page.inner_text('#verdict')
+        page.fill('#tolerance','0')
+        page.fill('#reference','123456.789')
+        page.click('#compare')
+        assert page.get_attribute('#verdict','data-state')=='outside'
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),tool
+        assert '123456' not in page.url+page.input_value('#share')+page.get_attribute('#resources a','href')
+        page.fill('#reference','-3')
+        assert not page.inner_text('#verdict')
+        page.click('#compare')
+        assert page.get_attribute('#verdict','data-state')=='invalid'
+        page.fill('#reference',str(case['observed']))
+        page.fill('#tolerance',str(case['tolerance']) if case['tolerance']>=1e-4 else format(case['tolerance'],'.12f'))
+        page.click('#compare')
+        assert page.get_attribute('#verdict','data-state')=='within',tool
+        assert page.inner_text('#stats')==initial_stats
+    page.goto(base+'developers/?lang=ar#review-__proto__')
+    assert page.locator('#exercise').is_hidden()
     for key,n,t in [('closures',48,4),('cups',4,3.95),('cube',4,9),('tips',32,6),('connectors',128,8),('dish',2,51)]:
         page.goto(base+'developers/?lang=zh-cn')
         page.click(f'#choices button[value="{key}"]')
@@ -82,4 +119,4 @@ with sync_playwright() as pw:
         assert page.locator('#industry').is_hidden() and 'case=' not in page.url
     assert not errors,errors
     browser.close()
-    print('PASS 13 locales, 39 layouts, 13 worksheet downloads, two reference problems, six industry cases and sandbox handoff')
+    print('PASS 16 local exercises, 13 locales, 39 layouts, 13 worksheet downloads, two reference problems, six industry cases and sandbox handoff')

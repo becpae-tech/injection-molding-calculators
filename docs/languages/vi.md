@@ -4,6 +4,8 @@
 
 [Cải tiến tại nhà máy](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=vi#fieldReports) · [Ví dụ công bố · chỉ kiểm tra phép tính](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=vi#references) · [Đóng góp đầu tiên](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=vi#first)
 
+**Tính lại** · [C03](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=vi#review-C03) · [C04](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=vi#review-C04) · [C06](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=vi#review-C06)
+
 [Môi trường thử API ↗](https://becpae-tech.github.io/injection-molding-calculators/sandbox/?lang=vi)
 
 [API cục bộ và ví dụ](../api.md) · `npm run api` · [MCP Server](../mcp.md) · [Kiểm chứng](../evidence.md) · [API vật liệu](../materials.md)
@@ -24,7 +26,7 @@ Với độ co ngót tuyến tính bằng 1% kích thước lòng khuôn và kí
 
 So sánh thời gian sản xuất 50.000 sản phẩm bằng khuôn hai lòng với chu kỳ 30 và 38 giây.
 
-[Python · Hướng dẫn cài đặt](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.11/production.xlsx) · [Jupyter · Ví dụ tính toán](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.11/production.ipynb) · [CSV · Đơn hàng mẫu](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.11/orders.csv)
+[Python · Hướng dẫn cài đặt](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.12/production.xlsx) · [Jupyter · Ví dụ tính toán](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.12/production.ipynb) · [CSV · Đơn hàng mẫu](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.12/orders.csv)
 
 ## Node.js 22+
 
@@ -34,7 +36,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.11/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.12/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Cách đóng góp](../../CONTRIBUTING.md)
 

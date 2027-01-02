@@ -4,6 +4,8 @@
 
 [Praxisberichte](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=de#fieldReports) · [Publizierte Rechenbeispiele](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=de#references) · [Erste Beiträge](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=de#first)
 
+**Nachrechnen** · [C03](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=de#review-C03) · [C04](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=de#review-C04) · [C06](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=de#review-C06)
+
 [API-Sandbox ↗](https://becpae-tech.github.io/injection-molding-calculators/sandbox/?lang=de)
 
 [Lokale API und Beispiele](../api.md) · `npm run api` · [MCP Server](../mcp.md) · [Prüfdaten](../evidence.md) · [Werkstoff-API](../materials.md)
@@ -24,7 +26,7 @@ Bei 1 % linearer Schwindung bezogen auf das Kavitätsmaß ergibt sich für ein S
 
 Vergleichen Sie für 50.000 Teile aus einem Zweifachwerkzeug die Lieferzeiten bei 30 und 38 Sekunden Zykluszeit.
 
-[Python · Installationsanleitung](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.11/production.xlsx) · [Jupyter · Rechenbeispiel](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.11/production.ipynb) · [CSV · Musteraufträge](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.11/orders.csv)
+[Python · Installationsanleitung](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.12/production.xlsx) · [Jupyter · Rechenbeispiel](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.12/production.ipynb) · [CSV · Musteraufträge](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.12/orders.csv)
 
 ## Node.js 22+
 
@@ -34,7 +36,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.11/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.12/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Mitwirken](../../CONTRIBUTING.md)
 

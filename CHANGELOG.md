@@ -1,5 +1,9 @@
 # Changes
 
+## 0.9.12
+
+All 16 calculators have a synthetic exercise with a local reference and tolerance check. Share a blank exercise in any of 13 languages. The 13 guides link directly to C03, C04 and C06. No formulas or independent review decisions changed.
+
 ## 0.9.11
 
 Two documented factory improvements complement six supplier demonstrations. Replay C03 and C04 published examples with unit checks. The developer center has localized contribution prompts and three entry points for first-time reviewers. Incomplete approvals stay pending. No formula changes.

@@ -40,6 +40,7 @@ Use ISO dates (UTC). Use USD for money, percentages as displayed, and the units 
 export function worksheets(){
  const records=read('../docs/review.json'),cases=read('benchmarks.json'),report=readiness()
  if(cases.length!==catalog.length||targets.length!==catalog.length)throw Error('Check review coverage')
+ const exercises={}
  const forms=[],answers=['# Maintainer comparison / 复算后对照','Software outputs on synthetic inputs only. Estimates pending review.']
  for(const [i,model] of catalog.entries()){
   const {id,schema,formula,title}=model
@@ -50,9 +51,12 @@ export function worksheets(){
   const result=run(id,input)
   if(!result.valid||result.units[field]!==unit||!Number.isFinite(result.results[field]))throw Error('Check '+id)
   const variant=schema.oneOf?.find(v=>input.mode===undefined?!v.required.includes('mode'):v.properties.mode.const===input.mode)??schema
+  const inputs=[]
+  exercises[id]={target:targets[i],field,unit,inputs,value:result.results[field]}
   const rows=Object.entries(input).map(([k,value])=>{
    const property=variant.properties[k]
    const label=k==='jobs'?property.description+' '+property.items.description:property.description
+   inputs.push({key:k,label,value})
    return '| '+k+' | '+label+' | '+JSON.stringify(value)+' |'
   })
   forms.push([id,`# ${id} · ${title}
@@ -89,7 +93,7 @@ ${record.requestedEvidence}
 `])
   answers.push(`## ${id} · ${title}\n\n${field} = ${result.results[field]} ${unit}\n\n${record.method}\n\n${record.limits}`)
  }
- return {forms,answers,report}
+ return {forms,answers,report,exercises}
 }
 
 export function makeKit(folder){

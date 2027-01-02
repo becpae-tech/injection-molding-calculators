@@ -82,6 +82,70 @@ function reviewURL(id,formula){
   'Public reference, permission and conflicts / 公开来源、授权与利益关系'].join('\n\n')
  return repo+'/issues/new?'+new URLSearchParams({title,body})
 }
+function decimal(text){
+ const s=text.trim().replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[,٫]/,'.')
+ if(!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(s))return NaN
+ return Number(s)
+}
+function resetResult(){
+ $('verdict').textContent=''
+ $('verdict').removeAttribute('data-state')
+}
+function compare(ex){
+ const ref=decimal($('reference').value),tol=decimal($('tolerance').value)
+ const out=$('verdict')
+ if(!Number.isFinite(ref)||!Number.isFinite(tol)){
+  out.dataset.state='invalid'
+  out.textContent=t.invalidEntry
+  return
+ }
+ const diff=ex.value-ref
+ const inside=Math.abs(diff)<=tol+4*Number.EPSILON*Math.max(ref,ex.value)
+ const show=x=>x.toLocaleString(lang,{maximumSignificantDigits:15,useGrouping:false})+' '+ex.unit
+ out.dataset.state=inside?'within':'outside'
+ out.replaceChildren(create('span',inside?t.within:t.outside),create('bdi',' · SDK '+show(ex.value)+' · Δ '+show(diff)))
+}
+function renderExercise(focus=false){
+ const id=location.hash.slice('#review-'.length)
+ const tool=data.tools.find(row=>row.id===id && location.hash==='#review-'+row.id)
+ const form=$('exercise').querySelector('form')
+ form.reset()
+ resetResult()
+ $('exercise').hidden=!tool
+ if(!tool)return
+ const ex=data.exercises[id]
+ $('challenge').textContent=id+' · '+t[id]
+ $('dismiss').textContent=t.dismiss
+ $('exerciseNote').textContent=t.exerciseNote
+ $('goal').textContent=ex.target+' ('+ex.unit+')'
+ $('given').replaceChildren(...ex.inputs.map(({key,label,value})=>{
+  const pair=create('div')
+  pair.append(create('dt',label),create('dd',key+' = '+JSON.stringify(value)))
+  return pair
+ }))
+ $('referenceLabel').textContent=t.independent+' ('+ex.unit+')'
+ $('toleranceLabel').textContent=t.absTol+' ('+ex.unit+')'
+ $('compare').textContent=t.compareLocal
+ form.oninput=resetResult
+ form.onsubmit=e=>{e.preventDefault();compare(ex)}
+ $('shareLabel').textContent=t.shareTask
+ $('share').value=demo+'developers/?lang='+lang+'#review-'+id
+ $('share').onclick=()=>$('share').select()
+ $('resources').replaceChildren(worksheet(id),link(t.review.submit,reviewURL(id,tool.formula)))
+ if(focus){
+  $('challenge').focus({preventScroll:true})
+  $('exercise').scrollIntoView()
+ }
+}
+$('dismiss').onclick=()=>{
+ const button=document.querySelector('.practice[value="'+location.hash.slice(8)+'"]')
+ history.replaceState(null,'',location.href.split('#')[0])
+ $('resources').replaceChildren()
+ renderExercise()
+ const next=button||$('filter')
+ next.focus()
+}
+window.addEventListener('hashchange',()=>renderExercise(true))
 function renderTools(){
  const query=$('filter').value.trim().toLocaleLowerCase(lang)
  const list=data.tools.filter(({id,slug})=>[id,t[id],slug].join(' ').toLocaleLowerCase(lang).includes(query))
@@ -94,7 +158,14 @@ function renderTools(){
   links.append(link('API',sandbox(id)),link(t.embed,demo+'?builder=1&lang='+lang+'&tool='+id))
   const review=create('div')
   review.className='links'
-  review.append(worksheet(id),link(t.review.submit,reviewURL(id,formula)))
+  const practice=create('button',t.practice)
+  practice.className='practice'
+  practice.value=id
+  practice.onclick=()=>{
+   if(location.hash==='#review-'+id)$('exercise').scrollIntoView()
+   else location.hash='review-'+id
+  }
+  review.append(practice,worksheet(id),link(t.review.submit,reviewURL(id,formula)))
   row.append(name,links,review)
   return row
  }))
@@ -134,6 +205,7 @@ function render(){
  $('filter').value=''
  renderCase(active)
  renderTools()
+ renderExercise(true)
 }
 for(const [locale,labels] of Object.entries(data.labels))$('language').add(new Option(labels.name,locale))
 $('language').onchange=e=>{lang=e.target.value;render()}

@@ -1,5 +1,15 @@
 # Contribute an engineering case
 
+## Start with one calculation
+
+[Check a finished dimension (C03)](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=en#review-C03) · [Check clamp force (C04)](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=en#review-C04) · [Check elapsed cycle time (C06)](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=en#review-C06)
+
+Choose a language, then record your method and absolute tolerance in the worksheet before comparing. Use the target unit. Enter numbers without thousands separators. A dot or comma marks the decimal point. The difference is SDK output minus your reference. The app allows four machine epsilons times the larger magnitude for floating-point rounding. A result inside your tolerance only checks one synthetic output. It cannot validate a process or approve a formula.
+
+The public page includes the software values in its source. For a blind review, distribute only the reviewer worksheets from the review kit. The share field gives a clean public link to the latest exercise. Record the release and formula revision for reproducibility. Typed answers stay in the browser and are cleared when you close or switch exercises. A GitHub draft opens separately with public prompts only.
+
+## Submit evidence
+
 You can help without writing code. Open a calculation review issue in your preferred language. Include the tool ID, symbols and units so other readers can reproduce your result. For translation feedback, give the language, file, current wording and your suggested correction. Start with one case, for example **C03 · measured shrinkage of a molded plaque**.
 
 1. Give the calculator ID, formula version, input values with units, actual output and your independent calculation.
