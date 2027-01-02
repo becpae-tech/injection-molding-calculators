@@ -24,7 +24,7 @@ function renderCase(c){
  active=c
  for(const b of $('choices').children)b.setAttribute('aria-pressed',String(b.value===c.key))
  $('machine').textContent=c.machine
- $('source').textContent=t.sources+' ↗'
+ $('source').textContent=t.review.sources+' ↗'
  $('source').href=c.url
  const {n,t:seconds}=c.input
  $('marks').replaceChildren(...Array.from({length:n},()=>create('i')))

@@ -43,6 +43,8 @@ test('Developer center shares case inputs, register, translations and language l
   const file=({en:'README.md','zh-cn':'README.zh-CN.md'})[lang]||'docs/languages/'+lang+'.md'
   assert.ok(readFileSync(file,'utf8').includes('/developers/?lang='+lang))
   assert.equal(t.C06,ui[lang].cycle)
+  for(const [,field] of readFileSync('examples/developers/app.js','utf8').matchAll(/\bt\.([a-zA-Z]+)/g))
+   assert.ok(Object.hasOwn(t,field),lang+' '+field)
   for(const tool of data.tools){
    assert.ok(t[tool.id])
    assert.equal(t.review[tool.status],json('examples/review-ui.json')[lang][tool.status])

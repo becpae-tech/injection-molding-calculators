@@ -21,6 +21,7 @@ with sync_playwright() as pw:
     page.goto(base+'developers/?lang=zh-cn')
     for lang in json.loads(Path('examples/ui.json').read_text('utf8')):
         page.select_option('#language',lang)
+        assert 'undefined' not in page.inner_text('body')
         assert page.locator('.tool').count()==16
         assert page.locator('html').get_attribute('lang')==lang
         for width in [1440,768,320]:
