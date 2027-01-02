@@ -1,3 +1,4 @@
+import {worksheets} from './review-kit.mjs'
 import {run} from '../service/run.mjs'
 import {readiness} from './readiness.mjs'
 import {readFile,writeFile,mkdir} from 'node:fs/promises'
@@ -70,7 +71,7 @@ export async function buildSandbox(languages,version){
  await writeFile(file('../public/sandbox/index.html'),html)
  const report=readiness()
  const tools=JSON.parse(await read('../docs/review.json')).map(({id,slug,status,formula})=>({id,slug,status,formula}))
- const bundle=encode({version,labels,cases,tools,accepted:report.accepted})
+ const bundle=encode({version,labels,cases,tools,forms:Object.fromEntries(worksheets().forms),accepted:report.accepted})
  const page=(await read('developers/index.html')).replace('/* DATA */',()=>bundle).replace('<!--VERSION-->',version)
  const app=await read('developers/app.js')
  if(/<\/script/i.test(app))throw Error('Unexpected end tag')

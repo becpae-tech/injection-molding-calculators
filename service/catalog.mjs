@@ -56,6 +56,7 @@ function inputSchema(id){
  const properties=Object.assign({},...oneOf.map(s=>s.properties))
  properties.mode=choice('Method',...modes[id])
  if(id==='C03')properties.x=number('Part length for cavity mode, cavity length otherwise (mm)')
+ if(id==='C04')properties.a=number('Projected area (mm²) per cavity by default. In total mode include all cavities and runners once.')
  return {type:'object',properties,oneOf,additionalProperties:false}
 }
 export const catalog=register.map(({id,slug,scope,method,limits,formula,status,methodSources},index)=>{

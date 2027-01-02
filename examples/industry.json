@@ -27,6 +27,38 @@
       "mode": "measured",
       "n": 4,
       "t": 9
+    },
+    "approximate": true
+  },
+  {
+    "key": "tips",
+    "machine": "ARBURG 520 H",
+    "url": "https://www.arburg.com/en/company/news-press/detail/arburg-at-the-industry-fair-2022/",
+    "input": {
+      "mode": "measured",
+      "n": 32,
+      "t": 6
+    },
+    "approximate": true
+  },
+  {
+    "key": "connectors",
+    "machine": "WINTEC e-win 1800",
+    "url": "https://www.engelglobal.com/en/us/company/media-center/news-press/where-crates-meet-connectors-engel-at-plastimagen-2026-in-mexico",
+    "input": {
+      "mode": "measured",
+      "n": 128,
+      "t": 8
+    }
+  },
+  {
+    "key": "dish",
+    "machine": "ENGEL e-mac 165/110 LIM",
+    "url": "https://www.engelglobal.com/en/us/company/media-center/news-press/where-crates-meet-connectors-engel-at-plastimagen-2026-in-mexico",
+    "input": {
+      "mode": "measured",
+      "n": 2,
+      "t": 51
     }
   }
 ]

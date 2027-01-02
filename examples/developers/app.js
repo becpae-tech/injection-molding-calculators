@@ -30,11 +30,28 @@ function renderCase(c){
  $('marks').replaceChildren(...Array.from({length:n},()=>create('i')))
  const num=x=>x.toLocaleString(lang,{maximumFractionDigits:2})
  $('equation').textContent=num(n)+' × '+num(3600)+' ÷ '+num(seconds)+' s'
- $('number').textContent=(Number.isInteger(c.hour)&&c.key!=='cube'?'':'≈ ')+num(c.hour)
+ $('number').textContent=(Number.isInteger(c.hour)&&!c.approximate?'':'≈ ')+num(c.hour)
  $('context').textContent=c.key==='cube'?t.twoShot:t.count+' · '+num(n)
  $('tryCase').textContent='C06 · '+t.sandbox+' ↗'
  $('tryCase').href=sandbox('C06')+'&case='+c.key
  if(location.protocol.startsWith('http'))history.replaceState(null,'','?lang='+lang+'&case='+c.key)
+}
+function worksheet(id){
+ const button=create('button',t.worksheet+' ↓')
+ button.className='worksheet'
+ button.setAttribute('aria-label',t.worksheet+' · '+id+' '+t[id])
+ button.onclick=()=>{
+  const prompts=t.checklist.split(' | ').map(label=>'- '+label+' →').join('\n')
+  const body=['# '+id+' · '+t[id],t.privacy,prompts,'---',data.forms[id]].join('\n\n')
+  const a=create('a')
+  a.href=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}))
+  a.download='SuJiao-'+id+'-v'+data.version+'-'+lang+'.md'
+  document.body.append(a)
+  a.click()
+  a.remove()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }
+ return button
 }
 function renderTools(){
  const query=$('filter').value.trim().toLocaleLowerCase(lang)
@@ -46,7 +63,10 @@ function renderTools(){
   links.className='links'
   name.append(create('code',id+' '),create('strong',t[id]),create('small',t.method+' '+formula+' · '+t.review[status]))
   links.append(link('API',sandbox(id)),link(t.embed,demo+'?builder=1&lang='+lang+'&tool='+id))
-  row.append(name,links,link(t.review.submit,repo+'/issues/new?template=calculation-review.md&title='+encodeURIComponent('[Review] '+id+' · '+formula)))
+  const review=create('div')
+  review.className='links'
+  review.append(worksheet(id),link(t.review.submit,repo+'/issues/new?template=calculation-review.md&title='+encodeURIComponent('[Review] '+id+' · '+formula)))
+  row.append(name,links,review)
   return row
  }))
 }
@@ -61,7 +81,7 @@ function render(){
  $('version').textContent='v'+data.version
  document.title=t.dev+' · '+$('home').textContent
  $('heading').textContent=t.dev
- for(const id of ['cases','note','rateLabel','warning','reviewLabel'])$(id).textContent=t[id]
+ for(const id of ['cases','note','rateLabel','warning','reviewLabel','privacy'])$(id).textContent=t[id]
  $('stats').textContent=data.accepted+' / '+data.tools.length
  const guide=lang==='en'?'README.md':lang==='zh-cn'?'README.zh-CN.md':'docs/languages/'+lang+'.md'
  $('start').replaceChildren(link(t.sandbox,sandbox('C03')),link(t.embed,demo+'?builder=1&lang='+lang),link(t.guide,root+guide),link('GitHub',repo),link('v'+data.version,repo+'/releases/tag/v'+data.version))
@@ -71,7 +91,7 @@ function render(){
  $('choices').replaceChildren(...data.cases.map((c,i)=>{
   const b=create('button'),span=create('span',t[c.key])
   b.value=c.key
-  const path=['M6 22V10Q6 5 11 5H29Q34 5 34 10V22ZM6 18H34M12 9V15M17 9V15M22 9V15M27 9V15','M5 4H35V8H5ZM8 8L12 30H28L32 8M12 24H28','M5 28V11H35V28ZM10 11V5H30V11M5 18H35M14 18V28M26 18V28'][i]
+  const path=['M6 22V10Q6 5 11 5H29Q34 5 34 10V22ZM6 18H34M12 9V15M17 9V15M22 9V15M27 9V15','M5 4H35V8H5ZM8 8L12 30H28L32 8M12 24H28','M5 28V11H35V28ZM10 11V5H30V11M5 18H35M14 18V28M26 18V28','M5 4H14L11 23L9 31L7 23ZM16 4H25L22 23L20 31L18 23ZM27 4H36L33 23L31 31L29 23Z','M3 9H37V29H3ZM11 9V5H29V9M9 14H15V23H9ZM25 14H31V23H25Z','M4 13Q4 8 9 8H31Q36 8 36 13V22Q36 26 31 26H9Q4 26 4 22ZM11 13V21M17 13V21M23 13V21M29 13V21'][i]
   b.innerHTML='<svg width="42" height="34" viewBox="0 0 40 34" aria-hidden="true"><path d="'+path+'" fill="#cae9ff" stroke="#0b589d" stroke-width="1.6" stroke-linejoin="round"/></svg>'
   span.append(create('small',c.machine))
   b.append(span)

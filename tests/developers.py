@@ -36,10 +36,20 @@ with sync_playwright() as pw:
         assert 'tool=C06' in page.locator('.tool a').nth(1).get_attribute('href')
         review=json.loads(Path('examples/review-ui.json').read_text('utf8'))[lang]
         assert any(review[key] in page.inner_text('.tool small') for key in ['pending','rework','reviewed'])
+        with page.expect_download() as pending:
+            page.locator('.worksheet').click()
+        download=pending.value
+        assert download.suggested_filename.endswith('-'+lang+'.md')
+        body=download.path().read_text('utf8')
+        assert 'C06' in body and page.inner_text('#privacy') in body
+        assert page.inner_text('.tool strong') in body
+        assert 'Software outputs' not in body
         page.fill('#filter','')
-    for key,n,t in [('closures',48,4),('cups',4,3.95),('cube',4,9)]:
+    for key,n,t in [('closures',48,4),('cups',4,3.95),('cube',4,9),('tips',32,6),('connectors',128,8),('dish',2,51)]:
         page.goto(base+'developers/?lang=zh-cn')
         page.click(f'#choices button[value="{key}"]')
+        assert page.locator('#marks i').count()==n
+        assert 'undefined' not in page.inner_text('body')
         page.click('#tryCase')
         assert page.locator('#industry').is_visible()
         assert page.input_value('#language')=='zh-cn'
@@ -53,4 +63,4 @@ with sync_playwright() as pw:
         assert page.locator('.tool').count()==16
     assert not errors,errors
     browser.close()
-    print('PASS 13 locales, 39 layouts, all three industry cases and sandbox handoff')
+    print('PASS 13 locales, 39 layouts, 13 worksheet downloads, all six industry cases and sandbox handoff')

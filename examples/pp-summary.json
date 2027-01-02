@@ -1,0 +1,33 @@
+{
+  "gmsh": "5.0.0",
+  "rows": 1000,
+  "labelledG": 691,
+  "meanRecordedG": 5.700282845,
+  "weights": {
+    "n": 3445,
+    "minG": 5.057,
+    "medianG": 5.749,
+    "maxG": 8.829,
+    "aboveShot": 3314
+  },
+  "batchMeans": {
+    "n": 689,
+    "minG": 5.0762,
+    "medianG": 5.7506,
+    "maxG": 6.4462,
+    "aboveShot": 662
+  },
+  "feedCm3": 0.360185492,
+  "volumeCm3": [
+    2.676426887,
+    5.352853775,
+    5.713039489
+  ],
+  "densityGcm3": 0.905,
+  "massG": [
+    2.422166333,
+    4.844332666,
+    5.170300738
+  ],
+  "status": "unresolved weighing basis"
+}

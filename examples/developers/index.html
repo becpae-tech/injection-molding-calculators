@@ -28,6 +28,12 @@ h2{font-size:23px;margin:0}
 #choices{display:grid;gap:8px;margin:18px 0}
 button{cursor:pointer;text-align:start;font-weight:650;display:flex;align-items:center;gap:14px}
 button[aria-pressed=true]{border-color:#0572cf;color:#034789;background:#eef7ff;box-shadow:inset 0 -2px #1374c4}
+#choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+#choices button{gap:8px;min-width:0;padding:10px}
+#choices svg{width:32px}
+.worksheet{border:1px solid #b3cce7;color:#075ba8;background:#f1f7ff;padding:7px 10px;font-size:14px;border-radius:6px}
+.worksheet:hover{background:#dfedff}
+#privacy{margin-top:0}
 button small{font-weight:500;color:#50657b;display:block}
 button svg{flex:none}
 p,small{font-size:14px;color:#526477}
@@ -45,14 +51,14 @@ summary{cursor:pointer}
 #stats{color:#0c538d;font:600 20px ui-monospace,monospace}
 #toolbar{justify-content:space-between;margin:14px 0}
 #tools{background:white;border:1px solid #cfdae6;border-radius:9px}
-.tool{padding:15px 18px;display:grid;grid-template-columns:1.2fr 1fr 1fr;align-items:center;gap:8px}
+.tool{padding:15px 18px;display:grid;grid-template-columns:1.2fr .85fr 1.25fr;align-items:center;gap:8px}
 .tool+.tool{border-top:1px solid #dae3ed}
 .tool a{font-size:14px}
 .tool small{display:block}
 .tool code{font-weight:700;color:#416079}
 footer{margin:26px 0 42px}
 @media(max-width:850px){.case{grid-template-columns:1fr}.tool{grid-template-columns:1fr 1fr}.tool>div:first-child{grid-column:1/-1}}
-@media(max-width:530px){header div{gap:10px}header select{width:100%}.tool{display:flex;align-items:start;flex-direction:column}input{width:100%}.links{gap:4px 12px}#marks i{width:10px;height:10px}.panel,.bench{padding:16px}}
+@media(max-width:530px){#choices{grid-template-columns:1fr}header div{gap:10px}header select{width:100%}.tool{display:flex;align-items:start;flex-direction:column}input{width:100%}.links{gap:4px 12px}#marks i{width:10px;height:10px}.panel,.bench{padding:16px}}
 </style>
 </head><body>
 <header><div><a id="home"><svg viewBox="0 0 36 32" width="34" height="32" aria-hidden="true"><path d="M0 23 18 15 36 23 18 31Z" fill="#ff902c"/><path d="M0 15 18 7 36 15 18 23Z" fill="white"/><path d="M0 8 18 0 36 8 18 16Z" fill="#6ebaff"/></svg><span>SuJiao Mold</span></a><code id="version">v<!--VERSION--></code><select id="language"></select></div></header>
@@ -71,6 +77,7 @@ footer{margin:26px 0 42px}
 <section><div class="row"><h2 id="reviewLabel"></h2><bdi id="stats"></bdi></div>
 <div class="links" id="help"></div>
 <p id="warning"></p>
+<p id="privacy"></p>
 <div class="row" id="toolbar"><input type="search" id="filter"><output id="matches"></output></div>
 <div id="tools"></div></section>
 <footer class="links" id="sdk"></footer>

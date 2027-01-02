@@ -1,5 +1,9 @@
 # Changes
 
+## 0.9.10
+
+Six published production examples now open in the sandbox. Download a private, answer-free worksheet for any of the 16 calculators with instructions in 13 languages. Reproduce the C02 and C12 discrepancies offline. Clarify the projected area input for the default C04 mode. No formula or approval changes.
+
 ## 0.9.9
 
 The developer center connects 16 calculators, the API sandbox and widget builder in 13 languages. Three published molding examples can be replayed in C06. The readiness report checks evidence records and outstanding discrepancies. The stable release check stays blocked until independent review. No formula changes.

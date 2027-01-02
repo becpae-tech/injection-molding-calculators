@@ -6,7 +6,7 @@
   },
   {
     "id": "C12",
-    "question": "Which scheduled-time denominator and weighting produced the reported OEE?",
+    "question": "Were total or good counts used for performance? Verify the scheduled-time denominator and shift weighting behind the reported OEE.",
     "status": "open"
   }
 ]

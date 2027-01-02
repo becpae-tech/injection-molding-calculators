@@ -22,7 +22,7 @@ Pour une pièce de 99 mm et un retrait linéaire de 1 % par rapport à la cote d
 
 Comparez les délais pour 50 000 pièces avec un moule à deux empreintes et des cycles de 30 et 38 secondes.
 
-[Python · Guide d’installation](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.9/production.xlsx) · [Jupyter · Exemple détaillé](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.9/production.ipynb) · [CSV · Commandes types](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.9/orders.csv)
+[Python · Guide d’installation](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.10/production.xlsx) · [Jupyter · Exemple détaillé](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.10/production.ipynb) · [CSV · Commandes types](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.10/orders.csv)
 
 ## Node.js 22+
 
@@ -32,7 +32,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.9/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.10/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Contribuer](../../CONTRIBUTING.md)
 

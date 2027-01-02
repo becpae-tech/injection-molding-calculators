@@ -22,7 +22,7 @@
 
 قارن مدة إنتاج 50 ألف قطعة بقالب ذي تجويفين عند زمن دورة يبلغ 30 أو 38 ثانية.
 
-[Python · دليل التثبيت](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.9/production.xlsx) · [Jupyter · مثال تطبيقي](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.9/production.ipynb) · [CSV · نماذج طلبات](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.9/orders.csv)
+[Python · دليل التثبيت](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.10/production.xlsx) · [Jupyter · مثال تطبيقي](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.10/production.ipynb) · [CSV · نماذج طلبات](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.10/orders.csv)
 
 ## Node.js 22+
 
@@ -32,7 +32,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.9/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.10/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [كيفية المساهمة](../../CONTRIBUTING.md)
 

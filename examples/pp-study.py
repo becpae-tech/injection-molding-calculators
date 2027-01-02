@@ -52,24 +52,40 @@ def main(folder):
         raise ValueError("Different part volumes")
     with data.open(encoding="utf8", newline="") as f:
         rows = list(csv.DictReader(f))
-    values = [statistics.mean(float(row[f"P{i}_weight"]) for i in range(1, 6))
-              for row in rows if row["label_viability"] == "G" and
-              all(row[f"P{i}_weight"] for i in range(1, 6))]
-    if (len(rows), len(values)) != (1000, 689):
-        raise ValueError("Unexpected population")
+    good = [row for row in rows if row["label_viability"] == "G"]
+    samples = [[float(row[f"P{i}_weight"]) for i in range(1, 6)]
+               for row in good if all(row[f"P{i}_weight"] for i in range(1, 6))]
+    if (len(rows), len(good), len(samples)) != (1000, 691, 689) or len({r["batch"] for r in rows}) != len(rows):
+        raise ValueError("Unexpected population or duplicate batch")
+    values = [statistics.mean(batch) for batch in samples]
+    recorded = [float(row["weight_avg"]) for row in good
+                if all(row[f"P{i}_weight"] for i in range(1, 6))]
+    if any(abs(a - b) > 0.0005 for a, b in zip(values, recorded, strict=True)):
+        raise ValueError("Batch mean inconsistent with recorded precision")
+    weights = [w for batch in samples for w in batch]
     # Use nominal grade density without fitting it to weights.
+    density = 0.905
     js = """import {run} from './service/run.mjs'
-const r=JSON.parse(process.argv[1]).map(v=>run('C02',{v,d:0.905}).results.g)
+const r=JSON.parse(process.argv[1]).map(v=>run('C02',{v,d:Number(process.argv[2])}).results.g)
 console.log(JSON.stringify(r))"""
     volumes = [round(v, 9) for v in [a, a+b, shot]]
     masses = json.loads(subprocess.check_output(
-        ["node", "--input-type=module", "-e", js, json.dumps(volumes)],
+        ["node", "--input-type=module", "-e", js, json.dumps(volumes), str(density)],
         cwd=Path(__file__).resolve().parents[1], text=True))
-    print(json.dumps(dict(gmsh=gmsh.__version__, batches=len(values),
-                          meanRecordedG=statistics.mean(values), feedCm3=feed,
-                          volumeCm3=volumes, massG=masses,
-                          differenceG=[m-statistics.mean(values) for m in masses],
-                          status="unresolved weighing basis"), indent=2))
+    def summary(series):
+        return dict(n=len(series), minG=min(series), medianG=round(statistics.median(series), 9),
+                    maxG=round(max(series), 9), aboveShot=sum(x > masses[2] for x in series))
+
+    report = dict(gmsh=gmsh.__version__, rows=len(rows), labelledG=len(good),
+                  meanRecordedG=round(statistics.mean(values), 9), weights=summary(weights),
+                  batchMeans=summary(values), feedCm3=round(feed, 9), volumeCm3=volumes,
+                  densityGcm3=density, massG=[round(m, 9) for m in masses],
+                  status="unresolved weighing basis")
+    if "--check" in sys.argv[2:]:
+        expected = json.loads(Path(__file__).with_name("pp-summary.json").read_text("utf8"))
+        if report != expected:
+            raise ValueError("PP audit differs from the published summary")
+    print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":
