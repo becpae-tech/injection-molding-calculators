@@ -1,6 +1,6 @@
 {
   "name": "injection-molding-calculators",
-  "version": "0.9.12",
+  "version": "0.9.13",
   "private": true,
   "description": "Sixteen injection molding calculations for Node.js and browsers, with reproducible examples",
   "type": "module",

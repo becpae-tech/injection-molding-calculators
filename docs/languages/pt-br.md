@@ -26,7 +26,7 @@ Para uma peça de 99 mm com contração linear de 1% em relação à dimensão d
 
 Compare os prazos para 50 mil peças em um molde de duas cavidades com ciclos de 30 e 38 segundos.
 
-[Python · Guia de instalação](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.12/production.xlsx) · [Jupyter · Exemplo resolvido](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.12/production.ipynb) · [CSV · Pedidos de exemplo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.12/orders.csv)
+[Python · Guia de instalação](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.13/production.xlsx) · [Jupyter · Exemplo resolvido](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.13/production.ipynb) · [CSV · Pedidos de exemplo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.13/orders.csv)
 
 ## Node.js 22+
 
@@ -36,7 +36,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.12/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.13/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Como contribuir](../../CONTRIBUTING.md)
 

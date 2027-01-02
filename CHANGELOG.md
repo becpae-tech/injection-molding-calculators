@@ -1,5 +1,9 @@
 # Changes
 
+## 0.9.13
+
+Check 13 localized hubs, the developer center and sandbox against the release in your checkout. The full check covers 249 public URLs.
+
 ## 0.9.12
 
 All 16 calculators have a synthetic exercise with a local reference and tolerance check. Share a blank exercise in any of 13 languages. The 13 guides link directly to C03, C04 and C06. No formulas or independent review decisions changed.

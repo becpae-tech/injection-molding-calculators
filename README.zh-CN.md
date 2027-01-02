@@ -20,7 +20,7 @@
 
 支持 HTML、React、Vue 和可自动调高的 Web Component。可复制配置链接，或下载联网测试页。
 
-[下载离线演示](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.12/demo.html) · [公式复核](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [提供周期案例](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [纠正术语](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
+[下载离线演示](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.13/demo.html) · [公式复核](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [提供周期案例](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [纠正术语](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
 
 **[塑胶模具网](https://sujiaomoju.com/zh-cn/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=zh-cn)** · [在线计算器](https://sujiaomoju.com/zh-cn/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=zh-cn) · [试算模具缩水率](https://sujiaomoju.com/zh-cn/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=zh-cn)
 
@@ -40,14 +40,14 @@
 
 ## 用 Python、Excel 或 Jupyter 复算生产订单
 
-[下载中心](https://sujiaomoju.com/zh-cn/open-source/?utm_source=github&utm_medium=referral&utm_campaign=downloads&utm_content=zh-cn#downloads) · [Python 指南](python/README.md) · [Excel 计算表](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.12/production.xlsx) · [已运行的 Notebook](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.12/production.ipynb) · [订单样例](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.12/orders.csv)
+[下载中心](https://sujiaomoju.com/zh-cn/open-source/?utm_source=github&utm_medium=referral&utm_campaign=downloads&utm_content=zh-cn#downloads) · [Python 指南](python/README.md) · [Excel 计算表](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.13/production.xlsx) · [已运行的 Notebook](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.13/production.ipynb) · [订单样例](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.13/orders.csv)
 
 以 5 万件、两穴、OEE 85% 为例，每天两班、每班 8 小时，另计一次 2 小时的准备时间。回料与冷却同时进行需要 **16 个工作日**，依次进行需要 **20 个工作日**。实际能否同时进行，须根据机台和工艺确认。
 
-Python 3.10 及以上版本支持全部 16 款开源计算器。[下载 16 组输入样例](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.12/models.json)。Excel 的六张工作表覆盖全部 16 款计算器。Jupyter 演示零件重量、缩水、周期和产能。下载订单样例后，在文件所在目录运行以下命令。Excel 用户可以直接修改黄色输入格，无需安装 Python。
+Python 3.10 及以上版本支持全部 16 款开源计算器。[下载 16 组输入样例](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.13/models.json)。Excel 的六张工作表覆盖全部 16 款计算器。Jupyter 演示零件重量、缩水、周期和产能。下载订单样例后，在文件所在目录运行以下命令。Excel 用户可以直接修改黄色输入格，无需安装 Python。
 
 ```sh
-python -m pip install https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.12/sujiao_molding-0.9.12-py3-none-any.whl
+python -m pip install https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.13/sujiao_molding-0.9.13-py3-none-any.whl
 python -m sujiao_orders orders.csv -o schedule.csv
 ```
 
@@ -60,7 +60,7 @@ C09–C16 覆盖冷却时间、拔模斜度、钢材毛坯、产能、滑块、�
 ## 安装 JavaScript 和 TypeScript 开发包
 
 ```sh
-npm install https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.12/injection-molding-calculators-0.9.12.tgz
+npm install https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.13/injection-molding-calculators-0.9.13.tgz
 ```
 
 ```js
@@ -69,7 +69,7 @@ const run = cycleTime({ mode: "measured", n: 2, t: 30 })
 if (run.valid) console.log(run.results.hour) // 240
 ```
 
-[SDK · JavaScript / TypeScript](https://github.com/becpae-tech/injection-molding-calculators/blob/v0.9.12/docs/sdk.md) · Node.js 22+ · ESM · GitHub Releases
+[SDK · JavaScript / TypeScript](https://github.com/becpae-tech/injection-molding-calculators/blob/v0.9.13/docs/sdk.md) · Node.js 22+ · ESM · GitHub Releases
 
 ## 一模两穴的最后 5 秒
 
@@ -145,4 +145,8 @@ console.log(r.results.mm) // 100
 
 ## 分发统计
 
-在源码目录运行 `python examples/downloads.py`，按版本和文件查看 GitHub 附件累计下载次数。统计包含重复下载和测试下载，不能当作安装量或官网访客数。详见[计数说明](docs/releases/v0.9.12.md)。
+在源码目录运行 `python examples/downloads.py`，按版本和文件查看 GitHub 附件累计下载次数。统计包含重复下载和测试下载，不能当作安装量或官网访客数。详见[计数说明](docs/releases/v0.9.13.md)。
+
+## 核对官网同步
+
+在源码目录运行 `node examples/site-status.mjs`，检查 13 个语言入口和两个共享页面。加上 `--full` 可核对全部 249 个地址的响应、版本与内容标志。跳转、拦截和未返回结果均不能通过。公网差异还需要对照源站安装记录排查。
