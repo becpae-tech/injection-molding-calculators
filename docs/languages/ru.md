@@ -1,5 +1,7 @@
 # Калькуляторы для литья пластмасс под давлением
 
+[Локальный API и примеры](../api.md) · `npm run api`
+
 [SuJiao Mold](https://sujiaomoju.com/ru/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=ru) · [Онлайн-калькуляторы](https://sujiaomoju.com/ru/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=ru) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
 [Открытые калькуляторы для литья пластмасс под давлением · 16](https://becpae-tech.github.io/injection-molding-calculators/?lang=ru) · JavaScript / TypeScript · C01–C16
@@ -16,7 +18,7 @@
 
 Сравните сроки выпуска 50 000 деталей в двухгнёздной форме при циклах 30 и 38 секунд.
 
-[Python · Инструкция по установке](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.2/production.xlsx) · [Jupyter · Пример расчёта](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.2/production.ipynb) · [CSV · Примеры заказов](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.2/orders.csv)
+[Python · Инструкция по установке](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.3/production.xlsx) · [Jupyter · Пример расчёта](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.3/production.ipynb) · [CSV · Примеры заказов](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.3/orders.csv)
 
 ## Node.js 22+
 
@@ -26,7 +28,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.2/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.3/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Как принять участие](../../CONTRIBUTING.md)
 

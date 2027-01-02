@@ -1,5 +1,7 @@
 # Calcolatori per lo stampaggio a iniezione di materie plastiche
 
+[API locale ed esempi](../api.md) · `npm run api`
+
 [SuJiao Mold](https://sujiaomoju.com/it/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=it) · [Calcolatori online](https://sujiaomoju.com/it/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=it) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
 [Calcolatori open source per lo stampaggio a iniezione · 16](https://becpae-tech.github.io/injection-molding-calculators/?lang=it) · JavaScript / TypeScript · C01–C16
@@ -16,7 +18,7 @@ Per un pezzo da 99 mm, con un ritiro lineare dell’1% riferito alla dimensione 
 
 Confronta i tempi per produrre 50.000 pezzi con uno stampo a due impronte e cicli di 30 e 38 secondi.
 
-[Python · Guida all’installazione](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.2/production.xlsx) · [Jupyter · Esempio svolto](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.2/production.ipynb) · [CSV · Ordini di esempio](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.2/orders.csv)
+[Python · Guida all’installazione](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.3/production.xlsx) · [Jupyter · Esempio svolto](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.3/production.ipynb) · [CSV · Ordini di esempio](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.3/orders.csv)
 
 ## Node.js 22+
 
@@ -26,7 +28,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.2/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.3/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Come contribuire](../../CONTRIBUTING.md)
 

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SuJiao Mold · API Explorer</title>
+<link rel="stylesheet" href="/explorer.css">
+<script src="/explorer.js" defer></script>
+</head>
+<body>
+<header><div><strong>SuJiao Mold</strong><span>Developer tools</span><a href="/openapi.json">OpenAPI 3.1 ↗</a></div></header>
+<main>
+<div class="line"><h1>API Explorer</h1><span id="version"></span></div>
+<div class="workspace">
+<aside><label for="filter">Endpoints</label><input id="filter" type="search" placeholder="Filter by name or ID"><nav aria-label="API endpoints"></nav></aside>
+<section>
+<h2 id="title">Loading…</h2><p id="method"></p>
+<div class="path"><b>POST</b><code id="path"></code></div>
+<div class="panels">
+<div><div class="line"><label for="body">Request · JSON</label><button id="reset">Reset example</button></div>
+<textarea id="body" rows="17" spellcheck="false"></textarea>
+<div class="line"><button id="run">Run locally →</button><button id="copy">Copy cURL</button></div></div>
+<div><div class="line"><strong>Response</strong><output id="state"></output></div>
+<div id="results"></div><details id="raw"><summary>Response JSON</summary><pre></pre></details></div>
+</div>
+<details open><summary>Input fields</summary><dl></dl></details>
+<p class="note">Estimates only. Independent engineering review is pending. Example prices are in USD. Requests stay on this computer.</p>
+</section>
+</div>
+</main>
+</body></html>

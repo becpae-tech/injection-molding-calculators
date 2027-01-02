@@ -1,5 +1,9 @@
 # Changes
 
+## 0.9.3
+
+Serve 16 calculators over a loopback-only HTTP API with OpenAPI, a request explorer, unit conversion, batch processing and a linked production estimate. The engineering review status is unchanged.
+
 ## 0.9.2
 
 Expose the review register in 13 languages, add measured-cycle entry in the demo, and check C03, C06 and C09 using a published example, synthetic schedules and a separate heat solver. Add an offline deviation report. No changes to model equations or independent approval status.

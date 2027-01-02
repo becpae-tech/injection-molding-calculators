@@ -1,5 +1,7 @@
 # Calculateurs pour le moulage par injection plastique
 
+[API locale et exemples](../api.md) · `npm run api`
+
 [SuJiao Mold](https://sujiaomoju.com/fr/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=fr) · [Calculateurs en ligne](https://sujiaomoju.com/fr/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=fr) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
 [Calculateurs libres pour l’injection plastique · 16](https://becpae-tech.github.io/injection-molding-calculators/?lang=fr) · JavaScript / TypeScript · C01–C16
@@ -16,7 +18,7 @@ Pour une pièce de 99 mm et un retrait linéaire de 1 % par rapport à la cote d
 
 Comparez les délais pour 50 000 pièces avec un moule à deux empreintes et des cycles de 30 et 38 secondes.
 
-[Python · Guide d’installation](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.2/production.xlsx) · [Jupyter · Exemple détaillé](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.2/production.ipynb) · [CSV · Commandes types](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.2/orders.csv)
+[Python · Guide d’installation](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.3/production.xlsx) · [Jupyter · Exemple détaillé](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.3/production.ipynb) · [CSV · Commandes types](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.3/orders.csv)
 
 ## Node.js 22+
 
@@ -26,7 +28,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.2/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.3/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Contribuer](../../CONTRIBUTING.md)
 
