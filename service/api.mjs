@@ -2,38 +2,10 @@ import {createServer} from 'node:http'
 import {readFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {resolve} from 'node:path'
-import {catalog,release,planSchema,planExample,conversionSchema} from './catalog.mjs'
-import {run,plan,invalid,batch,batchSchema,convertUnits,notice} from './run.mjs'
+import {invalid} from './run.mjs'
+import {routes,prefix,spec,catalogs} from './routes.mjs'
+export {routes,spec}
 
-import {lists,materialRoutes} from './materials.mjs'
-
-const prefix='/api/v1/'
-export const routes=[
- {path:'plan',title:'Production plan',schema:planSchema,example:planExample,method:notice,call:plan},
- ...materialRoutes,
- ...catalog.map(model=>({...model,path:'calculate/'+model.slug,call:x=>run(model.id,x)})),
- {path:'convert',title:'Unit conversion',method:'Choose a source:target pair. The calculators accept metric values.',schema:conversionSchema,example:{pair:'in:mm',value:1},call:convertUnits},
- {path:'batch',title:'Batch calculations',method:'Up to 32 independent inputs. Check allValid and each result.',schema:batchSchema,
-  example:{items:catalog.slice(0,3).map(({id,example})=>({calculator:id,input:example}))},call:batch}
-]
-const json=schema=>({'application/json':{schema}})
-const paths={[prefix+'calculators']:{get:{summary:'List the sixteen calculators',operationId:'catalog',responses:{
- 200:{description:'Inputs, units, review state and example per calculator',content:json({type:'array',items:{type:'object'}})}}}}}
-for(const [name,rows] of Object.entries(lists)){
- paths[prefix+name]={get:{summary:'List '+name+' with reference conditions',operationId:name,
-  responses:{200:{description:'Screening references. Null means unavailable.',content:{'application/json':{schema:{type:'array',items:{type:'object'}},example:rows}}}}}}
-}
-for(const r of routes){
- const example=r.call(r.example)
- if(!example.valid)throw Error('Invalid example for '+r.path+' '+JSON.stringify(example.errors))
- const fields=Object.fromEntries(Object.entries(example).map(([key,v])=>[key,{type:Array.isArray(v)?'array':typeof v}]))
- paths[prefix+r.path]={post:{summary:r.title,description:[r.method,r.limits].filter(Boolean).join(' '),
-  operationId:r.name||r.path,requestBody:{required:true,content:{'application/json':{schema:r.schema,example:r.example}}},
-  responses:{200:{description:'Estimate or conversion',content:{'application/json':{schema:{type:'object',properties:fields},example}}},
-   default:{description:'Invalid input or request limit',content:json({type:'object',required:['valid','code','errors'],
-    properties:{valid:{const:false},code:{type:'string'},errors:{type:'object'}}})}}}}
-}
-export const spec={openapi:'3.1.1',info:{title:'SuJiao Mold · Engineering API',version:release,description:notice},paths}
 const files=new Map([['/docs',['text/html','explorer.html']],['/explorer.js',['text/javascript','explorer.js']],
  ['/explorer.css',['text/css','explorer.css']]].map(([path,[type,name]])=>[path,[type,readFileSync(new URL(name,import.meta.url))]]))
 
@@ -58,8 +30,7 @@ export function createAPI({limit=120}={}){
    if(req.method==='GET'){
     if(files.has(path)){const [type,data]=files.get(path);return send(200,data,type)}
     if(path==='/openapi.json')return send(200,spec)
-    if(path===prefix+'calculators')return send(200,catalog)
-    for(const [key,values] of Object.entries(lists))if(path===prefix+key)return send(200,values)
+    for(const [key,values] of Object.entries(catalogs))if(path===prefix+key)return send(200,values)
    }
    const route=routes.find(r=>prefix+r.path===path)
    if(!route)return fail(404,'NOT_FOUND','Unknown endpoint')

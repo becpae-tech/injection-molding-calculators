@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Injection molding API sandbox · SuJiao Mold</title>
+<meta name="description" content="Run injection molding calculations in your browser. Edit JSON for resin mass, shrinkage, mold steel and production planning. Export OpenAPI and example code.">
+<style>/* STYLE */</style></head>
+<body>
+<header><div class="wrap flex">
+<a id="brand" href="https://sujiaomoju.com/"><svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true"><path fill="#ff8a22" d="M0 23 18 15 36 23 18 31Z"/><path fill="#65b3ff" stroke="#0a2036" stroke-width="2" d="M-1 16 18 8 37 16 18 25Z"/><path fill="white" stroke="#0a2036" stroke-width="2" d="M-1 9 18 1 37 9 18 18Z"/></svg><span>SuJiao Mold</span></a>
+<div class="right flex"><button id="offline" data-l="offline"></button><button id="spec">OpenAPI ↓</button><a id="repo" href="https://github.com/becpae-tech/injection-molding-calculators">GitHub ↗</a><select id="language"></select></div>
+</div></header>
+<main class="wrap">
+<div class="headline flex"><h1 data-l="title">API sandbox</h1><code>v<!--VERSION--></code><span class="right" id="local" data-l="local"></span></div>
+<div class="layout">
+<aside>
+<input id="filter" type="search" autocomplete="off">
+<nav></nav><select id="smallMenu"></select>
+</aside>
+<section>
+<div class="flex"><h2 id="title"></h2><button id="share" class="right" dir="ltr">↗ URL</button></div>
+<div class="path flex" dir="ltr"><b id="verb"></b><code id="path"></code></div>
+<div class="panels">
+<div class="panel">
+<div class="bar flex"><h3 data-l="request"></h3><button class="right" id="reset" data-l="reset"></button></div>
+<div id="requesttabs" class="tabs flex"><button data-view="input">JSON</button><button data-view="schema" data-l="schema"></button><button data-view="code" data-l="code"></button></div>
+<div id="editor" dir="ltr"><div class="numbers" aria-hidden="true"></div><textarea id="body" spellcheck="false" autocomplete="off" wrap="off" aria-label="JSON"></textarea></div>
+<div id="snippet" hidden><div class="flex" id="codebar"><select id="syntax" aria-label="Code"><option>cURL</option><option>Python</option><option>JavaScript</option></select><a id="docs" target="_blank" rel="noopener" data-l="server"></a></div><pre id="sample" dir="ltr" tabindex="0"></pre></div>
+<div id="quick" class="flex"><button data-l="flow"></button><button data-l="cross"></button></div><div class="controls flex"><button id="run"><span aria-hidden="true">▶</span> <span data-l="run"></span></button><button class="right" id="copy" data-l="copyText"></button></div>
+</div>
+<div class="panel">
+<div class="bar flex"><h3 data-l="response"></h3><output id="status" class="right" dir="ltr"></output></div>
+<div class="tabs flex" id="replytabs"><button data-view="summary" data-l="summary"></button><button data-view="json">JSON</button></div>
+<div id="summary"></div><pre id="raw" dir="ltr" hidden tabindex="0"></pre>
+<div class="controls flex"><button id="save" data-l="save"></button><button id="copyResult" class="right" data-l="copyText"></button></div>
+</div>
+</div>
+<p class="notice" data-l="warning"></p>
+</section></div>
+<noscript>Enable JavaScript to run this offline sandbox.</noscript>
+</main>
+<div id="toast" role="status"></div>
+<template id="drawing"><svg viewBox="0 0 262 145" aria-hidden="true">
+<defs><linearGradient id="wall"><stop stop-color="#3177b3"/><stop offset="1" stop-color="#104573"/></linearGradient>
+<linearGradient id="top" x2=".4" y2="1"><stop stop-color="#daefff"/><stop offset="1" stop-color="#6bb6ff"/></linearGradient>
+<pattern id="grid" patternUnits="userSpaceOnUse" width="15" height="15"><path fill="none" stroke="#4586bc" stroke-width=".5" d="M0 15V0H15"/></pattern></defs>
+<rect width="262" height="145" fill="url(#grid)" opacity=".45"/>
+<g transform="translate(131 63) matrix(.93 .33 -.82 .47 0 0)" stroke="#bfe5ff" stroke-width="1.4">
+<rect x="-81" y="-46" width="162" height="92" rx="12" transform="translate(18 21)" fill="url(#wall)"/>
+<path d="M-81 33v-66q0-13 12-13H68q13 0 13 13v68q0 11-13 11H-69q-12 0-12-13" fill="url(#top)"/>
+<path d="M-78 42 -61 62Q-57 67-50 67H87Q99 67 99 55V-13Q99-20 96-22L79-41Q81-36 81-31V34Q81 46 69 46H-67Q-74 46-78 42" fill="url(#wall)"/>
+<rect x="-73" y="-38" width="146" height="76" rx="7" fill="#235489"/>
+<path d="M-72-20H55V37H-66Q-72 37-72 31Z" fill="#66a9e2" stroke="#5593cd"/>
+<path d="M55-20 72-36M-24-37v17h11v-17M19-37v17h11v-17" fill="none"/>
+<g fill="#214f7e" stroke="#c3e6ff" stroke-width="4"><circle cx="-55" cy="-20" r="6"/><circle cx="51" cy="-20" r="6"/><circle cx="-55" cy="19" r="6"/><circle cx="51" cy="19" r="6"/></g>
+<g id="arrow" stroke="#ffad42" stroke-width="4" fill="#ffad42"><path d="M-37 0H30"/><path d="m22-6 12 6-12 6Z"/></g>
+</g></svg></template>
+<script>/* SCRIPT */</script>
+</body></html>

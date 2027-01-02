@@ -1,5 +1,7 @@
 # Plastik enjeksiyon hesaplama araçları
 
+[API deneme alanı ↗](https://becpae-tech.github.io/injection-molding-calculators/sandbox/?lang=tr)
+
 [Yerel API ve örnekler](../api.md) · `npm run api` · [MCP Server](../mcp.md) · [Doğrulama](../evidence.md) · [Malzeme API’si](../materials.md)
 
 [SuJiao Mold](https://sujiaomoju.com/tr/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=tr) · [Çevrimiçi araçlar](https://sujiaomoju.com/tr/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=tr) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
@@ -18,7 +20,7 @@ Kalıp boşluğu ölçüsüne göre doğrusal çekme %1 ise 99 mm hedef parça �
 
 İki gözlü kalıpta 50.000 parça için 30 ve 38 saniyelik çevrimlerin üretim sürelerini karşılaştırın.
 
-[Python · Kurulum kılavuzu](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.6/production.xlsx) · [Jupyter · Çözümlü örnek](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.6/production.ipynb) · [CSV · Örnek siparişler](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.6/orders.csv)
+[Python · Kurulum kılavuzu](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/production.xlsx) · [Jupyter · Çözümlü örnek](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/production.ipynb) · [CSV · Örnek siparişler](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/orders.csv)
 
 ## Node.js 22+
 
@@ -28,7 +30,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.6/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Katkıda bulunma](../../CONTRIBUTING.md)
 

@@ -175,6 +175,8 @@ function translate(){
  document.documentElement.dir=lang==='ar'?'rtl':'ltr'
  fmt=new Intl.NumberFormat(lang,{maximumSignificantDigits:14})
  get('brand').textContent=lang==='zh-cn'?'塑胶模具网':'SuJiao Mold'
+ get('sandboxLink').href='https://becpae-tech.github.io/injection-molding-calculators/sandbox/?lang='+lang
+ get('sandboxLink').textContent=t.sandbox+' ↗'
  get('language').value=lang;get('language').setAttribute('aria-label',t.language)
  document.title=t.title+' · '+get('brand').textContent
  document.querySelector('h1').textContent=t.title

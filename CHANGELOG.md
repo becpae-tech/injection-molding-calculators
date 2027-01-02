@@ -1,5 +1,9 @@
 # Changes
 
+## 0.9.7
+
+Run 26 API operations locally in the browser. Includes 13 interface languages, JSON editing, local client snippets, offline HTML export and an OpenAPI download. No change to the formulas or engineering review status.
+
 ## 0.9.6
 
 Add offline catalogs of 24 resin and 16 mold stock references. Four new REST and MCP tools connect grade lookup, mass, directional shrinkage, steel selection and blank cost. The example volume bands and user prices do not guarantee tool life or cost.

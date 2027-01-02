@@ -1,3 +1,4 @@
+import {buildSandbox} from './build-sandbox.mjs'
 import {readFile, writeFile, mkdir} from 'node:fs/promises'
 const file = name => new URL(name, import.meta.url)
 const [engineering,core, html, ui, app, pkg] = await Promise.all(['../src/engineering.js','../src/tool-core.js','demo.template.html','ui.json','app.js','../package.json'].map(name => readFile(file(name),'utf8')))
@@ -18,6 +19,7 @@ for(const [lang,labels] of Object.entries(languages)){
 }
 const diagrams=await readFile(file('diagrams.js'),'utf8')
 if (/<\/script/i.test(diagrams)) throw new Error('Unexpected end tag')
+await buildSandbox(languages,JSON.parse(pkg).version)
 const bundle = html.replace('<!--VERSION-->',JSON.parse(pkg).version)
   .replace('/* ENGINE */', () => (engineering+'\n'+core.replace(/^import .*$/gm,'')).replace(/^export /gm, ''))
   .replace('/* LANGUAGES */', () => JSON.stringify(languages).replaceAll('<','\\u003c'))
