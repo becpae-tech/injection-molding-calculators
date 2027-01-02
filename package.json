@@ -1,6 +1,6 @@
 {
   "name": "injection-molding-calculators",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "private": true,
   "description": "Sixteen injection molding calculations for Node.js and browsers, with reproducible examples",
   "type": "module",
@@ -19,7 +19,9 @@
     "example": "node examples/batch.mjs",
     "demo": "node examples/build-demo.mjs",
     "cases": "node examples/compare.mjs",
-    "api": "node service/api.mjs"
+    "api": "node service/api.mjs",
+    "mcp": "node service/mcp.mjs",
+    "mcp:example": "node examples/mcp-client.mjs"
   },
   "homepage": "https://sujiaomoju.com/",
   "keywords": [
@@ -53,7 +55,9 @@
     "service",
     "docs/api.md",
     "docs/methods.md",
-    "docs/methods.zh-CN.md"
+    "docs/methods.zh-CN.md",
+    "docs/mcp.md",
+    "examples/mcp-client.mjs"
   ],
   "sideEffects": false
 }

@@ -1,6 +1,6 @@
 # プラスチック射出成形の計算ツール
 
-[ローカル API と使用例](../api.md) · `npm run api`
+[ローカル API と使用例](../api.md) · `npm run api` · [MCP Server](../mcp.md)
 
 [SuJiao Mold](https://sujiaomoju.com/ja/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=ja) · [オンライン計算ツール](https://sujiaomoju.com/ja/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=ja) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
@@ -18,7 +18,7 @@
 
 2個取りの金型で5万個を生産する場合の所要日数を、サイクルタイム30秒と38秒で比較します。
 
-[Python · インストール手順](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.3/production.xlsx) · [Jupyter · 計算例](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.3/production.ipynb) · [CSV · 受注データ例](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.3/orders.csv)
+[Python · インストール手順](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.4/production.xlsx) · [Jupyter · 計算例](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.4/production.ipynb) · [CSV · 受注データ例](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.4/orders.csv)
 
 ## Node.js 22+
 
@@ -28,7 +28,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.3/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.4/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [参加方法](../../CONTRIBUTING.md)
 

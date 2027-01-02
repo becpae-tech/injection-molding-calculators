@@ -1,5 +1,9 @@
 # Changes
 
+## 0.9.4
+
+Expose the sixteen calculations, unit conversion and linked production planning as local MCP tools. Include a working stdio client and protocol tests. No change to the formulas or review status.
+
 ## 0.9.3
 
 Serve 16 calculators over a loopback-only HTTP API with OpenAPI, a request explorer, unit conversion, batch processing and a linked production estimate. The engineering review status is unchanged.

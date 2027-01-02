@@ -1,6 +1,6 @@
 # 플라스틱 사출 성형 계산 도구
 
-[로컬 API 및 예제](../api.md) · `npm run api`
+[로컬 API 및 예제](../api.md) · `npm run api` · [MCP Server](../mcp.md)
 
 [SuJiao Mold](https://sujiaomoju.com/ko/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=ko) · [온라인 계산 도구](https://sujiaomoju.com/ko/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=ko) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
@@ -18,7 +18,7 @@
 
 2캐비티 금형으로 5만 개를 생산할 때 사이클이 30초와 38초인 경우의 소요 일수를 비교하세요.
 
-[Python · 설치 안내](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.3/production.xlsx) · [Jupyter · 계산 예제](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.3/production.ipynb) · [CSV · 주문 예시](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.3/orders.csv)
+[Python · 설치 안내](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.4/production.xlsx) · [Jupyter · 계산 예제](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.4/production.ipynb) · [CSV · 주문 예시](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.4/orders.csv)
 
 ## Node.js 22+
 
@@ -28,7 +28,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.3/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.4/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [참여 방법](../../CONTRIBUTING.md)
 
