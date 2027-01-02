@@ -1,6 +1,6 @@
 # Engineering review register
 
-The authoritative record for each tool is in [review.json](review.json). All initial cases are synthetic. Tests establish reproducibility within the stated assumptions. Independent review requires separate evidence for each model and scope.
+The authoritative record for each tool is in [review.json](review.json). Our original examples are synthetic. See [method checks](methods.md) for the published C03 example and numerical comparisons. The methodSources field documents background only. It is separate from a reviewer’s evidence and decision. Tests establish reproducibility within the stated assumptions. Independent review requires separate evidence for each model and scope.
 
 ## First review queue
 

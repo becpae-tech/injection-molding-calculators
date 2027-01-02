@@ -29,3 +29,25 @@ test('engineering copy covers every language, including safety notes',()=>{
   }
  }
 })
+
+test('offline review labels, register status and citations agree',()=>{
+ const langs=Object.keys(JSON.parse(readFileSync('examples/ui.json','utf8')))
+ const labels=JSON.parse(readFileSync('examples/review-ui.json','utf8'))
+ assert.deepEqual(Object.keys(labels),langs)
+ for(const lang of langs){
+  assert.deepEqual(Object.keys(labels[lang]),Object.keys(labels.en))
+  for(const value of Object.values(labels[lang]))assert.ok(value.trim(),lang)
+ }
+ const page=readFileSync('demo.html','utf8')
+ const published=JSON.parse(page.split('const reviews = ')[1].split('\n')[0])
+ for(const r of records){
+  const sources=r.methodSources||[]
+  assert.deepEqual(published[r.id],{status:r.status,formula:r.formula,methodSources:sources})
+  if(['C03','C06','C09'].includes(r.id))assert.ok(sources.length>=2)
+  for(const item of sources){
+   assert.equal(new URL(item.url).protocol,'https:')
+   assert.ok(item.label.trim())
+   assert.ok(readFileSync('docs/methods.md','utf8').includes(item.url))
+  }
+ }
+})

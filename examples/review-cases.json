@@ -1,0 +1,51 @@
+[
+  {
+    "caseId": "part-across",
+    "tool": "C03",
+    "input": {
+      "mode": "part",
+      "x": 200,
+      "s": 1.2
+    },
+    "observed": 197.5,
+    "tolerance": 0.15,
+    "unit": "mm",
+    "conditions": "Synthetic transverse part length. Shrinkage assumed in advance.",
+    "kind": "synthetic"
+  },
+  {
+    "caseId": "shared-start",
+    "tool": "C06",
+    "input": {
+      "f": 4,
+      "h": 6,
+      "c": 15,
+      "u": 8,
+      "o": 5,
+      "n": 2,
+      "overlap": true
+    },
+    "observed": 30.6,
+    "tolerance": 0.4,
+    "unit": "s",
+    "conditions": "Synthetic adjacent cycle starts. Recovery starts with residual cooling.",
+    "kind": "synthetic"
+  },
+  {
+    "caseId": "center-crossing",
+    "tool": "C09",
+    "input": {
+      "wall": 2.5,
+      "alpha": 0.1,
+      "melt": 240,
+      "mold": 60,
+      "eject": 95,
+      "hold": 2.5
+    },
+    "observed": 12,
+    "tolerance": 0.25,
+    "unit": "s",
+    "conditions": "Synthetic flat slab, fixed surface temperature. Clock starts at end of fill.",
+    "kind": "synthetic"
+  }
+]

@@ -77,6 +77,19 @@ footer{padding-bottom:24px}
 #warnings:not(:empty){color:var(--error);font-weight:600}
 #fields label{min-width:0}
 #fields input,#fields select{width:100%}
+#review{border-block-start:1px solid var(--rule);margin-top:18px;padding-top:12px;font-size:14px}
+#review summary{cursor:pointer;font-weight:650;line-height:1.7}
+#review summary::marker{color:var(--sub)}
+#reviewState{color:var(--error)}
+#review[data-state="reviewed"] #reviewState{color:var(--ink)}
+#review small{display:inline-block;margin-inline-end:8px}
+#reviewSample{padding:12px;background:var(--bg);border-inline-start:3px solid var(--accent);border-radius:4px;margin:10px 0}
+#reviewSample bdi{display:block;margin-top:6px;font-variant-numeric:tabular-nums;font-weight:600}
+#reviewLinks{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;margin:10px 0}
+#measured{display:flex;gap:9px;align-items:center;margin-block:12px}
+#measured input{width:18px;height:18px;accent-color:var(--accent)}
+.embedded #reviewLinks,.embedded #reviewSubmit{display:none}
+#measured[hidden],#reviewLinks[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -102,13 +115,20 @@ footer{padding-bottom:24px}
 </div>
 <div class="grid">
 <section><div class="row"><h2 id="name"></h2><button id="reset"></button></div>
+<label id="measured" hidden><input id="useMeasured" type="checkbox"><span></span></label>
 <div id="fields"></div><p id="error" role="alert"></p>
 <div class="row"><a id="online" target="_blank" rel="noopener noreferrer"></a><small>SI · USD</small></div></section>
 <section><h2 id="estimate"></h2><div role="status" id="results"></div>
 <div id="diagram" hidden><svg viewBox="0 0 360 146" aria-hidden="true"></svg></div>
 <div id="study" hidden><svg viewBox="0 0 350 132" aria-hidden="true"></svg>
 <div class="row"><p></p><button></button></div></div>
-<p id="warnings"></p><h2 id="formula"></h2><p id="method"></p></section>
+<p id="warnings"></p><h2 id="formula"></h2><p id="method"></p>
+<details id="review">
+<summary><small><bdi id="revision"></bdi></small><span id="reviewState"></span></summary>
+<div id="reviewSample" hidden></div>
+<div id="reviewLinks" hidden></div>
+<a id="reviewSubmit" target="_blank" rel="noopener noreferrer"></a>
+</details></section>
 </div>
 <footer class="note"><p id="limits"></p><a href="https://github.com/becpae-tech/injection-molding-calculators" target="_blank" rel="noopener noreferrer">GitHub ↗</a> · Apache-2.0 · v<!--VERSION--></footer>
 </main>
@@ -116,6 +136,7 @@ footer{padding-bottom:24px}
 'use strict'
 /* ENGINE */
 const translations = /* LANGUAGES */
+const reviews = /* REVIEWS */
 /* APP */
 </script>
 </body>

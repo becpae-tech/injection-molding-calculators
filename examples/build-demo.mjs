@@ -8,11 +8,20 @@ for(const [key,row] of Object.entries(lexicon)){
  if(row.length!==Object.keys(languages).length||row.some(v=>!v.trim()))throw Error(key)
  Object.values(languages).forEach((t,i)=>{t['eng.'+key]=row[i]})
 }
+const words=JSON.parse(await readFile(file('review-ui.json'),'utf8'))
+const records=JSON.parse(await readFile(file('../docs/review.json'),'utf8'))
+const reviews=Object.fromEntries(records.map(({id,status,formula,methodSources=[]})=>
+ [id,{status,formula,methodSources}]))
+for(const [lang,labels] of Object.entries(languages)){
+ if(!words[lang] || records.some(r=>!words[lang][r.status]))throw Error('Review labels: '+lang)
+ labels.review=words[lang]
+}
 const diagrams=await readFile(file('diagrams.js'),'utf8')
 if (/<\/script/i.test(diagrams)) throw new Error('Unexpected end tag')
 const bundle = html.replace('<!--VERSION-->',JSON.parse(pkg).version)
   .replace('/* ENGINE */', () => (engineering+'\n'+core.replace(/^import .*$/gm,'')).replace(/^export /gm, ''))
   .replace('/* LANGUAGES */', () => JSON.stringify(languages).replaceAll('<','\\u003c'))
+  .replace('/* REVIEWS */',()=>JSON.stringify(reviews).replaceAll('<','\\u003c'))
   .replace('/* APP */', () => diagrams+"\n"+app)
 await mkdir(file('../public/'),{recursive:true})
 for(const name of ['../demo.html','../public/index.html']) await writeFile(file(name),bundle)

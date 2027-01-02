@@ -33,6 +33,10 @@
   },
   {
     "id": "C03",
+    "methodSources": [
+      {"label":"KEYENCE","url":"https://www.keyence.com/ss/products/measure-sys/machining/formula/injection-molding.jsp"},
+      {"label":"ISO 294-4:2018","url":"https://www.iso.org/standard/70413.html"}
+    ],
     "slug": "mold-shrinkage",
     "formula": "1.0.0",
     "scope": "Mold Shrinkage Calculator",
@@ -81,6 +85,10 @@
   },
   {
     "id": "C06",
+    "methodSources": [
+      {"label":"Autodesk Moldflow","url":"https://help.autodesk.com/cloudhelp/2015/ENU/MoldflowComm/files/GUID-0D68C3B7-B64C-419C-B114-C5DABF71FECA.htm"},
+      {"label":"ENGEL","url":"https://www.engelglobal.com/en/blog/tips-for-process-optimisation-in-injection-moulding"}
+    ],
     "slug": "cycle-time",
     "formula": "1.0.0",
     "scope": "Injection Molding Cycle Time Calculator",
@@ -129,6 +137,10 @@
   },
   {
     "id": "C09",
+    "methodSources": [
+      {"label":"University of New Mexico · p. 10","url":"https://www.unm.edu/~megrad/Heat/Fall_2011.pdf#page=10"},
+      {"label":"Autodesk Moldflow","url":"https://help.autodesk.com/cloudhelp/2017/ENU/MoldflowComm-UsersGuide/files/GUID-AB418281-9302-4465-A007-7D7EB5388794.htm"}
+    ],
     "slug": "plastic-cooling-time",
     "formula": "1.0.0",
     "scope": "Plastic cooling time",

@@ -11,7 +11,7 @@ const keys={
  C02:{v:'volume',d:'density',d2:'high'}, C03:{x:'target',s:'rate',s2:'high'},
  C04:{a:'area',n:'n',r:'runnerArea',p:'pressure',k:'margin'},
  C05:{steel:'steel',parts:'parts',trial:'trial',other:'other',reserve:'reserve',hours0:'hours',fee0:'fee'},
- C06:{f:'fill',h:'hold',c:'cool',u:'recover',o:'open',n:'count',overlap:'parallel'}, C07:common,
+ C06:{t:'duration',f:'fill',h:'hold',c:'cool',u:'recover',o:'open',n:'count',overlap:'parallel'}, C07:common,
  C08:{q:'count',af:'fixed',av:'per',bf:'fixed',bv:'per',min:'min',max:'max'}
 }
 for(const [id,m] of Object.entries(models)){
@@ -62,14 +62,16 @@ function describe(x){
   C03:t.target+' ÷ (1 − '+t.rate+' / 100)',
   C04:'('+t.area+' × '+t.n+' + '+t.runnerArea+') × '+t.pressure+' × '+t.margin+' / 1000',
   C05:t.subtotal+' × (1 + '+t.reserve+' / 100)',
-  C06:t.fill+' + '+t.hold+' + '+(x.overlap?'max('+t.cool+', '+t.recover+')':t.cool+' + '+t.recover)+' + '+t.open,
+  C06:x.mode==='measured'?t.review.measured:t.fill+' + '+t.hold+' + '+(x.overlap?'max('+t.cool+', '+t.recover+')':t.cool+' + '+t.recover)+' + '+t.open,
   C07:t.cycles+' × '+t.shot+' / 1000 + '+t.purge,
   C08:t.fixed+' + '+t.order+' × '+t.per
  }
  get('method').textContent=math[current]+'\n'+t['limits'+current.at(-1)]
 }
 function render(){
- const x={...drafts[current]}
+ const data=drafts[current]
+ const x=current==='C06'&&data.mode==='measured'?{mode:'measured',t:data.t,n:data.n}:{...data}
+ if(current==='C06'&&x.mode!=='measured')delete x.t
  for(const k of Object.keys(keys[current]))if(typeof x[k]==='string')x[k]=normalize(x[k])
  if(current==='C05') x.jobs=[[x.hours0,x.fee0]]
  if(current==='C08'){x.A=[x.af,x.av];x.B=[x.bf,x.bv]}
@@ -84,7 +86,7 @@ function render(){
  get('error').textContent=errors.join(' / ')
  get('results').replaceChildren()
  get('warnings').textContent=''
- showStudy(!builder && a.valid && current==='C06'?x:null)
+ showStudy(!builder && a.valid && current==='C06'&&x.mode!=='measured'?x:null)
  get('diagram').hidden=!models[current]||!a.valid
  if(!a.valid)return
  if(models[current]){
@@ -105,6 +107,41 @@ function render(){
   row.append(models[current]?term(item.label):label(item.k,x),value);get('results').append(row)
  }
 }
+const examplesByTool={
+ C03:'(400 mm − 399 mm) ÷ 400 mm × 100 = 0.25%',
+ C06:'4 + 6 + max(15, 8) + 5 = 30 s   /   4 + 6 + 15 + 8 + 5 = 38 s',
+ C09:'11.90 s − 2.50 s = 9.40 s → C06'
+}
+function displayReview(id){
+ const {status,formula,methodSources}=reviews[id]
+ const panel=get('review'),sample=get('reviewSample'),links=get('reviewLinks')
+ panel.dataset.state=status
+ get('revision').textContent=id+' · v'+formula
+ get('reviewState').textContent=t.review[status]
+ sample.hidden=!examplesByTool[id]
+ sample.replaceChildren()
+ if(!sample.hidden){
+  const calculation=document.createElement('bdi')
+  calculation.dir='ltr'
+  calculation.textContent=examplesByTool[id]
+  sample.append(t.review.sample+' · '+t.review[id],calculation)
+ }
+ links.replaceChildren()
+ links.hidden=!methodSources.length
+ if(methodSources.length)links.append(t.review.sources)
+ for(const {label,url} of methodSources){
+  const link=document.createElement('a')
+  link.textContent=label+' ↗';link.href=url
+  link.target='_blank';link.rel='noopener noreferrer';links.append(link)
+ }
+ const submit=get('reviewSubmit')
+ submit.href='https://github.com/becpae-tech/injection-molding-calculators/issues/new?template=calculation-review.md&title='+encodeURIComponent('[Review] '+id+' · '+formula)
+ submit.textContent=t.review.submit+' ↗'
+}
+get('useMeasured').onchange=()=>{
+ drafts.C06.mode=get('useMeasured').checked?'measured':'stages'
+ choose('C06')
+}
 function choose(id){
  current=id
  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(id===b.value))
@@ -114,7 +151,11 @@ function choose(id){
  get('fields').replaceChildren()
  const initial=drafts[id]??=expand(id,preset)
  const list=fields(id,initial)
- if(id==='C06')list.push(['overlap','',''])
+ displayReview(id)
+ get('measured').hidden=id!=='C06'
+ get('measured').querySelector('span').textContent=t.review.measured
+ get('useMeasured').checked=initial.mode==='measured'
+ if(id==='C06'&&initial.mode!=='measured')list.push(['overlap','',''])
  for(const [key,,u] of list){
   const f=models[id]?.fields.find(f=>f.key===key)
   const wrapper=document.createElement('label'),input=document.createElement(f?.options?'select':'input')

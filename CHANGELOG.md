@@ -1,5 +1,9 @@
 # Changes
 
+## 0.9.2
+
+Expose the review register in 13 languages, add measured-cycle entry in the demo, and check C03, C06 and C09 using a published example, synthetic schedules and a separate heat solver. Add an offline deviation report. No changes to model equations or independent approval status.
+
 ## 0.9.1
 
 Expand the Excel workbook to 16 calculators across six sheets. Check saved examples against the installed wheel. Add a public GitHub download counter and keep site referrals separate.

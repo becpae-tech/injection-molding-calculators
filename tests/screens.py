@@ -16,6 +16,23 @@ with sync_playwright() as pw:
         page.set_viewport_size({'width':[360,768,1440][i%3],'height':900})
         page.select_option('#language',lang)
         assert page.locator('html').get_attribute('dir') == ('rtl' if lang=='ar' else 'ltr')
+        page.locator('nav button[value="C06"]').click()
+        page.locator('#review').evaluate('el=>el.open=true')
+        assert page.locator('#reviewLinks a').count() == 2
+        assert page.locator('#review').get_attribute('data-state') == 'pending'
+        page.check('#useMeasured')
+        assert not page.locator('#study').is_visible()
+        page.fill('#fields [name=t]', '34')
+        page.fill('#fields [name=n]', '2')
+        assert '34' in page.locator('#results').inner_text() or lang=='ar'
+        assert not page.locator('#error').inner_text()
+        page.uncheck('#useMeasured')
+        assert page.locator('#fields [name=f]').is_visible()
+        page.locator('nav button[value="C03"]').click()
+        assert '400 mm' in page.locator('#reviewSample').inner_text()
+        page.locator('nav button[value="C02"]').click()
+        assert not page.locator('#reviewSample').is_visible()
+        assert page.locator('#reviewLinks a').count() == 0
         for n in range(9,17):
             page.locator(f'nav button[value="C{n:02}"]').click()
             assert page.locator('#diagram svg').is_visible()
