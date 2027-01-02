@@ -1,6 +1,6 @@
 {
   "name": "injection-molding-calculators",
-  "version": "0.9.14",
+  "version": "0.9.15",
   "private": true,
   "description": "16 open-source injection molding calculators for mold design, part weight, shrinkage, clamping force, cycle time and production planning",
   "type": "module",

@@ -67,3 +67,15 @@ To pin a version, serve the release file **demo.html** on your own HTTPS host an
 - Web Component 在宿主页面执行模块，每页加载一次即可。可使用上面的模块脚本，或从安装包导入 `defineCalculator` 并在浏览器中调用一次。两种方式都从 GitHub Pages 加载计算器。
 - 在 HTTP(S) 页面上，每个实例单独调整高度，消息只传递尺寸。直接打开本地文件时使用预设高度。切换计算器或更改语言、主题、颜色、来源链接会重新加载并重置输入。
 - 配置链接不含计算器输入和结果。测试页需要联网。如需完全离线使用，请下载发布附件 demo.html。
+
+## WordPress
+
+[Download the plugin](https://becpae-tech.github.io/injection-molding-calculators/sujiao-calculators.zip) · [Generate a shortcode](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=en&format=wordpress&tool=C06)
+
+1. Upload the plugin ZIP on a test site, activate SuJiao Mold Calculators and add a Shortcode block.
+2. Paste `[sujiao_calculator tool="C06" lang="en" theme="auto" color="0856b4" brand="0"]`. Use a separate block for each tool.
+3. Preview the published page. Check that the height adjusts and no horizontal scroll appears on a phone. The initial height is a fallback. Only enable the optional credit with `brand="1"`.
+
+The ZIP bundles the calculation engine, translations and resize helper. No server API or third-party iframe is needed on WordPress. If your site moves plugin assets to a CDN, check your frame and script policies. The HTML test page uses the hosted preview. Rebuild from source with `npm run demo` and install a new ZIP to update the embedded engine.
+
+[中文短代码生成器](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=zh-cn&format=wordpress&tool=C03)支持 16 款计算器和 13 种界面语言。请在测试站上传 ZIP 并启用插件，添加短代码区块，将生成结果粘贴进去。插件自带计算引擎和翻译，来源署名默认关闭。使用新版本时请重新安装插件包。

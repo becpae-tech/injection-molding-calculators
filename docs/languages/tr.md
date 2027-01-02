@@ -10,6 +10,8 @@
 
 ![C06 · Mal alma işlemi soğutma bitmeden tamamlanıyor mu?](../cycle-review.gif)
 
+[WordPress · ZIP](https://becpae-tech.github.io/injection-molding-calculators/sujiao-calculators.zip) · [WordPress · Çevrim süresi](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=tr&format=wordpress&tool=C06)
+
 [API deneme alanı ↗](https://becpae-tech.github.io/injection-molding-calculators/sandbox/?lang=tr)
 
 [Yerel API ve örnekler](../api.md) · `npm run api` · [MCP Server](../mcp.md) · [Doğrulama](../evidence.md) · [Malzeme API’si](../materials.md)
@@ -30,7 +32,7 @@ Kalıp boşluğu ölçüsüne göre doğrusal çekme %1 ise 99 mm hedef parça �
 
 İki gözlü kalıpta 50.000 parça için 30 ve 38 saniyelik çevrimlerin üretim sürelerini karşılaştırın.
 
-[Python · Kurulum kılavuzu](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/production.xlsx) · [Jupyter · Çözümlü örnek](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/production.ipynb) · [CSV · Örnek siparişler](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/orders.csv)
+[Python · Kurulum kılavuzu](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.15/production.xlsx) · [Jupyter · Çözümlü örnek](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.15/production.ipynb) · [CSV · Örnek siparişler](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.15/orders.csv)
 
 ## Node.js 22+
 
@@ -40,7 +42,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.15/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Katkıda bulunma](../../CONTRIBUTING.md)
 

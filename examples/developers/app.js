@@ -186,7 +186,7 @@ function render(){
  for(const id of ['cases','note','rateLabel','warning','reviewLabel','privacy'])$(id).textContent=t[id]
  $('stats').textContent=data.accepted+' / '+data.tools.length
  const guide=lang==='en'?'README.md':lang==='zh-cn'?'README.zh-CN.md':'docs/languages/'+lang+'.md'
- $('start').replaceChildren(link(t.sandbox,sandbox('C03')),link(t.embed,demo+'?builder=1&lang='+lang),link(t.guide,root+guide),link('GitHub',repo),link('v'+data.version,repo+'/releases/tag/v'+data.version))
+ $('start').replaceChildren(link(t.sandbox,sandbox('C03')),link(t.embed,demo+'?builder=1&lang='+lang),link('WordPress',demo+'?builder=1&format=wordpress&lang='+lang),link(t.guide,root+guide),link('GitHub',repo),link('v'+data.version,repo+'/releases/tag/v'+data.version))
  $('start').firstChild.className='primary'
  $('spotlight').replaceChildren(create('strong',t.question),create('span',t.exercisePrompt),
   link('C06 · '+t.C06,demo+'?lang='+lang+'&tool=C06'),link(t.practice,'#review-C06'))

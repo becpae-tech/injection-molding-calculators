@@ -133,5 +133,20 @@
   "Тестовая страница загружает калькулятор через интернет. Для React и Vue используется тот же iframe.",
   "تتطلب صفحة الاختبار اتصالاً بالإنترنت. يستخدم React وVue إطار iframe نفسه.",
   "Trang HTML cần kết nối mạng. React và Vue dùng cùng một iframe."
+ ],
+ "wpHelp": [
+  "Install and activate the ZIP, then paste the code into a Shortcode block. The HTML test previews the layout only.",
+  "安装并启用 ZIP 插件，将代码粘贴到短代码区块。HTML 测试页仅预览布局。",
+  "ZIP installieren und aktivieren, dann den Code in einen Shortcode-Block einfügen. HTML zeigt nur das Layout.",
+  "Instala y activa el ZIP y pega el código en un bloque de shortcode. El HTML solo muestra el diseño.",
+  "Installez et activez le ZIP puis collez le code dans un bloc de code court. Le HTML montre la mise en page.",
+  "Instale e ative o ZIP e cole o código em um bloco de shortcode. O HTML só mostra o layout.",
+  "ZIP をインストールして有効化し、ショートコードブロックに貼り付けます。HTML はレイアウト確認用です。",
+  "Installa e attiva lo ZIP e incolla il codice in un blocco Shortcode. L’HTML mostra solo il layout.",
+  "ZIP dosyasını kurup etkinleştirin ve kodu Kısa Kod bloğuna yapıştırın. HTML yalnızca düzeni gösterir.",
+  "ZIP 설치 및 활성화 후 쇼트코드 블록에 코드를 붙여 넣으세요. HTML은 레이아웃 미리보기입니다.",
+  "Установите и активируйте ZIP, вставьте код в блок «Шорткод». HTML показывает только макет.",
+  "ثبّت الإضافة من ملف ZIP وفعّلها ثم الصق الكود في كتلة الرمز القصير. يعرض HTML التخطيط فقط.",
+  "Cài và kích hoạt tệp ZIP rồi dán mã vào khối Shortcode. HTML chỉ xem trước bố cục."
  ]
 }

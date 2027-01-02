@@ -4,7 +4,7 @@
 
 ## Current decision
 
-Version 0.9.14 remains an estimate-only release. All 16 independent reviews are pending. The C02 specimen definition and C12 performance numerator and shift aggregation are open. A formula revision such as 1.0.0 identifies the calculation method, independently of the package version.
+Version 0.9.15 remains an estimate-only release. All 16 independent reviews are pending. The C02 specimen definition and C12 performance numerator and shift aggregation are open. A formula revision such as 1.0.0 identifies the calculation method, independently of the package version.
 
 ## Independent review worksheets
 
@@ -22,7 +22,7 @@ Use Node 22+ in a source checkout. Run `npm run --silent review:status` for the 
 
 ## 中文验收说明
 
-V0.9.14 仍为试算版。运行 `node examples/review-kit.mjs ../private-review` 在仓库外新建独立复算表与维护者对照资料。不会覆盖已有目录。使用源码运行 `npm run review:status` 查看明细，运行 `npm run check:v1` 做严格验收。当前应返回非零退出码。工具公式版本与软件包版本分别管理。
+V0.9.15 仍为试算版。运行 `node examples/review-kit.mjs ../private-review` 在仓库外新建独立复算表与维护者对照资料。不会覆盖已有目录。使用源码运行 `npm run review:status` 查看明细，运行 `npm run check:v1` 做严格验收。当前应返回非零退出码。工具公式版本与软件包版本分别管理。
 
 - 每项公式都需要独立工程师复核实际条件、单位、样本、测量误差、事先确定的验收标准与适用范围。另一名维护者核验独立性与来源后才能登记通过。
 - C02 须核实称重对象及是否包含流道。C12 须核对性能分子采用总数还是合格数，并确认班次工时与 OEE 加权方法。保留原始差异及处理依据。

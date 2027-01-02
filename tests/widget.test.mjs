@@ -39,3 +39,14 @@ test('Only this iframe may resize itself and detached elements stop listening',(
   assert.equal(listeners.size,0)
  }finally{delete globalThis.window}
 })
+
+test('WordPress distribution includes only local calculator assets and plugin code',()=>{
+ const zip=readFileSync('public/sujiao-calculators.zip')
+ assert.equal(zip.readUInt32LE(),0x04034b50)
+ assert.equal(zip.readUInt32LE(zip.length-22),0x06054b50)
+ assert.equal(zip.readUInt16LE(zip.length-12),6)
+ for(const name of ['sujiao-calculators.php','calculator.html','resize.js','readme.txt','LICENSE','NOTICE'])
+  assert.ok(zip.includes('sujiao-calculators/'+name))
+ assert.ok(zip.includes(readFileSync('demo.html')))
+ assert.ok(zip.includes(readFileSync('wordpress/sujiao-calculators.php')))
+})

@@ -10,6 +10,8 @@
 
 ![C06 · 냉각이 끝나기 전에 계량이 완료되나요?](../cycle-review.gif)
 
+[WordPress · ZIP](https://becpae-tech.github.io/injection-molding-calculators/sujiao-calculators.zip) · [WordPress · 성형 주기](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=ko&format=wordpress&tool=C06)
+
 [API 샌드박스 ↗](https://becpae-tech.github.io/injection-molding-calculators/sandbox/?lang=ko)
 
 [로컬 API 및 예제](../api.md) · `npm run api` · [MCP Server](../mcp.md) · [검증 자료](../evidence.md) · [소재 API](../materials.md)
@@ -30,7 +32,7 @@
 
 2캐비티 금형으로 5만 개를 생산할 때 사이클이 30초와 38초인 경우의 소요 일수를 비교하세요.
 
-[Python · 설치 안내](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/production.xlsx) · [Jupyter · 계산 예제](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/production.ipynb) · [CSV · 주문 예시](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/orders.csv)
+[Python · 설치 안내](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.15/production.xlsx) · [Jupyter · 계산 예제](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.15/production.ipynb) · [CSV · 주문 예시](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.15/orders.csv)
 
 ## Node.js 22+
 
@@ -40,7 +42,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.15/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [참여 방법](../../CONTRIBUTING.md)
 

@@ -10,6 +10,8 @@
 
 ![C06 · Il dosaggio termina prima della fine del raffreddamento?](../cycle-review.gif)
 
+[WordPress · ZIP](https://becpae-tech.github.io/injection-molding-calculators/sujiao-calculators.zip) · [WordPress · Tempo di ciclo](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=it&format=wordpress&tool=C06)
+
 [Sandbox API ↗](https://becpae-tech.github.io/injection-molding-calculators/sandbox/?lang=it)
 
 [API locale ed esempi](../api.md) · `npm run api` · [MCP Server](../mcp.md) · [Verifica](../evidence.md) · [API dei materiali](../materials.md)
@@ -30,7 +32,7 @@ Per un pezzo da 99 mm, con un ritiro lineare dell’1% riferito alla dimensione 
 
 Confronta i tempi per produrre 50.000 pezzi con uno stampo a due impronte e cicli di 30 e 38 secondi.
 
-[Python · Guida all’installazione](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/production.xlsx) · [Jupyter · Esempio svolto](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/production.ipynb) · [CSV · Ordini di esempio](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/orders.csv)
+[Python · Guida all’installazione](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.15/production.xlsx) · [Jupyter · Esempio svolto](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.15/production.ipynb) · [CSV · Ordini di esempio](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.15/orders.csv)
 
 ## Node.js 22+
 
@@ -40,7 +42,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.15/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Come contribuire](../../CONTRIBUTING.md)
 

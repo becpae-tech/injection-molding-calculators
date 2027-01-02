@@ -10,6 +10,8 @@
 
 ![C06 · Ist das Dosieren vor dem Ende der Kühlzeit abgeschlossen?](../cycle-review.gif)
 
+[WordPress · ZIP](https://becpae-tech.github.io/injection-molding-calculators/sujiao-calculators.zip) · [WordPress · Zykluszeit](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=de&format=wordpress&tool=C06)
+
 [API-Sandbox ↗](https://becpae-tech.github.io/injection-molding-calculators/sandbox/?lang=de)
 
 [Lokale API und Beispiele](../api.md) · `npm run api` · [MCP Server](../mcp.md) · [Prüfdaten](../evidence.md) · [Werkstoff-API](../materials.md)
@@ -30,7 +32,7 @@ Bei 1 % linearer Schwindung bezogen auf das Kavitätsmaß ergibt sich für ein S
 
 Vergleichen Sie für 50.000 Teile aus einem Zweifachwerkzeug die Lieferzeiten bei 30 und 38 Sekunden Zykluszeit.
 
-[Python · Installationsanleitung](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/production.xlsx) · [Jupyter · Rechenbeispiel](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/production.ipynb) · [CSV · Musteraufträge](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/orders.csv)
+[Python · Installationsanleitung](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.15/production.xlsx) · [Jupyter · Rechenbeispiel](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.15/production.ipynb) · [CSV · Musteraufträge](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.15/orders.csv)
 
 ## Node.js 22+
 
@@ -40,7 +42,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.15/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Mitwirken](../../CONTRIBUTING.md)
 

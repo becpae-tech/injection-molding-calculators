@@ -1,5 +1,9 @@
 # Changes
 
+## 0.9.15
+
+Generate a WordPress shortcode for any of 16 calculators in 13 languages. The plugin serves the calculator from your own site with responsive sizing, theme and color controls and optional credit.
+
 ## 0.9.14
 
 Explore the same two-cavity cycle with overlapping or sequential recovery. All 13 guides now include a calculator recording and a direct link to the exercise.

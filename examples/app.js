@@ -297,7 +297,9 @@ let stopFit,setupURL,testHTML
 function updateCode(){
  current=get('tool').value
  const format=get('format').value
- const automatic=format==='element'
+ const wp=format==='wordpress'
+ const automatic=format==='element'||wp
+ get('wpDownload').hidden=!wp
  const o=widgetOptions({
   tool:current,lang,theme:get('theme').value,color:get('color').value.slice(1),
   brand:get('credit').checked?'1':'0',width:get('fluid').checked?'100%':get('width').value||'900',height:get('height').value
@@ -325,15 +327,16 @@ function updateCode(){
   '<sujiao-calculator '+Object.entries(o).map(([k,val])=>k+'="'+val+'"').join(' ')+' title="'+esc(title)+'"></sujiao-calculator>'
  const code={
   html,element,
+  wordpress:'[sujiao_calculator '+Object.entries(o).map(([key,v])=>key+'="'+v+'"').join(' ')+']',
   react:'export default function MoldCalculator() {\n  return <iframe '+props+' style={{border: 0, maxWidth: "100%"}} loading="lazy" referrerPolicy="no-referrer" />\n}',
   vue:'<template>\n  '+html+'\n</template>'
  }
  get('code').value=code[format]
- get('hint').textContent=automatic?t.howElement:t.howFrame
+ get('hint').textContent=wp?t.wpHelp:automatic?t.howElement:t.howFrame
  const share=new URL(widgetHost)
  share.search=new URLSearchParams({builder:'1',...o,format})
  setupURL=share.href
- testHTML='<!doctype html>\n<html lang="'+lang+'" dir="'+document.documentElement.dir+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><body>\n'+(automatic?element:html)+'\n</body></html>'
+ testHTML='<!doctype html>\n<html lang="'+lang+'" dir="'+document.documentElement.dir+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><body>\n'+(format==='element'?element:html)+'\n</body></html>'
  get('modeLink').href=linkMode(null)
  get('status').textContent=''
 }
@@ -362,7 +365,7 @@ if(builder){
  if(o.width!=='100%')get('width').value=o.width
  get('height').value=o.height
  get('credit').checked=o.brand==='1'
- if(['html','react','vue','element'].includes(params.get('format')))get('format').value=params.get('format')
+ if(['html','react','vue','element','wordpress'].includes(params.get('format')))get('format').value=params.get('format')
  get('designer').oninput=updateCode
  for(const name of ['width','height'])get(name).onchange=()=>{
   get(name).value=get('preview')[name]

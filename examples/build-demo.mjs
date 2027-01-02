@@ -1,3 +1,4 @@
+import {wordpress} from './build-wordpress.mjs'
 import {buildSandbox} from './build-sandbox.mjs'
 import {readFile, writeFile, mkdir} from 'node:fs/promises'
 const file = name => new URL(name, import.meta.url)
@@ -35,4 +36,5 @@ const bundle = html.replace('<!--VERSION-->',JSON.parse(pkg).version)
 await mkdir(file('../public/'),{recursive:true})
 await writeFile(file('../public/widget.js'),widget+'\ndefineCalculator()\n')
 for(const name of ['../demo.html','../public/index.html']) await writeFile(file(name),bundle)
+await wordpress(bundle,widget,JSON.parse(pkg).version)
 console.log('Built offline demo and public/index.html')
