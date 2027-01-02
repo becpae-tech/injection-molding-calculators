@@ -1,5 +1,9 @@
 # Changes
 
+## 0.9.1
+
+Expand the Excel workbook to 16 calculators across six sheets. Check saved examples against the installed wheel. Add a public GitHub download counter and keep site referrals separate.
+
 ## 0.9.0
 
 Extend the dependency-free Python wheel to C01–C16 with one sample input per tool. Test all shortcuts and compare 200 cases with JavaScript. Keep the CSV command focused on order schedules.

@@ -16,7 +16,7 @@
 
 Сравните сроки выпуска 50 000 деталей в двухгнёздной форме при циклах 30 и 38 секунд.
 
-[Python · Инструкция по установке](../../python/README.md) · [Excel · План производства](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.0/production.xlsx) · [Jupyter · Пример расчёта](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.0/production.ipynb) · [CSV · Примеры заказов](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.0/orders.csv)
+[Python · Инструкция по установке](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.1/production.xlsx) · [Jupyter · Пример расчёта](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.1/production.ipynb) · [CSV · Примеры заказов](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.1/orders.csv)
 
 ## Node.js 22+
 
@@ -26,7 +26,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.0/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.1/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Как принять участие](../../CONTRIBUTING.md)
 

@@ -60,6 +60,38 @@ def check_workbook():
     print("Excel results agree with the installed SDK")
 
 
+def check_engineering_sheets():
+    samples = json.loads((EXAMPLES / "models.json").read_text("utf8"))
+    fields = {
+        2: [("C07", 7, "kg shot cycles made good runner"),
+            ("C01", 17, "unit hours resin machine finish cash amortized batch allocation")],
+        3: [("C05", 7, "total job0 subtotal contingency"),
+            ("C08", 18, "delta totalA totalB - cross first")],
+        4: [("C04", 7, "kn area base tf short"), ("C10", 16, "minimum offset both margin"),
+            ("C11", 25, "kg net - cost")],
+        5: [("C13", 7, "margin travel opening pin"), ("C14", 16, "margin minimum travel spaceLeft"),
+            ("C15", 25, "size width shear margin - flow")],
+        6: [("C09", 7, "seconds remaining fourier"),
+            ("C16", 17, "kw flow circuits btu positions margin")],
+    }
+    with ZipFile(EXAMPLES / "production.xlsx") as book:
+        for index, blocks in fields.items():
+            sheet = ET.fromstring(book.read(f"xl/worksheets/sheet{index}.xml"))
+            cells = {c.get("r"): c for c in sheet.findall(".//{*}c")}
+            assert all(c.get("t") != "e" for c in cells.values()), index
+            for code, start, names in blocks:
+                expected = sdk.calculate(code, samples[code]["input"])["results"]
+                for row, key in enumerate(names.split(), start):
+                    if key == "-":
+                        continue
+                    cell = cells[f"G{row}"]
+                    assert cell.find("{*}f") is not None, (code, key)
+                    value = float(cell.findtext("{*}v"))
+                    assert math.isclose(value, expected[key], rel_tol=1e-9, abs_tol=1e-8), (
+                        code, key, value, expected[key])
+    print("Five additional sheets agree with the installed SDK for 12 calculators")
+
+
 def check_notebook(out):
     doc = nbformat.read(EXAMPLES / "production.ipynb", as_version=4)
     nbformat.validate(doc)
@@ -90,5 +122,6 @@ if __name__ == "__main__":
     expected = json.loads((ROOT.parent / "package.json").read_text("utf8"))["version"]
     assert sdk.__version__ == expected
     check_workbook()
+    check_engineering_sheets()
     check_orders()
     check_notebook(out)
