@@ -1,0 +1,305 @@
+[
+  {
+    "tool": "C01",
+    "caseId": "C01-numeric",
+    "kind": "synthetic",
+    "conditions": "USD 727.13 / 1000 plus 9900 / 30000",
+    "input": {
+      "q": 1000,
+      "n": 2,
+      "w": 52,
+      "r": 6,
+      "b": 2,
+      "z": 1,
+      "t": 30,
+      "price": 3,
+      "rate": 60,
+      "setup": 100,
+      "post": 0.2,
+      "mold": 9900,
+      "life": 30000
+    },
+    "observed": 1.05713,
+    "field": "unit",
+    "tolerance": 0.000001,
+    "unit": "USD/part"
+  },
+  {
+    "tool": "C02",
+    "caseId": "C02-numeric",
+    "kind": "synthetic",
+    "conditions": "50 cm³ at 1.04 g/cm³",
+    "input": {
+      "v": 50,
+      "d": 1.04
+    },
+    "observed": 52,
+    "field": "g",
+    "tolerance": 0.000001,
+    "unit": "g"
+  },
+  {
+    "tool": "C03",
+    "caseId": "C03-numeric",
+    "kind": "synthetic",
+    "conditions": "99 mm cavity retaining 99 percent",
+    "input": {
+      "mode": "part",
+      "x": 99,
+      "s": 1
+    },
+    "observed": 98.01,
+    "field": "mm",
+    "tolerance": 0.000001,
+    "unit": "mm"
+  },
+  {
+    "tool": "C04",
+    "caseId": "C04-numeric",
+    "kind": "synthetic",
+    "conditions": "165 cm² at 400 bar with 10 percent margin",
+    "input": {
+      "a": 8000,
+      "n": 2,
+      "r": 500,
+      "p": 40,
+      "k": 1.1
+    },
+    "observed": 726,
+    "field": "kn",
+    "tolerance": 0.000001,
+    "unit": "kN"
+  },
+  {
+    "tool": "C05",
+    "caseId": "C05-numeric",
+    "kind": "synthetic",
+    "conditions": "9000 plus 10 percent reserve",
+    "input": {
+      "steel": 3000,
+      "parts": 1000,
+      "jobs": [
+        [
+          80,
+          50
+        ]
+      ],
+      "trial": 500,
+      "other": 500,
+      "reserve": 10
+    },
+    "observed": 9900,
+    "field": "total",
+    "tolerance": 0.000001,
+    "unit": "USD"
+  },
+  {
+    "tool": "C06",
+    "caseId": "C06-numeric",
+    "kind": "synthetic",
+    "conditions": "4 + 6 + max(15,8) + 5",
+    "input": {
+      "f": 4,
+      "h": 6,
+      "c": 15,
+      "u": 8,
+      "o": 5,
+      "n": 2,
+      "overlap": true
+    },
+    "observed": 30,
+    "field": "sec",
+    "tolerance": 0.000001,
+    "unit": "s"
+  },
+  {
+    "tool": "C07",
+    "caseId": "C07-numeric",
+    "kind": "synthetic",
+    "conditions": "511 shots of 110 g plus 1 kg purge",
+    "input": {
+      "q": 1000,
+      "n": 2,
+      "w": 52,
+      "r": 6,
+      "b": 2,
+      "z": 1
+    },
+    "observed": 57.21,
+    "field": "kg",
+    "tolerance": 0.000001,
+    "unit": "kg"
+  },
+  {
+    "tool": "C08",
+    "caseId": "C08-numeric",
+    "kind": "synthetic",
+    "conditions": "A fixed 6000 plus 1200 variable",
+    "input": {
+      "q": 1000,
+      "A": [
+        6000,
+        1.2
+      ],
+      "B": [
+        9000,
+        0.8
+      ],
+      "min": 1,
+      "max": 30000
+    },
+    "observed": 7200,
+    "field": "totalA",
+    "tolerance": 0.000001,
+    "unit": "USD"
+  },
+  {
+    "tool": "C09",
+    "caseId": "C09-numeric",
+    "kind": "synthetic",
+    "conditions": "Center crossing checked separately by finite differences",
+    "input": {
+      "wall": 2.5,
+      "alpha": 0.1,
+      "melt": 240,
+      "mold": 60,
+      "eject": 95,
+      "hold": 2.5
+    },
+    "observed": 11.9,
+    "field": "seconds",
+    "tolerance": 0.0001,
+    "unit": "s"
+  },
+  {
+    "tool": "C10",
+    "caseId": "C10-numeric",
+    "kind": "synthetic",
+    "conditions": "One side, tan(2°) over 32 mm",
+    "input": {
+      "depth": 32,
+      "unit": "mm",
+      "base": 1,
+      "textureMin": 2,
+      "angle": 2
+    },
+    "observed": 1.117465,
+    "field": "offset",
+    "tolerance": 0.000001,
+    "unit": "mm"
+  },
+  {
+    "tool": "C11",
+    "caseId": "C11-numeric",
+    "kind": "synthetic",
+    "conditions": "Two blanks 256 × 186 × 81 mm at 7800 kg/m³",
+    "input": {
+      "l": 250,
+      "w": 180,
+      "h": 75,
+      "density": 7.8,
+      "extra": 3,
+      "blocks": 2,
+      "price": 4
+    },
+    "observed": 60.1675776,
+    "field": "kg",
+    "tolerance": 0.000001,
+    "unit": "kg"
+  },
+  {
+    "tool": "C12",
+    "caseId": "C12-numeric",
+    "kind": "synthetic",
+    "conditions": "120 shots/h times two at 85 percent",
+    "input": {
+      "qty": 50000,
+      "cycle": 30,
+      "n": 2,
+      "oee": 85,
+      "hours": 8,
+      "shifts": 2,
+      "setup": 2
+    },
+    "observed": 204,
+    "field": "hour",
+    "tolerance": 0.000001,
+    "unit": "parts/h"
+  },
+  {
+    "tool": "C13",
+    "caseId": "C13-numeric",
+    "kind": "synthetic",
+    "conditions": "7 mm lateral stroke at 18° from opening axis",
+    "input": {
+      "under": 5,
+      "clear": 2,
+      "angle": 18,
+      "open": 30,
+      "seat": 12
+    },
+    "observed": 21.543785,
+    "field": "opening",
+    "tolerance": 0.000001,
+    "unit": "mm"
+  },
+  {
+    "tool": "C14",
+    "caseId": "C14-numeric",
+    "kind": "synthetic",
+    "conditions": "45 mm axial stroke and 10° tilt",
+    "input": {
+      "under": 5,
+      "clear": 2,
+      "stroke": 45,
+      "angle": 10,
+      "space": 10
+    },
+    "observed": 7.934714,
+    "field": "travel",
+    "tolerance": 0.000001,
+    "unit": "mm"
+  },
+  {
+    "tool": "C15",
+    "caseId": "C15-numeric",
+    "kind": "synthetic",
+    "conditions": "Edge gate at 1 mm depth with specified shear ceiling",
+    "input": {
+      "shape": "edge",
+      "wall": 2,
+      "g": 32,
+      "rho": 0.94,
+      "fill": 1.2,
+      "gates": 1,
+      "fraction": 50,
+      "limit": 30000
+    },
+    "observed": 5.673759,
+    "field": "width",
+    "tolerance": 0.000001,
+    "unit": "mm"
+  },
+  {
+    "tool": "C16",
+    "caseId": "C16-numeric",
+    "kind": "synthetic",
+    "conditions": "35 kg/h at 320 kJ/kg",
+    "input": {
+      "rate": 35,
+      "cp": 2,
+      "drop": 160,
+      "latent": 0,
+      "rise": 3,
+      "d": 10,
+      "speed": 1.5,
+      "span": 220,
+      "pitch": 35,
+      "edge": 25
+    },
+    "observed": 3.111111,
+    "field": "kw",
+    "tolerance": 0.000001,
+    "unit": "kW"
+  }
+]

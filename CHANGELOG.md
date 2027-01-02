@@ -1,5 +1,9 @@
 # Changes
 
+## 0.9.5
+
+Extend the local deviation report to all 16 models. Add reproducible checks against two machine demonstrations, one factory month and a public PP molding experiment. The mass discrepancy remains open. No formula or approval changes.
+
 ## 0.9.4
 
 Expose the sixteen calculations, unit conversion and linked production planning as local MCP tools. Include a working stdio client and protocol tests. No change to the formulas or review status.

@@ -1,6 +1,6 @@
 # Calculadoras de moldagem por injeção de plásticos
 
-[API local e exemplos](../api.md) · `npm run api` · [MCP Server](../mcp.md)
+[API local e exemplos](../api.md) · `npm run api` · [MCP Server](../mcp.md) · [Validação](../evidence.md)
 
 [SuJiao Mold](https://sujiaomoju.com/pt-br/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=pt-br) · [Calculadoras on-line](https://sujiaomoju.com/pt-br/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=pt-br) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
@@ -18,7 +18,7 @@ Para uma peça de 99 mm com contração linear de 1% em relação à dimensão d
 
 Compare os prazos para 50 mil peças em um molde de duas cavidades com ciclos de 30 e 38 segundos.
 
-[Python · Guia de instalação](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.4/production.xlsx) · [Jupyter · Exemplo resolvido](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.4/production.ipynb) · [CSV · Pedidos de exemplo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.4/orders.csv)
+[Python · Guia de instalação](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.5/production.xlsx) · [Jupyter · Exemplo resolvido](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.5/production.ipynb) · [CSV · Pedidos de exemplo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.5/orders.csv)
 
 ## Node.js 22+
 
@@ -28,7 +28,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.4/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.5/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Como contribuir](../../CONTRIBUTING.md)
 

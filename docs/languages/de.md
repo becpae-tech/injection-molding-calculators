@@ -1,6 +1,6 @@
 # Rechner für den Kunststoffspritzguss
 
-[Lokale API und Beispiele](../api.md) · `npm run api` · [MCP Server](../mcp.md)
+[Lokale API und Beispiele](../api.md) · `npm run api` · [MCP Server](../mcp.md) · [Prüfdaten](../evidence.md)
 
 [SuJiao Mold](https://sujiaomoju.com/de/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=de) · [Online-Rechner](https://sujiaomoju.com/de/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=de) · [English](../../README.md) · [简体中文](../../README.zh-CN.md)
 
@@ -18,7 +18,7 @@ Bei 1 % linearer Schwindung bezogen auf das Kavitätsmaß ergibt sich für ein S
 
 Vergleichen Sie für 50.000 Teile aus einem Zweifachwerkzeug die Lieferzeiten bei 30 und 38 Sekunden Zykluszeit.
 
-[Python · Installationsanleitung](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.4/production.xlsx) · [Jupyter · Rechenbeispiel](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.4/production.ipynb) · [CSV · Musteraufträge](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.4/orders.csv)
+[Python · Installationsanleitung](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.5/production.xlsx) · [Jupyter · Rechenbeispiel](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.5/production.ipynb) · [CSV · Musteraufträge](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.5/orders.csv)
 
 ## Node.js 22+
 
@@ -28,7 +28,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.4/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.5/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Mitwirken](../../CONTRIBUTING.md)
 

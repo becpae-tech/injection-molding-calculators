@@ -4,6 +4,8 @@ The authoritative record for each tool is in [review.json](review.json). Our ori
 
 ## First review queue
 
+See [field comparisons](evidence.md). Resolve the C02 weighing basis and C12 scheduled-time denominator before using these cases for acceptance.
+
 1. **C03** Compare measured cavity and conditioned part dimensions along and across flow. Record grade, test conditions and measurement uncertainty.
 2. **C06** Supply synchronized timestamps for fill, hold, remaining cooling, recovery and mold movement. Distinguish shared starts from partial overlap.
 3. **C09** Supply a traceable flat-wall cooling study with wall thickness, diffusivity, initial and boundary temperatures, center measurement method and time origin. Review remaining cooling separately from total cycle.
