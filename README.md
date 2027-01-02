@@ -4,6 +4,8 @@
 
 [Developer center ↗](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=en) · [Industry examples · C06](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=en&case=cube) · [Contribute](CONTRIBUTING.md) · [Release checklist · v1.0](docs/stable.md)
 
+[Factory case studies](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=en#fieldReports) · [Published examples · arithmetic only](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=en#references) · [First contributions](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=en#first)
+
 [Download a review worksheet](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=en#reviewLabel) for any calculator. Work offline before sharing approved evidence. Run `node examples/reconcile.mjs` to reproduce the two unresolved production comparisons.
 
 [Local API and examples](docs/api.md) · `npm run api` · [MCP Server](docs/mcp.md) · [Evidence](docs/evidence.md) · [Materials API](docs/materials.md)
@@ -16,7 +18,7 @@ Generate HTML, React, Vue or an auto-sizing Web Component. Copy the configuratio
 
 **Open-source engineering calculators for injection molding professionals.**
 
-[Download the offline demo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.10/demo.html) · [Check a formula](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [Share a cycle study](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [Improve a translation](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
+[Download the offline demo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.11/demo.html) · [Check a formula](https://github.com/becpae-tech/injection-molding-calculators/issues/1) · [Share a cycle study](https://github.com/becpae-tech/injection-molding-calculators/issues/2) · [Improve a translation](https://github.com/becpae-tech/injection-molding-calculators/issues/3)
 
 **[SuJiao Mold](https://sujiaomoju.com/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en)** · [Online calculators](https://sujiaomoju.com/calculators/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en) · [Try mold shrinkage](https://sujiaomoju.com/calculators/mold-shrinkage/?utm_source=github&utm_medium=referral&utm_campaign=library&utm_content=en)
 
@@ -36,14 +38,14 @@ Run the JavaScript library offline in a browser or Node.js without an account or
 
 ## Plan a production order in Python, Excel or Jupyter
 
-[Download center](https://sujiaomoju.com/open-source/?utm_source=github&utm_medium=referral&utm_campaign=downloads&utm_content=en#downloads) · [Python guide](python/README.md) · [Excel workbook](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.10/production.xlsx) · [Executed notebook](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.10/production.ipynb) · [Sample orders](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.10/orders.csv)
+[Download center](https://sujiaomoju.com/open-source/?utm_source=github&utm_medium=referral&utm_campaign=downloads&utm_content=en#downloads) · [Python guide](python/README.md) · [Excel workbook](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.11/production.xlsx) · [Executed notebook](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.11/production.ipynb) · [Sample orders](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.11/orders.csv)
 
 For 50,000 parts at 85% OEE, a two-cavity mold needs **16 working days** if screw recovery overlaps cooling and **20 days** if the stages run in sequence. Change the yellow inputs in Excel or run the same example in Jupyter. The schedule allows two 8-hour shifts a day and two hours of setup.
 
-Python 3.10+ supports all 16 calculators. [Download sample inputs](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.10/models.json) for every model. The six Excel sheets cover C01–C16. The notebook focuses on part weight, shrinkage, cycle time and production output. The wheel has no runtime dependencies. Download the sample orders before running the second command.
+Python 3.10+ supports all 16 calculators. [Download sample inputs](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.11/models.json) for every model. The six Excel sheets cover C01–C16. The notebook focuses on part weight, shrinkage, cycle time and production output. The wheel has no runtime dependencies. Download the sample orders before running the second command.
 
 ```sh
-python -m pip install https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.10/sujiao_molding-0.9.10-py3-none-any.whl
+python -m pip install https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.11/sujiao_molding-0.9.11-py3-none-any.whl
 python -m sujiao_orders orders.csv -o schedule.csv
 ```
 
@@ -56,7 +58,7 @@ Explore cooling time, draft, steel blanks, throughput, slider and lifter travel,
 ## Install the JavaScript and TypeScript SDK
 
 ```sh
-npm install https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.10/injection-molding-calculators-0.9.10.tgz
+npm install https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.11/injection-molding-calculators-0.9.11.tgz
 ```
 
 ```js
@@ -65,7 +67,7 @@ const run = cycleTime({ mode: "measured", n: 2, t: 30 })
 if (run.valid) console.log(run.results.hour) // 240
 ```
 
-[SDK · JavaScript / TypeScript](https://github.com/becpae-tech/injection-molding-calculators/blob/v0.9.10/docs/sdk.md) · Node.js 22+ · ESM · GitHub Releases
+[SDK · JavaScript / TypeScript](https://github.com/becpae-tech/injection-molding-calculators/blob/v0.9.11/docs/sdk.md) · Node.js 22+ · ESM · GitHub Releases
 
 ## The last five seconds of a two-cavity cycle
 
@@ -143,4 +145,4 @@ A particularly useful case is a cycle where screw recovery overlaps only part of
 
 ## Distribution metrics
 
-From a source checkout, run `python examples/downloads.py` for public GitHub release asset counts by file and version. These cumulative events include repeat and test downloads. They do not measure installs or visitors. See the [measurement guide](docs/releases/v0.9.10.md) for attribution limits.
+From a source checkout, run `python examples/downloads.py` for public GitHub release asset counts by file and version. These cumulative events include repeat and test downloads. They do not measure installs or visitors. See the [measurement guide](docs/releases/v0.9.11.md) for attribution limits.

@@ -4,6 +4,22 @@
 
 All 16 formula reviews remain pending. The checks below cover distinct questions. They cannot establish a general accuracy bound.
 
+## Factory changes and scope
+
+- [Renishaw on Kärcher K2](https://www.renishaw.com/en/responding-to-production-pressure-with-conformal-cooling--42510) reports cooling falling from 22 to 10 s (−54.55%) and output rising from 1,500 to 2,100 parts per tool per day (+40%). Handling and feed also changed. The cooling interval alone cannot predict daily output.
+- [K-Rain tooling report, page 3](https://xactmetal.com/wp-content/uploads/2025/10/Krain_CaseStudy_voestalpine_web.pdf#page=3) records 52 s initially, 49 s after a motor change and 41 s after the new insert. The whole project reduced cycle time by 21.15% using the reported seconds. The insert stage accounts for 8 s, or 16.33% relative to 49 s. The report headline rounds the overall reduction to 20%.
+
+These are vendor accounts. Neither provides the synchronized stage and quality records needed for independent validation.
+
+## C03 and C04 · published arithmetic
+
+Replay the [KEYENCE examples](https://www.keyence.com/ss/products/measure-sys/machining/formula/injection-molding.jsp) with `node examples/reference-checks.mjs`.
+
+- [C03](https://becpae-tech.github.io/injection-molding-calculators/sandbox/?lang=en&api=C03&case=shrinkage) uses a 400 mm cavity and a 399 mm part. The 1 mm difference divided by cavity length gives 0.25%. Tests also check both inverse calculations.
+- [C04](https://becpae-tech.github.io/injection-molding-calculators/sandbox/?lang=en&api=C04&case=clamp) uses 400 kgf/cm² (39.2266 MPa) over one 16 cm² cavity plus a 5 cm² runner, or 2,100 mm² total. A multiplier of 1 reproduces 8.4 metric tonne-force (82.37586 kN). The example does not set a production safety margin or select a press.
+
+两项仅核对公式、单位与公开算例。复算通过不等于独立工程复核。工厂数据请区分冷却时间、整周期与每副模具日产量。
+
 ## C12 · One factory month
 
 [Production study, Table 1 and performance method](https://www.mdpi.com/2504-4494/10/5/159) reports December 2024 counts, operating hours, downtime and OEE. Using two cavities, a 45 s ideal cycle and reported OEE of 73.55%, C12 gives 117.68 good parts per scheduled hour. Using the table’s approximate planned duration of 147.75 h (128.69 operating plus 19.06 downtime) gives 17,387.22 expected parts. The count is 17,528 less 71 defects, or 17,457 good parts. Difference is −69.78 parts (−0.400%). This is a retrospective consistency check. OEE itself uses production counts. Shift weighting and the exact time denominator require clarification. Do not deduct rejects or speed loss twice. The test only consumes the hourly result, with no assumed factory shift pattern.

@@ -22,6 +22,10 @@ test('A decision cannot bypass independent verification, traceability or open is
   acceptanceCriteria:'fixture',deviations:'fixture',date:'2020-01-01',independenceVerified:true,reference:'https://example.org/test'}))
  const closed=questions.map(q=>({...q,status:'resolved',resolution:'fixture',reference:'https://example.org/test'}))
  assert.equal(readiness(mock,closed).ready,true)
+ const conflict=readiness([{...mock[0],verifiedBy:'  Ｆixture   A '},...mock.slice(1)],closed)
+ assert.equal(conflict.accepted,15)
+ assert.equal(conflict.tools[0].status,'pending')
+ assert.equal(readiness(mock,questions).tools.find(t=>t.id==='C02').status,'pending')
  assert.equal(readiness(mock,closed.map(q=>({...q,status:'open'}))).ready,false)
  for(const change of [{date:'2023-02-29'},{date:'2999-01-01'},{status:'rework'},{decision:'rejected'},{verifiedBy:'fixture A'},
   {independenceVerified:false},{formula:'stale'},{reference:'file:///test'},{acceptanceCriteria:' '}])
@@ -32,7 +36,7 @@ test('Developer center shares case inputs, register, translations and language l
  const data=JSON.parse(html.split('const data=')[1].split('\n')[0])
  assert.equal(data.version,json('package.json').version)
  assert.equal(data.accepted,readiness().accepted)
- assert.deepEqual(data.tools,records.map(({id,status,formula,slug})=>({id,status,formula,slug})))
+ assert.deepEqual(data.tools,records.map(({id,formula,slug})=>({id,status:readiness().tools.find(t=>t.id===id).status,formula,slug})))
  assert.equal(data.cases.length,6)
  assert.deepEqual(data.cases.map(c=>c.hour),[43200,14400/3.95,1600,19200,57600,7200/51])
  assert.deepEqual(data.cases,json('examples/industry.json').map(c=>({...c,hour:run('C06',c.input).results.hour})))
@@ -49,9 +53,10 @@ test('Developer center shares case inputs, register, translations and language l
   const file=({en:'README.md','zh-cn':'README.zh-CN.md'})[lang]||'docs/languages/'+lang+'.md'
   assert.ok(readFileSync(file,'utf8').includes('/developers/?lang='+lang))
   for(const item of data.cases)assert.ok(t[item.key]?.trim())
+  for(const report of data.reports)for(const metric of report.metrics)assert.ok(t[metric.label]?.trim())
   assert.equal(t.checklist.split(' | ').length,5)
   assert.equal(t.C06,ui[lang].cycle)
-  for(const [,field] of readFileSync('examples/developers/app.js','utf8').matchAll(/\bt\.([a-zA-Z]+)/g))
+  for(const [,field] of readFileSync('examples/developers/app.js','utf8').matchAll(/\bt\.([a-zA-Z0-9_]+)/g))
    assert.ok(Object.hasOwn(t,field),lang+' '+field)
   for(const tool of data.tools){
    assert.ok(t[tool.id])

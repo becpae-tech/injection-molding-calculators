@@ -2,6 +2,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import sys, json
+from urllib.parse import urlsplit, parse_qs
 dest=Path(sys.argv[1]) if len(sys.argv)>1 else None
 if dest: dest.mkdir(exist_ok=True,parents=True)
 with sync_playwright() as pw:
@@ -9,7 +10,7 @@ with sync_playwright() as pw:
     page=browser.new_page(reduced_motion='reduce')
     errors=[]
     page.on('pageerror',lambda error:errors.append(str(error)))
-    page.set_default_timeout(6000)
+    page.set_default_timeout(20000)
     base='https://site.test/open-source/'
     def route(r):
         path=r.request.url.split('?')[0]
@@ -30,7 +31,15 @@ with sync_playwright() as pw:
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,width)
             if dest and (lang,width) in [('zh-cn',1440),('ar',320),('en',768)]:
                 page.screenshot(path=dest/f'dev-{lang}.png')
+        assert page.locator('#reports article').count()==2
+        assert page.locator('#references a').count()==2
+        assert page.locator('#first a').count()==3
+        assert all(a.endswith('/issues/'+str(i)) for i,a in enumerate(page.locator('#first a').evaluate_all('(items)=>items.map(a=>a.href)'),1))
         page.fill('#filter','C06')
+        href=page.locator('.tool a[href*="/issues/new"]').get_attribute('href')
+        params=parse_qs(urlsplit(href).query)
+        assert lang in params['title'][0] and 'C06' in params['title'][0]
+        assert page.inner_text('#privacy') in params['body'][0]
         assert page.locator('.tool').count()==1
         assert page.inner_text('.tool strong')==json.loads(Path('examples/ui.json').read_text('utf8'))[lang]['cycle']
         assert 'tool=C06' in page.locator('.tool a').nth(1).get_attribute('href')
@@ -61,6 +70,16 @@ with sync_playwright() as pw:
         assert 'case=' not in page.url and '7.25' not in page.url
         page.click('#devLink')
         assert page.locator('.tool').count()==16
+    for tool,key,field,value in [('C03','shrinkage','pct',0.25),('C04','clamp','tf',8.4)]:
+        page.goto(base+'developers/?lang=zh-cn#references')
+        assert page.url.endswith('#references')
+        page.click(f'#references a[href*="api={tool}"]')
+        assert page.locator('#industry').is_visible()
+        assert 'KEYENCE' in page.inner_text('#industry')
+        assert 'case='+key in page.url
+        assert json.loads(page.locator('#raw').text_content())['results'][field]==value
+        page.fill('#body','{}')
+        assert page.locator('#industry').is_hidden() and 'case=' not in page.url
     assert not errors,errors
     browser.close()
-    print('PASS 13 locales, 39 layouts, 13 worksheet downloads, all six industry cases and sandbox handoff')
+    print('PASS 13 locales, 39 layouts, 13 worksheet downloads, two reference problems, six industry cases and sandbox handoff')

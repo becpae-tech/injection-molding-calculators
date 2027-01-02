@@ -22,12 +22,13 @@ export function readiness(records=read('docs/review.json'),questions=read('docs/
   if(r.status!=='reviewed'||r.decision!=='accepted')issues.push('decision')
   for(const key of ['scope','reviewer','deviations','acceptanceCriteria','limits','verifiedBy'])
    if(!text(r[key]))issues.push(key)
-  if(r.independenceVerified!==true||r.reviewer?.trim().toLowerCase()===r.verifiedBy?.trim().toLowerCase())issues.push('independence')
+  const identity=value=>text(value)?value.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase():''
+  if(r.independenceVerified!==true||identity(r.reviewer)===identity(r.verifiedBy))issues.push('independence')
   if(!isoDate(r.date))issues.push('date')
   if(!source(r.reference))issues.push('reference')
   const unresolved=questions.filter(q=>q.id===r.id&&(q.status!=='resolved'||!source(q.reference)||!text(q.resolution)))
   if(unresolved.length)issues.push('discrepancy')
-  return {id:r.id,formula:r.formula,status:r.status,issues,unresolved:unresolved.map(q=>q.question)}
+  return {id:r.id,formula:r.formula,status:r.status==='reviewed'&&issues.length?'pending':r.status,issues,unresolved:unresolved.map(q=>q.question)}
  })
  const accepted=tools.filter(t=>!t.issues.length).length
  return {version:read('package.json').version,total:tools.length,accepted,ready:accepted===tools.length,tools}

@@ -56,6 +56,13 @@ summary{cursor:pointer}
 .tool a{font-size:14px}
 .tool small{display:block}
 .tool code{font-weight:700;color:#416079}
+#reports{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,375px),1fr));gap:16px;margin:14px 0}
+#reports article{background:white;border:1px solid #cbd8e7;border-radius:10px;padding:16px 20px}
+#reports .row{justify-content:space-between;padding:8px 0;border-bottom:1px solid #e4ebf2;font-size:14px}
+#reports bdi{color:#075899;font:600 16px ui-monospace,monospace}
+#reports small{display:block;margin-top:12px}
+#references{margin-bottom:26px;padding:10px 14px;background:#e4f0ff;border-radius:8px}
+#first{margin-block:12px}
 footer{margin:26px 0 42px}
 @media(max-width:850px){.case{grid-template-columns:1fr}.tool{grid-template-columns:1fr 1fr}.tool>div:first-child{grid-column:1/-1}}
 @media(max-width:530px){#choices{grid-template-columns:1fr}header div{gap:10px}header select{width:100%}.tool{display:flex;align-items:start;flex-direction:column}input{width:100%}.links{gap:4px 12px}#marks i{width:10px;height:10px}.panel,.bench{padding:16px}}
@@ -74,9 +81,12 @@ footer{margin:26px 0 42px}
 <p id="context"></p><div><a id="tryCase"></a></div>
 </div>
 </section>
+<section aria-labelledby="fieldReports"><h2 id="fieldReports"></h2>
+<div id="reports"></div><div id="references" class="links"></div></section>
 <section><div class="row"><h2 id="reviewLabel"></h2><bdi id="stats"></bdi></div>
 <div class="links" id="help"></div>
 <p id="warning"></p>
+<div class="links" id="first"></div>
 <p id="privacy"></p>
 <div class="row" id="toolbar"><input type="search" id="filter"><output id="matches"></output></div>
 <div id="tools"></div></section>

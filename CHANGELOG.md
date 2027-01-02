@@ -1,5 +1,9 @@
 # Changes
 
+## 0.9.11
+
+Two documented factory improvements complement six supplier demonstrations. Replay C03 and C04 published examples with unit checks. The developer center has localized contribution prompts and three entry points for first-time reviewers. Incomplete approvals stay pending. No formula changes.
+
 ## 0.9.10
 
 Six published production examples now open in the sandbox. Download a private, answer-free worksheet for any of the 16 calculators with instructions in 13 languages. Reproduce the C02 and C12 discrepancies offline. Clarify the projected area input for the default C04 mode. No formula or approval changes.

@@ -34,7 +34,7 @@ function renderCase(c){
  $('context').textContent=c.key==='cube'?t.twoShot:t.count+' · '+num(n)
  $('tryCase').textContent='C06 · '+t.sandbox+' ↗'
  $('tryCase').href=sandbox('C06')+'&case='+c.key
- if(location.protocol.startsWith('http'))history.replaceState(null,'','?lang='+lang+'&case='+c.key)
+ if(location.protocol.startsWith('http'))history.replaceState(null,'','?lang='+lang+'&case='+c.key+location.hash)
 }
 function worksheet(id){
  const button=create('button',t.worksheet+' ↓')
@@ -53,6 +53,35 @@ function worksheet(id){
  }
  return button
 }
+function renderReports(){
+ const number=v=>v.toLocaleString(lang,{maximumFractionDigits:2,signDisplay:'exceptZero',style:'percent'})
+ $('reports').replaceChildren(...data.reports.map((report,index)=>{
+  const card=create('article')
+  card.append(link(report.name,report.url))
+  for(const {label,values} of report.metrics){
+   const row=create('div'),from=values[0],to=values.at(-1)
+   row.className='row'
+   const amount=create('bdi',values.map(value=>value.toLocaleString(lang)).join(' → ')+'  ('+number((to-from)/from)+')')
+   amount.dir='ltr'
+   row.append(create('span',t[label]),amount)
+   card.append(row)
+  }
+  card.append(create('small',index===0?t.k2Note:t.rainNote))
+  return card
+ }))
+ $('references').replaceChildren(create('strong',t.arithmetic),...data.references.map(r=>
+  link(r.tool+' · '+t[r.tool]+' · '+r.expected.toLocaleString(lang)+' '+r.unit,sandbox(r.tool)+'&case='+r.key)))
+ $('first').replaceChildren(create('strong',t.join),...[t.C03,t.C06,t.translateTerm].map((label,i)=>link(label,repo+'/issues/'+(i+1))))
+}
+function reviewURL(id,formula){
+ // Include only fixed public labels. Never include typed search text or case values.
+ const title='[Review] '+id+' · '+formula+' · '+lang
+ const body=['SuJiao Mold v'+data.version+' · '+id+' · '+t[id]+' · '+t.method+' '+formula,
+  t.privacy,...t.checklist.split(' | ').map(s=>'**'+s+'**'),
+  'Inputs with units / 输入与单位','Observed output, conditions, sample size and UTC date / 结果、条件、样本量和日期',
+  'Public reference, permission and conflicts / 公开来源、授权与利益关系'].join('\n\n')
+ return repo+'/issues/new?'+new URLSearchParams({title,body})
+}
 function renderTools(){
  const query=$('filter').value.trim().toLocaleLowerCase(lang)
  const list=data.tools.filter(({id,slug})=>[id,t[id],slug].join(' ').toLocaleLowerCase(lang).includes(query))
@@ -65,7 +94,7 @@ function renderTools(){
   links.append(link('API',sandbox(id)),link(t.embed,demo+'?builder=1&lang='+lang+'&tool='+id))
   const review=create('div')
   review.className='links'
-  review.append(worksheet(id),link(t.review.submit,repo+'/issues/new?template=calculation-review.md&title='+encodeURIComponent('[Review] '+id+' · '+formula)))
+  review.append(worksheet(id),link(t.review.submit,reviewURL(id,formula)))
   row.append(name,links,review)
   return row
  }))
@@ -81,6 +110,8 @@ function render(){
  $('version').textContent='v'+data.version
  document.title=t.dev+' · '+$('home').textContent
  $('heading').textContent=t.dev
+ $('fieldReports').textContent=t.fieldReports
+ renderReports()
  for(const id of ['cases','note','rateLabel','warning','reviewLabel','privacy'])$(id).textContent=t[id]
  $('stats').textContent=data.accepted+' / '+data.tools.length
  const guide=lang==='en'?'README.md':lang==='zh-cn'?'README.zh-CN.md':'docs/languages/'+lang+'.md'

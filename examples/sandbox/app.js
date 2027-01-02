@@ -8,9 +8,9 @@ let t,reply,inputView='input',resultView='summary',timer
 const requests=new Map()
 const apiBase='http://127.0.0.1:7316'
 const pretty=value=>JSON.stringify(value,null,2)
-const industry=current.id==='C06'&&industryCases.find(c=>c.key===params.get('case'))
+const industry=industryCases.find(c=>(c.tool||'C06')===current.id&&c.key===params.get('case'))
 if(industry)requests.set(current.path,pretty(industry.input))
-function caseVisible(){return industry&&current.id==='C06'&&requests.get(current.path)===pretty(industry.input)}
+function caseVisible(){return industry&&current.id===(industry.tool||'C06')&&requests.get(current.path)===pretty(industry.input)}
 function node(tag,text,cls){
  const n=document.createElement(tag)
  if(text!==undefined)n.textContent=text
@@ -185,7 +185,7 @@ function choose(x,reset=false){
  if(caseVisible()){
   const ref=node('a',industry.machine+' ↗')
   ref.href=industry.url
-  $('industry').replaceChildren(ref,' · '+t[industry.key]+' · '+t.note)
+  $('industry').replaceChildren(ref,' · '+(industry.tool?t[industry.tool]+' · '+t.arithmetic:t[industry.key]+' · '+t.note))
  }
  $('body').value=requests.get(x.path)??(get?'':pretty(x.example))
  $('body').scrollTop=0
