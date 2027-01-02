@@ -4,7 +4,30 @@
 
 1. Select a calculator and a language. Choose light, dark or system colors. The accent stripe uses your exact color. The text shade adjusts for legibility.
 2. Leave width on automatic for a responsive frame or choose a width from 280 to 1600 px. Set a height from 320 to 2400 px. Long forms can scroll inside the frame.
-3. Enable the optional source link if desired. Copy the code and try it on a narrow page before publishing.
+3. Select HTML, React, Vue or Web Component. Preview at 320 px, 375 px or the available width. The preview selector never changes the generated width.
+4. Copy the code or share the setup link. It records the tool, language, theme, color, credit, format and dimensions. It omits calculator inputs and results. Download a test page to check the hosted calculator in a browser. An internet connection is required.
+
+## Integration choices
+
+- **HTML** works without scripts in the host page. The calculator itself requires JavaScript inside its iframe.
+- **React** exports a default component. Save it as `MoldCalculator.jsx`, import it and render `<MoldCalculator />`.
+- **Vue** exports a single-file component. Save it as `MoldCalculator.vue` and import it into your page. The downloaded HTML test page for both frameworks uses their underlying iframe. Validate the component in your own build as well.
+- **Web Component** runs an external module on the host. Load it once on an HTTP(S) page and reuse the element. If external scripts are restricted, use the plain iframe or review and bundle the module from the [installable archive](sdk.md).
+
+```html
+<script type="module" src="https://becpae-tech.github.io/injection-molding-calculators/widget.js" referrerpolicy="no-referrer"></script>
+<sujiao-calculator tool="C03" lang="en" theme="auto" title="Mold shrinkage"></sujiao-calculator>
+<sujiao-calculator tool="C06" lang="en" width="375" title="Cycle time"></sujiao-calculator>
+```
+
+For the packaged module, call this once in a browser instead of loading the remote script.
+
+```js
+import { defineCalculator } from 'injection-molding-calculators/widget'
+defineCalculator()
+```
+
+The module loads each calculator from GitHub Pages, even when installed from the archive. It requests dimensions from its own frame and accepts height updates from that frame and origin only. The message contains the height, without field values or results. Changing the tool, language, theme, color or attribution reloads the frame and resets entered values. The height setting is a fallback for unconnected frames, including local file previews. To test auto-height, serve the downloaded page over HTTP(S). No public API endpoint is involved.
 
 ## Example
 
@@ -34,3 +57,13 @@ To pin a version, serve the release file **demo.html** on your own HTTPS host an
 选择计算器和语言，设置主题色、宽高和可选的来源链接。复制代码后，粘贴到允许 iframe 的普通网页、WordPress 自定义 HTML 区块或 Shopify 自定义 Liquid 区块。窄屏建议使用自动宽度。先在预览页检查显示和交互。
 
 默认不显示来源链接。计算在浏览器内完成，嵌入时需联网加载页面。需要固定版本时，可把下载的 demo.html 放在自己的 HTTPS 网站，替换代码中问号前的网址。报价和生产前请独立复核参数与结果。
+
+
+## 开发者接入
+
+[打开中文配置器](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=zh-cn&tool=C03&format=element)。选择 HTML、React JSX、Vue 单文件组件或 Web Component。320 和 375 像素为预览宽度，实际嵌入尺寸取决于宽高设置。
+
+- React 和 Vue 代码请分别保存为 `MoldCalculator.jsx` 和 `MoldCalculator.vue`，在项目中导入后使用。下载的 HTML 测试页用同一 iframe 演示，仍需在项目内构建验证。
+- Web Component 在宿主页面执行模块，每页加载一次即可。可使用上面的模块脚本，或从安装包导入 `defineCalculator` 并在浏览器中调用一次。两种方式都从 GitHub Pages 加载计算器。
+- 在 HTTP(S) 页面上，每个实例单独调整高度，消息只传递尺寸。直接打开本地文件时使用预设高度。切换计算器或更改语言、主题、颜色、来源链接会重新加载并重置输入。
+- 配置链接不含计算器输入和结果。测试页需要联网。如需完全离线使用，请下载发布附件 demo.html。

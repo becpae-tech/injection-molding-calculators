@@ -20,7 +20,7 @@ Bei 1 % linearer Schwindung bezogen auf das Kavitätsmaß ergibt sich für ein S
 
 Vergleichen Sie für 50.000 Teile aus einem Zweifachwerkzeug die Lieferzeiten bei 30 und 38 Sekunden Zykluszeit.
 
-[Python · Installationsanleitung](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/production.xlsx) · [Jupyter · Rechenbeispiel](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/production.ipynb) · [CSV · Musteraufträge](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/orders.csv)
+[Python · Installationsanleitung](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.xlsx) · [Jupyter · Rechenbeispiel](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.ipynb) · [CSV · Musteraufträge](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/orders.csv)
 
 ## Node.js 22+
 
@@ -30,7 +30,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Mitwirken](../../CONTRIBUTING.md)
 
@@ -48,3 +48,15 @@ Schließen und Füllen 4 s · Nachdruck 6 s · Restkühlung 15 s · Dosieren 8 s
 | 4 + 6 + 15 + 8 + 5 = 38 s | 2 × 3600 / 38 ≈ 189.47 Stück/h |
 
 Bei gemeinsamem Start gilt die längere Zeit, sonst die Summe. Ohne Stillstände.
+
+## [Rechner einbetten](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=de&tool=C03)
+
+**HTML · React · Vue**
+
+Den iframe in einen HTML-Block einfügen und die Höhe auf dem Smartphone prüfen. Die HTML-Testseite lädt den Rechner online. React und Vue nutzen denselben iframe.
+
+**Web Component**
+
+Modul einmal pro Seite laden. Jeder Rechner passt seine Höhe automatisch an.
+
+[Link zur Konfiguration kopieren · Testseite herunterladen](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=de&format=element&tool=C03) · [Einbindung (EN / 中文)](../widgets.md)

@@ -1,5 +1,9 @@
 # Changes
 
+## 0.9.8
+
+Generate HTML, React JSX, Vue SFC and Web Component integrations for 16 calculators in 13 languages. Preview narrow layouts, share configuration links and download a test page. The optional element resizes each iframe separately. Existing iframe URLs and calculation methods remain unchanged.
+
 ## 0.9.7
 
 Run 26 API operations locally in the browser. Includes 13 interface languages, JSON editing, local client snippets, offline HTML export and an OpenAPI download. No change to the formulas or engineering review status.

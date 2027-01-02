@@ -4,7 +4,7 @@ import re
 from decimal import Decimal
 from fractions import Fraction
 
-__version__ = "0.9.7"
+__version__ = "0.9.8"
 VERSION = "1.0.0"
 NUMBER = re.compile(r"-?(?:[0-9]{1,12}(?:\.[0-9]{0,12})?|\.[0-9]{1,12})")
 LIMITS = {

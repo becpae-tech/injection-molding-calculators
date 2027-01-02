@@ -20,7 +20,7 @@ Kalıp boşluğu ölçüsüne göre doğrusal çekme %1 ise 99 mm hedef parça �
 
 İki gözlü kalıpta 50.000 parça için 30 ve 38 saniyelik çevrimlerin üretim sürelerini karşılaştırın.
 
-[Python · Kurulum kılavuzu](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/production.xlsx) · [Jupyter · Çözümlü örnek](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/production.ipynb) · [CSV · Örnek siparişler](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/orders.csv)
+[Python · Kurulum kılavuzu](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.xlsx) · [Jupyter · Çözümlü örnek](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.ipynb) · [CSV · Örnek siparişler](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/orders.csv)
 
 ## Node.js 22+
 
@@ -30,7 +30,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Katkıda bulunma](../../CONTRIBUTING.md)
 
@@ -48,3 +48,15 @@ Kapama ve dolum 4 s · Tutma 6 s · Kalan soğutma 15 s · Mal alma 8 s · Açma
 | 4 + 6 + 15 + 8 + 5 = 38 s | 2 × 3600 / 38 ≈ 189.47 adet/h |
 
 Eş zamanlı başlangıçta uzun süreyi alın, aksi halde toplayın. Duruşlar hariç.
+
+## [Hesaplayıcıyı yerleştir](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=tr&tool=C03)
+
+**HTML · React · Vue**
+
+iframe kodunu HTML bloğuna yapıştırıp yüksekliği telefonda kontrol edin. HTML test sayfası çevrimiçi yüklenir. React ve Vue aynı iframe öğesini kullanır.
+
+**Web Component**
+
+Modülü sayfa başına bir kez yükleyin. Her hesaplayıcı yüksekliğini otomatik ayarlar.
+
+[Ayar bağlantısını kopyala · Test sayfasını indir](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=tr&format=element&tool=C03) · [Entegrasyon (EN / 中文)](../widgets.md)

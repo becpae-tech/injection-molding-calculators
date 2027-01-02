@@ -20,7 +20,7 @@
 
 2캐비티 금형으로 5만 개를 생산할 때 사이클이 30초와 38초인 경우의 소요 일수를 비교하세요.
 
-[Python · 설치 안내](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/production.xlsx) · [Jupyter · 계산 예제](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/production.ipynb) · [CSV · 주문 예시](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/orders.csv)
+[Python · 설치 안내](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.xlsx) · [Jupyter · 계산 예제](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.ipynb) · [CSV · 주문 예시](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/orders.csv)
 
 ## Node.js 22+
 
@@ -30,7 +30,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [참여 방법](../../CONTRIBUTING.md)
 
@@ -48,3 +48,15 @@ node --test tests/calculators.test.mjs
 | 4 + 6 + 15 + 8 + 5 = 38 s | 2 × 3600 / 38 ≈ 189.47 개/h |
 
 동시 시작 시 긴 시간, 순차 진행 시 합산합니다. 정지 시간 제외.
+
+## [계산기 삽입](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=ko&tool=C03)
+
+**HTML · React · Vue**
+
+HTML 블록에 iframe을 붙여 넣고 모바일에서 높이를 확인하세요. HTML 테스트 페이지는 인터넷 연결이 필요합니다. React와 Vue는 같은 iframe을 사용합니다.
+
+**Web Component**
+
+페이지마다 모듈을 한 번만 불러오세요. 각 계산기의 높이는 자동으로 조정됩니다.
+
+[설정 링크 복사 · 테스트 페이지 다운로드](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=ko&format=element&tool=C03) · [연동 방식 (EN / 中文)](../widgets.md)

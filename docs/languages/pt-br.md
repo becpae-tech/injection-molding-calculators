@@ -20,7 +20,7 @@ Para uma peça de 99 mm com contração linear de 1% em relação à dimensão d
 
 Compare os prazos para 50 mil peças em um molde de duas cavidades com ciclos de 30 e 38 segundos.
 
-[Python · Guia de instalação](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/production.xlsx) · [Jupyter · Exemplo resolvido](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/production.ipynb) · [CSV · Pedidos de exemplo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/orders.csv)
+[Python · Guia de instalação](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.xlsx) · [Jupyter · Exemplo resolvido](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.ipynb) · [CSV · Pedidos de exemplo](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/orders.csv)
 
 ## Node.js 22+
 
@@ -30,7 +30,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Como contribuir](../../CONTRIBUTING.md)
 
@@ -48,3 +48,15 @@ Fechamento e enchimento 4 s · Recalque 6 s · Resfriamento restante 15 s · Dos
 | 4 + 6 + 15 + 8 + 5 = 38 s | 2 × 3600 / 38 ≈ 189.47 peça/h |
 
 Se começarem juntos, use o maior tempo. Caso contrário, some os tempos. Sem paradas.
+
+## [Incorporar calculadora](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=pt-br&tool=C03)
+
+**HTML · React · Vue**
+
+Cole o iframe em um bloco HTML e confira a altura no celular. A página HTML carrega a calculadora online. React e Vue usam o mesmo iframe.
+
+**Web Component**
+
+Carregue o módulo uma vez por página. A altura de cada calculadora é automática.
+
+[Copiar link de configuração · Baixar página de teste](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=pt-br&format=element&tool=C03) · [Integração (EN / 中文)](../widgets.md)

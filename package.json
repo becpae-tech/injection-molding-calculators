@@ -1,6 +1,6 @@
 {
   "name": "injection-molding-calculators",
-  "version": "0.9.7",
+  "version": "0.9.8",
   "private": true,
   "description": "Sixteen injection molding calculations for Node.js and browsers, with reproducible examples",
   "type": "module",
@@ -8,6 +8,10 @@
     ".": {
       "types": "./src/index.d.ts",
       "default": "./src/index.js"
+    },
+    "./widget": {
+      "types": "./src/widget.d.ts",
+      "default": "./src/widget.js"
     }
   },
   "license": "Apache-2.0",
@@ -63,7 +67,10 @@
     "examples/benchmarks.json",
     "examples/pp-study.py",
     "examples/review-cases.json",
-    "docs/materials.md"
+    "docs/materials.md",
+    "src/widget.js",
+    "src/widget.d.ts",
+    "docs/widgets.md"
   ],
   "sideEffects": false
 }

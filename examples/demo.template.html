@@ -57,7 +57,7 @@ footer{padding-bottom:24px}
 .embedded :is(nav,h1,#modeLink,#sandboxLink,footer a),.builder nav,.builder main>.grid:not(#designer){display:none}
 .embedded footer{font-size:0}
 .embedded footer p{font-size:13px}
-#designer{grid-template-columns:minmax(280px,360px) minmax(0,1fr);align-items:start}
+#designer{grid-template-columns:minmax(300px,386px) minmax(0,1fr);align-items:start}
 #designer section{padding:18px}
 #designer .options{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 #designer .wide{grid-column:1/-1}
@@ -90,6 +90,17 @@ footer{padding-bottom:24px}
 #measured input{width:18px;height:18px;accent-color:var(--accent)}
 .embedded #reviewLinks,.embedded #reviewSubmit{display:none}
 #measured[hidden],#reviewLinks[hidden]{display:none}
+#designer .toolsRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#designer .options{margin:0 0 14px}
+#designer .dock{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+#designer .dock select{margin-inline-start:auto}
+#designer .workbench{padding:12px 0;background:#eaf0f7;background-image:radial-gradient(#c4d4e7 1px,transparent 1px);background-size:14px 14px;border:1px solid var(--rule);border-radius:8px}
+#designer #preview{margin:0 auto;background:white}
+#designer #code{background:#102b47;color:#f0f7ff;border:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#designer .note{margin:8px 0}
+#designer #status{display:block;color:var(--accent);font-size:14px}
+#designer .previewPanel{position:sticky;top:12px}
+@media(max-width:870px){#designer .previewPanel{position:static}}
 </style>
 </head>
 <body>
@@ -108,10 +119,16 @@ footer{padding-bottom:24px}
 <label class="inline wide"><input type="checkbox" id="fluid" checked><span data-key="auto"></span> (100%)</label>
 <label class="inline wide"><input type="checkbox" id="credit"><span data-key="credit"></span></label>
 </div>
-<textarea id="code" readonly rows="7" spellcheck="false"></textarea>
-<div class="row"><button id="copy" class="primary" data-key="copy"></button><span role="status" id="status"></span></div>
+<label><span data-key="integration"></span><select id="format" dir="ltr">
+<option value="html">HTML · iframe</option><option value="react">React · JSX</option><option value="vue">Vue · SFC</option><option value="element">Web Component</option></select></label>
+<p class="note" id="hint"></p>
+<textarea id="code" readonly rows="6" spellcheck="false"></textarea>
+<div class="toolsRow"><button id="copy" class="primary" data-key="copyCode"></button><button id="setup" data-key="configLink"></button><button id="downloadTest" data-key="testPage"></button></div>
+<span role="status" id="status"></span><p class="note" data-key="testHint"></p>
 </section>
-<section><h2 data-key="preview"></h2><iframe id="preview" referrerpolicy="no-referrer"></iframe></section>
+<section class="previewPanel"><div class="dock"><h2 data-key="preview"></h2>
+<select id="viewport"><option value="100%" data-key="fullSize"></option><option value="375px">375 px</option><option value="320px">320 px</option></select></div>
+<div class="workbench"><iframe id="preview" referrerpolicy="no-referrer"></iframe></div></section>
 </div>
 <div class="grid">
 <section><div class="row"><h2 id="name"></h2><button id="reset"></button></div>

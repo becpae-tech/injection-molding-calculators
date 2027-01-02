@@ -20,7 +20,7 @@
 
 Сравните сроки выпуска 50 000 деталей в двухгнёздной форме при циклах 30 и 38 секунд.
 
-[Python · Инструкция по установке](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/production.xlsx) · [Jupyter · Пример расчёта](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/production.ipynb) · [CSV · Примеры заказов](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/orders.csv)
+[Python · Инструкция по установке](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.xlsx) · [Jupyter · Пример расчёта](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.ipynb) · [CSV · Примеры заказов](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/orders.csv)
 
 ## Node.js 22+
 
@@ -30,7 +30,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Как принять участие](../../CONTRIBUTING.md)
 
@@ -48,3 +48,15 @@ node --test tests/calculators.test.mjs
 | 4 + 6 + 15 + 8 + 5 = 38 s | 2 × 3600 / 38 ≈ 189.47 шт./h |
 
 При общем старте берите большее время, иначе сумму. Без простоев.
+
+## [Встроить калькулятор](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=ru&tool=C03)
+
+**HTML · React · Vue**
+
+Вставьте iframe в блок HTML и проверьте высоту на телефоне. Тестовая страница загружает калькулятор через интернет. Для React и Vue используется тот же iframe.
+
+**Web Component**
+
+Подключите модуль один раз на странице. Высота каждого калькулятора меняется автоматически.
+
+[Скопировать ссылку на настройки · Скачать тестовую страницу](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=ru&format=element&tool=C03) · [Интеграция (EN / 中文)](../widgets.md)

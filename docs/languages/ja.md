@@ -20,7 +20,7 @@
 
 2個取りの金型で5万個を生産する場合の所要日数を、サイクルタイム30秒と38秒で比較します。
 
-[Python · インストール手順](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/production.xlsx) · [Jupyter · 計算例](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/production.ipynb) · [CSV · 受注データ例](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/orders.csv)
+[Python · インストール手順](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.xlsx) · [Jupyter · 計算例](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.ipynb) · [CSV · 受注データ例](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/orders.csv)
 
 ## Node.js 22+
 
@@ -30,7 +30,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [参加方法](../../CONTRIBUTING.md)
 
@@ -48,3 +48,15 @@ node --test tests/calculators.test.mjs
 | 4 + 6 + 15 + 8 + 5 = 38 s | 2 × 3600 / 38 ≈ 189.47 個/h |
 
 同時開始は長い方、順次開始は合計を使用。停止時間を除く。
+
+## [計算ツールを埋め込む](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=ja&tool=C03)
+
+**HTML · React · Vue**
+
+HTML ブロックに iframe を貼り付け、スマートフォンで高さを確認してください。 テストページにはネット接続が必要です。React と Vue も同じ iframe を使用します。
+
+**Web Component**
+
+モジュールをページごとに一度だけ読み込みます。高さは自動で調整されます。
+
+[設定リンクをコピー · テストページをダウンロード](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=ja&format=element&tool=C03) · [組み込み方法 (EN / 中文)](../widgets.md)

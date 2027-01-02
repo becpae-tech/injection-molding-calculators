@@ -241,7 +241,7 @@ get('language').onchange=e=>{lang=e.target.value;translate()}
 get('reset').onclick=()=>{delete drafts[current];choose(current)}
 const embedded=params.get('embed')==='1'
 const builder=params.get('builder')==='1'&&!embedded
-const pageBase='https://becpae-tech.github.io/injection-molding-calculators/'
+
 function linkMode(mode){
  const url=new URL(location.href)
  url.search='';url.hash=''
@@ -288,27 +288,50 @@ function widgetLabels(){
  get('tool').value=current
  for(const el of document.querySelectorAll('[data-key]'))el.textContent=t[el.dataset.key]
  get('code').setAttribute('aria-label',t.embed)
+ get('viewport').setAttribute('aria-label',t.viewport)
  updateCode()
 }
+let stopFit,setupURL,testHTML
 function updateCode(){
  current=get('tool').value
- const url=linkMode('embed')
- const brand=get('credit').checked
- url.searchParams.set('theme',get('theme').value)
- url.searchParams.set('color',get('color').value.slice(1))
- url.searchParams.set('brand',brand?'1':'0')
- const w=Math.min(1600,Math.max(280,Math.round(+get('width').value)||900))
- const width=get('fluid').checked?'100%':String(w)
+ const format=get('format').value
+ const automatic=format==='element'
+ const o=widgetOptions({
+  tool:current,lang,theme:get('theme').value,color:get('color').value.slice(1),
+  brand:get('credit').checked?'1':'0',width:get('fluid').checked?'100%':get('width').value||'900',height:get('height').value
+ })
  get('width').disabled=get('fluid').checked
- const height=Math.min(2400,Math.max(320,Math.round(+get('height').value)||760))
+ get('height').disabled=automatic
  const iframe=get('preview')
- iframe.title=t[titles[current]]
- iframe.width=width
- iframe.height=height
- if(iframe.src!==url.href)iframe.src=url.href
- const host=location.protocol!=='https:'||['localhost','127.0.0.1'].includes(location.hostname)?pageBase:url.origin+url.pathname
- const src=(host+url.search).replaceAll('&','&amp;')
- get('code').value='<iframe src="'+src+'" title="'+iframe.title.replaceAll('&','&amp;').replaceAll('"','&quot;')+'" width="'+width+'" height="'+height+'" style="border:0;max-width:100%" loading="lazy" referrerpolicy="no-referrer"></iframe>'
+ const title=t[titles[current]]
+ iframe.title=title
+ iframe.style.maxWidth='min(100%, '+get('viewport').value+')'
+ iframe.width=o.width
+ const url=linkMode(null)
+ url.search=new URL(widgetURL(o)).search
+ if(automatic)url.searchParams.set('fit','1')
+ if(iframe.src!==url.href){
+  stopFit?.()
+  iframe.height=o.height
+  if(automatic&&location.origin!=='null')stopFit=fitWidget(iframe,location.origin)
+  iframe.src=url.href
+ }else if(!automatic)iframe.height=o.height
+ const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+ const props='src="'+esc(widgetURL(o))+'" title="'+esc(title)+'" width="'+o.width+'" height="'+o.height+'"'
+ const html='<iframe '+props+' style="border:0;max-width:100%" loading="lazy" referrerpolicy="no-referrer"></iframe>'
+ const element='\x3cscript type="module" src="'+widgetHost+'widget.js" referrerpolicy="no-referrer"><\/script>\n'+
+  '<sujiao-calculator '+Object.entries(o).map(([k,val])=>k+'="'+val+'"').join(' ')+' title="'+esc(title)+'"></sujiao-calculator>'
+ const code={
+  html,element,
+  react:'export default function MoldCalculator() {\n  return <iframe '+props+' style={{border: 0, maxWidth: "100%"}} loading="lazy" referrerPolicy="no-referrer" />\n}',
+  vue:'<template>\n  '+html+'\n</template>'
+ }
+ get('code').value=code[format]
+ get('hint').textContent=automatic?t.howElement:t.howFrame
+ const share=new URL(widgetHost)
+ share.search=new URLSearchParams({builder:'1',...o,format})
+ setupURL=share.href
+ testHTML='<!doctype html>\n<html lang="'+lang+'" dir="'+document.documentElement.dir+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><body>\n'+(automatic?element:html)+'\n</body></html>'
  get('modeLink').href=linkMode(null)
  get('status').textContent=''
 }
@@ -316,20 +339,45 @@ if(embedded){
  document.body.classList.add('embedded')
  styleWidget()
  scheme.addEventListener('change',styleWidget)
+ if(params.get('fit')==='1'&&parent!==window&&typeof ResizeObserver==='function'){
+  let observer
+  window.addEventListener('message',event=>{
+   if(event.source!==parent||event.data!=='sujiao:measure'||!/^https?:\/\//.test(event.origin))return
+   observer?.disconnect()
+   const reply=()=>parent.postMessage({type:'sujiao:height',height:Math.ceil(document.body.getBoundingClientRect().height)+2},event.origin)
+   observer=new ResizeObserver(reply)
+   observer.observe(document.body)
+  })
+ }
 }
 if(builder){
  document.body.classList.add('builder')
  get('designer').hidden=false
- get('tool').onchange=updateCode
+ const o=widgetOptions(Object.fromEntries(params))
+ get('theme').value=o.theme
+ get('color').value='#'+o.color
+ get('fluid').checked=o.width==='100%'
+ if(o.width!=='100%')get('width').value=o.width
+ get('height').value=o.height
+ get('credit').checked=o.brand==='1'
+ if(['html','react','vue','element'].includes(params.get('format')))get('format').value=params.get('format')
  get('designer').oninput=updateCode
  for(const name of ['width','height'])get(name).onchange=()=>{
   get(name).value=get('preview')[name]
   updateCode()
  }
- get('copy').onclick=async()=>{
-  const code=get('code')
-  try{await navigator.clipboard.writeText(code.value);get('status').textContent=t.copied}
-  catch{code.focus();code.select();get('status').textContent=t.manual}
+ async function copyValue(value){
+  try{await navigator.clipboard.writeText(value);get('status').textContent=t.copied}
+  catch{window.prompt(t.manual,value)}
+ }
+ get('copy').onclick=()=>copyValue(get('code').value)
+ get('setup').onclick=()=>copyValue(setupURL)
+ get('downloadTest').onclick=()=>{
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([testHTML],{type:'text/html'}))
+  a.download='sujiao-'+current+'-'+lang+'.html'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500)
  }
 }
 translate()

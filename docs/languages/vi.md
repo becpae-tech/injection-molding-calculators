@@ -20,7 +20,7 @@ Với độ co ngót tuyến tính bằng 1% kích thước lòng khuôn và kí
 
 So sánh thời gian sản xuất 50.000 sản phẩm bằng khuôn hai lòng với chu kỳ 30 và 38 giây.
 
-[Python · Hướng dẫn cài đặt](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/production.xlsx) · [Jupyter · Ví dụ tính toán](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/production.ipynb) · [CSV · Đơn hàng mẫu](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/orders.csv)
+[Python · Hướng dẫn cài đặt](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.xlsx) · [Jupyter · Ví dụ tính toán](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.ipynb) · [CSV · Đơn hàng mẫu](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/orders.csv)
 
 ## Node.js 22+
 
@@ -30,7 +30,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Cách đóng góp](../../CONTRIBUTING.md)
 
@@ -48,3 +48,15 @@ Với khuôn hai lòng, nếu bắt đầu làm nguội còn lại và hồi tr�
 | 4 + 6 + 15 + 8 + 5 = 38 s | 2 × 3600 / 38 ≈ 189.47 chiếc/h |
 
 Nếu bắt đầu cùng lúc lấy thời gian dài hơn, nếu không thì cộng. Không tính dừng máy.
+
+## [Nhúng công cụ tính](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=vi&tool=C03)
+
+**HTML · React · Vue**
+
+Dán iframe vào khối HTML và kiểm tra chiều cao trên điện thoại. Trang HTML cần kết nối mạng. React và Vue dùng cùng một iframe.
+
+**Web Component**
+
+Chỉ tải mô-đun một lần trên mỗi trang. Mỗi máy tính tự điều chỉnh chiều cao.
+
+[Sao chép liên kết cấu hình · Tải trang thử nghiệm](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=vi&format=element&tool=C03) · [Cách tích hợp (EN / 中文)](../widgets.md)

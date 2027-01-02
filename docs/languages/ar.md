@@ -20,7 +20,7 @@
 
 قارن مدة إنتاج 50 ألف قطعة بقالب ذي تجويفين عند زمن دورة يبلغ 30 أو 38 ثانية.
 
-[Python · دليل التثبيت](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/production.xlsx) · [Jupyter · مثال تطبيقي](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/production.ipynb) · [CSV · نماذج طلبات](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/orders.csv)
+[Python · دليل التثبيت](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.xlsx) · [Jupyter · مثال تطبيقي](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.ipynb) · [CSV · نماذج طلبات](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/orders.csv)
 
 ## Node.js 22+
 
@@ -30,7 +30,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [كيفية المساهمة](../../CONTRIBUTING.md)
 
@@ -48,3 +48,15 @@ node --test tests/calculators.test.mjs
 | 4 + 6 + 15 + 8 + 5 = 38 s | 2 × 3600 / 38 ≈ 189.47 قطعة/h |
 
 عند البدء معًا خذ الزمن الأطول وإلا اجمع الزمنين. دون توقفات.
+
+## [تضمين الحاسبة](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=ar&tool=C03)
+
+**HTML · React · Vue**
+
+ألصق iframe في كتلة HTML وتحقق من الارتفاع على الهاتف. تتطلب صفحة الاختبار اتصالاً بالإنترنت. يستخدم React وVue إطار iframe نفسه.
+
+**Web Component**
+
+حمّل الوحدة مرة واحدة لكل صفحة. يتغير ارتفاع كل حاسبة تلقائيًا.
+
+[نسخ رابط الإعدادات · تنزيل صفحة الاختبار](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=ar&format=element&tool=C03) · [طريقة الدمج (EN / 中文)](../widgets.md)

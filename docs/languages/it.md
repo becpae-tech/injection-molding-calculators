@@ -20,7 +20,7 @@ Per un pezzo da 99 mm, con un ritiro lineare dell’1% riferito alla dimensione 
 
 Confronta i tempi per produrre 50.000 pezzi con uno stampo a due impronte e cicli di 30 e 38 secondi.
 
-[Python · Guida all’installazione](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/production.xlsx) · [Jupyter · Esempio svolto](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/production.ipynb) · [CSV · Ordini di esempio](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/orders.csv)
+[Python · Guida all’installazione](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.xlsx) · [Jupyter · Esempio svolto](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/production.ipynb) · [CSV · Ordini di esempio](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/orders.csv)
 
 ## Node.js 22+
 
@@ -30,7 +30,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Come contribuire](../../CONTRIBUTING.md)
 
@@ -48,3 +48,15 @@ Chiusura e riempimento 4 s · Mantenimento 6 s · Raffreddamento residuo 15 s ·
 | 4 + 6 + 15 + 8 + 5 = 38 s | 2 × 3600 / 38 ≈ 189.47 pezzo/h |
 
 Con inizio simultaneo usa il tempo maggiore, altrimenti somma. Escluse le fermate.
+
+## [Incorpora calcolatore](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=it&tool=C03)
+
+**HTML · React · Vue**
+
+Incolla l’iframe in un blocco HTML e verifica l’altezza sul cellulare. La pagina HTML carica il calcolatore online. React e Vue usano lo stesso iframe.
+
+**Web Component**
+
+Carica il modulo una sola volta per pagina. Ogni calcolatore adatta la propria altezza.
+
+[Copia link di configurazione · Scarica pagina di prova](https://becpae-tech.github.io/injection-molding-calculators/?builder=1&lang=it&format=element&tool=C03) · [Integrazione (EN / 中文)](../widgets.md)

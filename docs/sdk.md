@@ -3,7 +3,7 @@
 Install the GitHub release tarball in your project. Node.js 22 or newer with ES modules is supported. TypeScript resolves the included declarations. There are no runtime dependencies, lifecycle scripts or network requests. The repository stays private to npm publishing and the tarball is public on GitHub.
 
 ```sh
-npm install https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.7/injection-molding-calculators-0.9.7.tgz
+npm install https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.8/injection-molding-calculators-0.9.8.tgz
 ```
 
 ```ts
@@ -57,3 +57,8 @@ Use USD for stock quotes. C10 accepts a separate depth unit ('mm' or 'in') and r
 ## 中文快速说明
 
 通过上面的 GitHub 安装命令引入 16 款计算器。使用公制单位，1% 输入 1。先检查 valid，再读取 results，失败时按 errors 提示修正输入。成型周期示例为每模 30 秒、每模 2 件，理论每小时 240 件。公式仍待独立工程复核，报价与投产前请核对实测参数。
+
+
+## Browser embeds
+
+The optional `injection-molding-calculators/widget` export provides `defineCalculator()`, `widgetOptions()` and `widgetURL()`. See the [integration guide](widgets.md) for HTML, React, Vue and Web Components. The hosted iframe needs an internet connection.
