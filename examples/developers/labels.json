@@ -598,5 +598,35 @@
   "Учебный пример. Сначала выполните расчёт и задайте допуск. Δ = SDK минус ваш результат. Данные остаются на устройстве. Формула не утверждается.",
   "تمرين افتراضي. احسب بنفسك وحدد السماحية أولًا. الفرق Δ هو ناتج SDK ناقص نتيجتك. تبقى المدخلات على جهازك ولا تُعتمد المعادلة بهذا التمرين.",
   "Bài tập giả định. Hãy tự tính và đặt dung sai trước. Δ bằng kết quả SDK trừ kết quả của bạn. Dữ liệu ở lại thiết bị. Bài tập không phê duyệt công thức."
+ ],
+ "question": [
+  "Can screw recovery finish before cooling ends?",
+  "螺杆回料能在冷却结束前完成吗？",
+  "Ist das Dosieren vor dem Ende der Kühlzeit abgeschlossen?",
+  "¿Termina la dosificación antes de que acabe el enfriamiento?",
+  "Le dosage se termine-t-il avant la fin du refroidissement ?",
+  "A dosagem termina antes do fim do resfriamento?",
+  "冷却が終わるまでに計量は完了しますか？",
+  "Il dosaggio termina prima della fine del raffreddamento?",
+  "Mal alma işlemi soğutma bitmeden tamamlanıyor mu?",
+  "냉각이 끝나기 전에 계량이 완료되나요?",
+  "Заканчивается ли набор дозы до конца охлаждения?",
+  "هل ينتهي تجهيز الجرعة قبل انتهاء التبريد؟",
+  "Trục vít có nạp đủ nhựa trước khi kết thúc làm mát không?"
+ ],
+ "exercisePrompt": [
+  "Compare both timings in C06. Check the result against your measured cycle.",
+  "用 C06 对比两种时序，再与实测周期核对。",
+  "Vergleichen Sie beide Abläufe in C06 mit der gemessenen Zykluszeit.",
+  "Compara ambas secuencias en C06 con el ciclo medido.",
+  "Comparez les deux séquences dans C06 au cycle mesuré.",
+  "Compare as duas sequências no C06 com o ciclo medido.",
+  "C06 で両方のタイミングを比較し、実測値と照合してください。",
+  "Confronta le due sequenze in C06 con il ciclo misurato.",
+  "C06 ile her iki sırayı ölçülen çevrimle karşılaştırın.",
+  "C06에서 두 방식을 비교하고 실측 주기와 대조하세요.",
+  "Сравните оба варианта в C06 с измеренным циклом.",
+  "قارن الحالتين في C06 بزمن الدورة المقاس.",
+  "So sánh hai trình tự trong C06 với chu kỳ đo được."
  ]
 }

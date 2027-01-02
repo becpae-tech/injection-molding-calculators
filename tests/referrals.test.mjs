@@ -17,3 +17,10 @@ test('download referrals respect the language and suppress query details',()=>{
  assert.equal(p.status,0,p.stderr)
  assert.deepEqual(JSON.parse(p.stdout),{'vi/hub/downloads':1})
 })
+
+test('Community reports recognize only campaign, channel and locale matches',()=>{
+ const hit='example - - [date] "GET /calculators/cycle-time/?utm_source=devto&utm_medium=community&utm_content=en&utm_campaign=cycle_review&extra=ignored HTTP/2.0" 200 50'
+ const input=[hit,hit.replace('en&','it&'),hit.replace('devto','other'),hit.replace('cycle-time','gate-size')].join('\n')
+ const p=spawnSync(process.execPath,['examples/referrals.mjs'],{encoding:'utf8',input})
+ assert.deepEqual(JSON.parse(p.stdout),{'en/C06/cycle_review/devto':1})
+})

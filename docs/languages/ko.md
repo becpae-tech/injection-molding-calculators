@@ -6,6 +6,10 @@
 
 **다시 계산** · [C03](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=ko#review-C03) · [C04](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=ko#review-C04) · [C06](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=ko#review-C06)
 
+**냉각이 끝나기 전에 계량이 완료되나요?** [C06에서 두 방식을 비교하고 실측 주기와 대조하세요.](https://becpae-tech.github.io/injection-molding-calculators/?lang=ko&tool=C06)
+
+![C06 · 냉각이 끝나기 전에 계량이 완료되나요?](../cycle-review.gif)
+
 [API 샌드박스 ↗](https://becpae-tech.github.io/injection-molding-calculators/sandbox/?lang=ko)
 
 [로컬 API 및 예제](../api.md) · `npm run api` · [MCP Server](../mcp.md) · [검증 자료](../evidence.md) · [소재 API](../materials.md)
@@ -26,7 +30,7 @@
 
 2캐비티 금형으로 5만 개를 생산할 때 사이클이 30초와 38초인 경우의 소요 일수를 비교하세요.
 
-[Python · 설치 안내](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.13/production.xlsx) · [Jupyter · 계산 예제](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.13/production.ipynb) · [CSV · 주문 예시](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.13/orders.csv)
+[Python · 설치 안내](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/production.xlsx) · [Jupyter · 계산 예제](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/production.ipynb) · [CSV · 주문 예시](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/orders.csv)
 
 ## Node.js 22+
 
@@ -36,7 +40,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.13/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [참여 방법](../../CONTRIBUTING.md)
 

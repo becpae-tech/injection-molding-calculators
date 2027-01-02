@@ -20,6 +20,12 @@ for await (const row of createInterface({input:process.stdin,crlfDelay:Infinity}
   if (!route || !query) continue
   const params = new URLSearchParams(query)
   const campaign = params.get('utm_campaign')
+  const source=params.get('utm_source')
+  if(['linkedin','reddit','devto'].includes(source)&&params.get('utm_medium')==='community'&&campaign==='cycle_review'&&params.get('utm_content')===route.lang&&route.id==='C06'){
+    const key=[route.lang,route.id,campaign,source].join('/')
+    counts.set(key,(counts.get(key)??0)+1)
+    continue
+  }
   if (params.get('utm_source')!=='github'||params.get('utm_medium')!=='referral'||
       params.get('utm_content')!==route.lang||
       !['calculator_demo','widget','readme','library','downloads'].includes(campaign)) continue

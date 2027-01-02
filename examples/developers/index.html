@@ -82,12 +82,16 @@ footer{margin:26px 0 42px}
 #verdict:not(:empty){padding:12px;background:#e8f2ff;border-inline-start:4px solid #075ba8}
 #verdict[data-state="outside"],#verdict[data-state="invalid"]{background:#fff1dc;border-color:#ac5308}
 #resources{margin-top:14px}
+#spotlight{margin-top:22px;padding:16px 20px;border-inline-start:4px solid #1370c0;background:#e5f1fe;border-radius:6px}
+#spotlight strong{font-size:19px}
+#spotlight span{flex-basis:100%}
 </style>
 </head><body>
 <header><div><a id="home"><svg viewBox="0 0 36 32" width="34" height="32" aria-hidden="true"><path d="M0 23 18 15 36 23 18 31Z" fill="#ff902c"/><path d="M0 15 18 7 36 15 18 23Z" fill="white"/><path d="M0 8 18 0 36 8 18 16Z" fill="#6ebaff"/></svg><span>SuJiao Mold</span></a><code id="version">v<!--VERSION--></code><select id="language"></select></div></header>
 <main>
 <h1 id="heading">Developer center</h1>
 <nav class="links" id="start"></nav>
+<aside id="spotlight" class="links"></aside>
 <section class="case">
 <div class="panel"><h2 id="cases"></h2><div id="choices"></div><p id="note"></p></div>
 <div class="bench" aria-live="polite">

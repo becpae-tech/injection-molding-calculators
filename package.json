@@ -1,8 +1,8 @@
 {
   "name": "injection-molding-calculators",
-  "version": "0.9.13",
+  "version": "0.9.14",
   "private": true,
-  "description": "Sixteen injection molding calculations for Node.js and browsers, with reproducible examples",
+  "description": "16 open-source injection molding calculators for mold design, part weight, shrinkage, clamping force, cycle time and production planning",
   "type": "module",
   "exports": {
     ".": {
@@ -37,7 +37,13 @@
     "plastics",
     "manufacturing",
     "cost-estimation",
-    "engineering-calculator"
+    "engineering-calculator",
+    "injection-molding-calculator",
+    "mold-shrinkage",
+    "clamping-force",
+    "cycle-time",
+    "tooling-cost",
+    "production-planning"
   ],
   "repository": {
     "type": "git",

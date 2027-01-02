@@ -188,6 +188,8 @@ function render(){
  const guide=lang==='en'?'README.md':lang==='zh-cn'?'README.zh-CN.md':'docs/languages/'+lang+'.md'
  $('start').replaceChildren(link(t.sandbox,sandbox('C03')),link(t.embed,demo+'?builder=1&lang='+lang),link(t.guide,root+guide),link('GitHub',repo),link('v'+data.version,repo+'/releases/tag/v'+data.version))
  $('start').firstChild.className='primary'
+ $('spotlight').replaceChildren(create('strong',t.question),create('span',t.exercisePrompt),
+  link('C06 · '+t.C06,demo+'?lang='+lang+'&tool=C06'),link(t.practice,'#review-C06'))
  $('help').replaceChildren(link(t.help,root+'CONTRIBUTING.md'),link(t.criteria+' · v1.0',root+'docs/stable.md'),link(t.evidence+' · C02 / C12',root+'docs/evidence.md'))
  $('sdk').replaceChildren(...Object.entries({'JavaScript / TypeScript':'docs/sdk.md','Python · Excel · Jupyter':'python/README.md','HTML · React · Vue':'docs/widgets.md','REST API':'docs/api.md','MCP':'docs/mcp.md'}).map(([label,path])=>link(label,root+path)))
  $('choices').replaceChildren(...data.cases.map((c,i)=>{

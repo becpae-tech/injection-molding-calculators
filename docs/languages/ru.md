@@ -6,6 +6,10 @@
 
 **Пересчитать** · [C03](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=ru#review-C03) · [C04](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=ru#review-C04) · [C06](https://becpae-tech.github.io/injection-molding-calculators/developers/?lang=ru#review-C06)
 
+**Заканчивается ли набор дозы до конца охлаждения?** [Сравните оба варианта в C06 с измеренным циклом.](https://becpae-tech.github.io/injection-molding-calculators/?lang=ru&tool=C06)
+
+![C06 · Заканчивается ли набор дозы до конца охлаждения?](../cycle-review.gif)
+
 [Песочница API ↗](https://becpae-tech.github.io/injection-molding-calculators/sandbox/?lang=ru)
 
 [Локальный API и примеры](../api.md) · `npm run api` · [MCP Server](../mcp.md) · [Проверка](../evidence.md) · [API материалов](../materials.md)
@@ -26,7 +30,7 @@
 
 Сравните сроки выпуска 50 000 деталей в двухгнёздной форме при циклах 30 и 38 секунд.
 
-[Python · Инструкция по установке](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.13/production.xlsx) · [Jupyter · Пример расчёта](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.13/production.ipynb) · [CSV · Примеры заказов](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.13/orders.csv)
+[Python · Инструкция по установке](../../python/README.md) · [Excel · C01–C16](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/production.xlsx) · [Jupyter · Пример расчёта](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/production.ipynb) · [CSV · Примеры заказов](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/orders.csv)
 
 ## Node.js 22+
 
@@ -36,7 +40,7 @@ node examples/compare.mjs
 node --test tests/calculators.test.mjs
 ```
 
-[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.13/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
+[demo.html](https://github.com/becpae-tech/injection-molding-calculators/releases/download/v0.9.14/demo.html) · [C01–C16](../formulas.md) · [Apache-2.0](../../LICENSE)
 
 ## [Как принять участие](../../CONTRIBUTING.md)
 

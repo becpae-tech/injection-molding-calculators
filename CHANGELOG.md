@@ -1,5 +1,9 @@
 # Changes
 
+## 0.9.14
+
+Explore the same two-cavity cycle with overlapping or sequential recovery. All 13 guides now include a calculator recording and a direct link to the exercise.
+
 ## 0.9.13
 
 Check 13 localized hubs, the developer center and sandbox against the release in your checkout. The full check covers 249 public URLs.
