@@ -4,6 +4,8 @@ import {spawnSync} from 'node:child_process'
 import {catalog,planExample,release} from '../service/catalog.mjs'
 import {run,plan,convertUnits} from '../service/run.mjs'
 
+import {materialRoutes} from '../service/materials.mjs'
+
 const rpc=(id,method,params={})=>({jsonrpc:'2.0',id,method,params})
 const clientInfo={name:'smoke',version:'1'}
 const init=(protocolVersion='2025-11-25')=>rpc(1,'initialize',{protocolVersion,clientInfo,capabilities:{}})
@@ -17,17 +19,17 @@ function exchange(...lines){
 }
 const call=(id,name,args,_meta)=>rpc(id,'tools/call',{name,arguments:args,_meta})
 const units={pair:'in:mm',value:2}
-test('stdio exposes 18 distinct, read-only tools with SDK-equivalent results',()=>{
- const samples=[...catalog.map(m=>[m.name,m.example,run(m.id,m.example)]),
+test('stdio exposes 22 distinct, read-only tools with SDK-equivalent results',()=>{
+ const samples=[...materialRoutes.map(r=>[r.name,r.example,r.call(r.example)]),...catalog.map(m=>[m.name,m.example,run(m.id,m.example)]),
   ['estimate_production_plan',planExample,plan(planExample)],['convert_molding_units',units,convertUnits(units)]]
  const [hello,list,...calls]=exchange(init(),ready,rpc(2,'tools/list'),...samples.map(([name,input],i)=>call(3+i,name,input)))
  assert.equal(hello.result.serverInfo.version,release)
  assert.equal(hello.result.protocolVersion,'2025-11-25')
  const tools=list.result.tools
- assert.equal(new Set(tools.map(t=>t.name)).size,18)
+ assert.equal(new Set(tools.map(t=>t.name)).size,22)
  assert.deepEqual(tools.map(t=>t.name),samples.map(s=>s[0]))
  assert.ok(tools.every(t=>t.annotations.readOnlyHint&&!t.annotations.openWorldHint&&t.inputSchema.type==='object'))
- assert.equal(calls.length,18)
+ assert.equal(calls.length,22)
  samples.forEach(([name,,expected],i)=>{
   const {result,id}=calls[i]
   assert.equal(id,i+3)
@@ -61,7 +63,7 @@ test('per-request metadata, discovery, protocol mismatch and tool call',()=>{
   rpc(2,'server/discover',{_meta}),rpc(3,'tools/list',{_meta}),call(4,'convert_molding_units',units,_meta))
  assert.equal(bad.error.code,-32022)
  assert.deepEqual(discover.result.supportedVersions,[_meta[version]])
- assert.equal(list.result.tools.length,18)
+ assert.equal(list.result.tools.length,22)
  assert.equal(response.result.resultType,'complete')
  assert.deepEqual(response.result.structuredContent,convertUnits(units))
 })

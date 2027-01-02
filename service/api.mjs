@@ -5,9 +5,12 @@ import {resolve} from 'node:path'
 import {catalog,release,planSchema,planExample,conversionSchema} from './catalog.mjs'
 import {run,plan,invalid,batch,batchSchema,convertUnits,notice} from './run.mjs'
 
+import {lists,materialRoutes} from './materials.mjs'
+
 const prefix='/api/v1/'
 export const routes=[
  {path:'plan',title:'Production plan',schema:planSchema,example:planExample,method:notice,call:plan},
+ ...materialRoutes,
  ...catalog.map(model=>({...model,path:'calculate/'+model.slug,call:x=>run(model.id,x)})),
  {path:'convert',title:'Unit conversion',method:'Choose a source:target pair. The calculators accept metric values.',schema:conversionSchema,example:{pair:'in:mm',value:1},call:convertUnits},
  {path:'batch',title:'Batch calculations',method:'Up to 32 independent inputs. Check allValid and each result.',schema:batchSchema,
@@ -16,6 +19,10 @@ export const routes=[
 const json=schema=>({'application/json':{schema}})
 const paths={[prefix+'calculators']:{get:{summary:'List the sixteen calculators',operationId:'catalog',responses:{
  200:{description:'Inputs, units, review state and example per calculator',content:json({type:'array',items:{type:'object'}})}}}}}
+for(const [name,rows] of Object.entries(lists)){
+ paths[prefix+name]={get:{summary:'List '+name+' with reference conditions',operationId:name,
+  responses:{200:{description:'Screening references. Null means unavailable.',content:{'application/json':{schema:{type:'array',items:{type:'object'}},example:rows}}}}}}
+}
 for(const r of routes){
  const example=r.call(r.example)
  if(!example.valid)throw Error('Invalid example for '+r.path+' '+JSON.stringify(example.errors))
@@ -52,6 +59,7 @@ export function createAPI({limit=120}={}){
     if(files.has(path)){const [type,data]=files.get(path);return send(200,data,type)}
     if(path==='/openapi.json')return send(200,spec)
     if(path===prefix+'calculators')return send(200,catalog)
+    for(const [key,values] of Object.entries(lists))if(path===prefix+key)return send(200,values)
    }
    const route=routes.find(r=>prefix+r.path===path)
    if(!route)return fail(404,'NOT_FOUND','Unknown endpoint')

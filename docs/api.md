@@ -4,6 +4,8 @@ Use Node.js 22 or newer. From the extracted source directory run `npm run api`. 
 
 This local tool binds to 127.0.0.1. Do not expose it as an unauthenticated internet service. Use a server-side client or the built-in page. Browser requests from other origins are rejected. POST accepts UTF-8 JSON up to 64 KiB, with a shared limit of 120 POST requests per minute per process. Data stays in memory for the request.
 
+See [materials and tooling](materials.md) for resin and steel catalogs and four material tools.
+
 ## Try it
 
 ```sh

@@ -32,6 +32,7 @@ function select(path,op){
  clear()
 }
 const summaryLabels={
+ minMm:'Min cavity (mm)',maxMm:'Max cavity (mm)',shots:'Expected shots',blankKg:'Stock (kg)',stockUSD:'Stock (USD)',
  cavityMm:'Cavity dimension (mm)',partG:'Part weight (g)',resinKg:'Resin order (kg)',
  coolingAfterHoldS:'Cooling after hold (s)',cycleS:'Cycle (s)',theoreticalUPH:'Theoretical parts/h',
  goodUPH:'Good parts/h',clampKN:'Clamp target (kN)',toolUSD:'Tooling (USD)',
@@ -42,6 +43,15 @@ function show(data){
  const results=$('#results')
  const fields=data.summary||data.results||(data.to?{value:data.value}:null)
  if(!fields)$('#raw').open=true
+ if(data.grade)results.append(element('p',data.grade.grade||data.grade.name))
+ for(const c of data.candidates||[]){
+  const a=element('a',c.name+' ↗')
+  a.href=c.url
+  a.target='_blank'
+  a.rel='noopener noreferrer'
+  results.append(element('p',''))
+  results.lastChild.append(a)
+ }
  for(const [key,v] of Object.entries(fields||{})){
   const row=element('div',data.summary?summaryLabels[key]||key:key)
   const unit=data.units?.[key]||data.to||''

@@ -1,0 +1,846 @@
+{
+  "resins": [
+    {
+      "slug": "abs",
+      "code": "ABS",
+      "family": "commodity",
+      "grade": "Terluran GP-22",
+      "glassPct": null,
+      "densityGcm3": 1.04,
+      "densityBasis": "ISO 1183",
+      "shrinkagePct": {
+        "range": [
+          0.4,
+          0.7
+        ],
+        "flow": null,
+        "cross": null,
+        "conditions": "ISO 294-4 · range"
+      },
+      "meltC": [
+        220,
+        260
+      ],
+      "moldC": [
+        30,
+        80
+      ],
+      "drying": "80 °C · 2–4 h",
+      "sources": [
+        "https://plastore.it/cgi2018/file818/4566_abs%20terluran%20gp22.pdf"
+      ],
+      "url": "https://sujiaomoju.com/materials/abs/"
+    },
+    {
+      "slug": "pp",
+      "code": "PP",
+      "family": "commodity",
+      "grade": "PPH 9020",
+      "glassPct": null,
+      "densityGcm3": 0.905,
+      "densityBasis": "ISO 1183",
+      "shrinkagePct": null,
+      "meltC": null,
+      "moldC": null,
+      "drying": null,
+      "sources": [
+        "https://polymers.totalenergies.com/sites/g/files/wompnd5016/files/site_collection_documents/Technical%20Datasheets/PPH_9020.pdf#page=1"
+      ],
+      "url": "https://sujiaomoju.com/materials/pp/"
+    },
+    {
+      "slug": "hdpe",
+      "code": "HDPE",
+      "family": "commodity",
+      "grade": "Hostalen GD 7255 LS",
+      "glassPct": null,
+      "densityGcm3": 0.955,
+      "densityBasis": "Method not specified on product page",
+      "shrinkagePct": null,
+      "meltC": [
+        180,
+        250
+      ],
+      "moldC": null,
+      "drying": null,
+      "sources": [
+        "https://www.lyondellbasell.com/en/polymers/p/Hostalen-GD-7255-LS/db60fcc7-69ea-462a-b4c3-bef041f43a3e"
+      ],
+      "url": "https://sujiaomoju.com/materials/hdpe/"
+    },
+    {
+      "slug": "ldpe",
+      "code": "LDPE",
+      "family": "commodity",
+      "grade": "Lupolen 1800 H",
+      "glassPct": null,
+      "densityGcm3": 0.919,
+      "densityBasis": "Method not specified on product page",
+      "shrinkagePct": null,
+      "meltC": [
+        180,
+        230
+      ],
+      "moldC": null,
+      "drying": null,
+      "sources": [
+        "https://www.lyondellbasell.com/en/polymers/p/Lupolen-1800H/ed818e9b-8403-4d58-af91-b223f62404ad"
+      ],
+      "url": "https://sujiaomoju.com/materials/ldpe/"
+    },
+    {
+      "slug": "gpps",
+      "code": "GPPS",
+      "family": "commodity",
+      "grade": "Styrolution PS 1700",
+      "glassPct": null,
+      "densityGcm3": 1.04,
+      "densityBasis": "ASTM D792",
+      "shrinkagePct": {
+        "range": [
+          0.4,
+          0.7
+        ],
+        "flow": null,
+        "cross": null,
+        "conditions": "ASTM D955 · 0.004–0.007 in/in × 100"
+      },
+      "meltC": [
+        182.2,
+        273.9
+      ],
+      "moldC": [
+        37.8,
+        82.2
+      ],
+      "drying": null,
+      "sources": [
+        "https://eshop.ineos-styrolution.com/Product/GPPS_Styrolution-PS-1700_SKU200300060597.html?SKU=200300060597&SelectedRegion=Region_America"
+      ],
+      "url": "https://sujiaomoju.com/materials/gpps/"
+    },
+    {
+      "slug": "hips",
+      "code": "HIPS",
+      "family": "commodity",
+      "grade": "Styrolution PS 486N",
+      "glassPct": null,
+      "densityGcm3": 1.04,
+      "densityBasis": "ISO 1183",
+      "shrinkagePct": {
+        "range": [
+          0.4,
+          0.7
+        ],
+        "flow": null,
+        "cross": null,
+        "conditions": "ISO 294-4 · linear range"
+      },
+      "meltC": [
+        180,
+        260
+      ],
+      "moldC": [
+        10,
+        60
+      ],
+      "drying": null,
+      "sources": [
+        "https://www.colak.com.tr/pdf/Styrolution%20486N.pdf#page=2"
+      ],
+      "url": "https://sujiaomoju.com/materials/hips/"
+    },
+    {
+      "slug": "pvc",
+      "code": "PVC",
+      "family": "commodity",
+      "grade": "KI-100RFG · grey rigid PVC",
+      "glassPct": null,
+      "densityGcm3": null,
+      "densityBasis": "Specific gravity only · ASTM D792",
+      "shrinkagePct": null,
+      "meltC": null,
+      "moldC": null,
+      "drying": null,
+      "sources": [
+        "https://www.ddevgroup.in/storage/grade-pdfs/345/KI%20-%20100FG.pdf#page=1"
+      ],
+      "url": "https://sujiaomoju.com/materials/pvc/"
+    },
+    {
+      "slug": "pc",
+      "code": "PC",
+      "family": "engineering",
+      "grade": "Makrolon 2405",
+      "glassPct": null,
+      "densityGcm3": 1.2,
+      "densityBasis": "ISO 1183-1",
+      "shrinkagePct": {
+        "range": null,
+        "flow": 0.65,
+        "cross": 0.7,
+        "conditions": "ISO 294-4 · 60 × 60 × 2 mm, 500 bar"
+      },
+      "meltC": [
+        280,
+        320
+      ],
+      "moldC": [
+        80,
+        120
+      ],
+      "drying": "120 °C · verify time",
+      "sources": [
+        "https://solutions.covestro.com/-/media/covestro/solution-center/brands/downloads/imported/1556890162.pdf?hash=4538B825BBCADC504954ECE71542DA4F&rev=ef26685eee5640b28a80d6a30b5833cc#page=7"
+      ],
+      "url": "https://sujiaomoju.com/materials/pc/"
+    },
+    {
+      "slug": "pc-abs",
+      "code": "PC+ABS",
+      "family": "engineering",
+      "grade": "Bayblend FR3010",
+      "glassPct": null,
+      "densityGcm3": 1.18,
+      "densityBasis": "ISO 1183-1",
+      "shrinkagePct": {
+        "range": [
+          0.5,
+          0.7
+        ],
+        "flow": null,
+        "cross": null,
+        "conditions": "Parallel and normal · ISO 2577 based, 150 × 105 × 3 mm, 240 °C melt, 80 °C mold"
+      },
+      "meltC": null,
+      "moldC": [
+        60,
+        90
+      ],
+      "drying": "80 °C · 4 h, dry air",
+      "sources": [
+        "https://solutions.covestro.com/fr/products/bayblend/bayblend-fr3010_000000000000800632",
+        "https://www.covestro.com/en/products/bayblend-fr3010-00800632"
+      ],
+      "url": "https://sujiaomoju.com/materials/pc-abs/"
+    },
+    {
+      "slug": "pa6",
+      "code": "PA6",
+      "family": "engineering",
+      "grade": "Ultramid B3S",
+      "glassPct": null,
+      "densityGcm3": 1.13,
+      "densityBasis": "ISO 1183",
+      "shrinkagePct": {
+        "range": null,
+        "flow": 0.9,
+        "cross": 0.9,
+        "conditions": "ISO 294-4 · parallel / normal to flow"
+      },
+      "meltC": [
+        250,
+        270
+      ],
+      "moldC": [
+        40,
+        60
+      ],
+      "drying": "80 °C · 4 h, dry air",
+      "sources": [
+        "https://download.basf.com/p1/8a8082587fd4b608017fd65d6e0d5a4d/en/ULTRAMID%253Csup%253E%25C2%25AE%253Csup%253E_B3S#page=2",
+        "https://download.basf.com/p1/8a8081c57fd4b609017fd636717a3e69/en/ULTRAMID%253Csup%253E%25C2%25AE%253Csup%253E_B3S#page=2"
+      ],
+      "url": "https://sujiaomoju.com/materials/pa6/"
+    },
+    {
+      "slug": "pa66",
+      "code": "PA66",
+      "family": "engineering",
+      "grade": "Ultramid A3K",
+      "glassPct": null,
+      "densityGcm3": 1.13,
+      "densityBasis": "ISO 1183",
+      "shrinkagePct": {
+        "range": null,
+        "flow": 1.5,
+        "cross": 1.8,
+        "conditions": "ISO 294-4 · parallel / normal"
+      },
+      "meltC": [
+        280,
+        300
+      ],
+      "moldC": [
+        60,
+        80
+      ],
+      "drying": "80 °C · 4 h",
+      "sources": [
+        "https://download.basf.com/p1/8a8082587fd4b608017fd64127506d71/en/ULTRAMID%3Csup%3E%C2%AE%3Csup%3E_A3K#page=2",
+        "https://download.basf.com/p1/8a8082587fd4b608017fd64108ab6d3b/en/ULTRAMID%25C2%25AE_A3K#page=2"
+      ],
+      "url": "https://sujiaomoju.com/materials/pa66/"
+    },
+    {
+      "slug": "pom",
+      "code": "POM",
+      "family": "engineering",
+      "grade": "Delrin 900P NC010",
+      "glassPct": null,
+      "densityGcm3": 1.42,
+      "densityBasis": "ISO 1183",
+      "shrinkagePct": {
+        "range": null,
+        "flow": 1.9,
+        "cross": 1.9,
+        "conditions": "ISO 294-4 · parallel / normal · 2 mm"
+      },
+      "meltC": [
+        210,
+        220
+      ],
+      "moldC": [
+        80,
+        100
+      ],
+      "drying": "80 °C · 2–4 h, desiccant",
+      "sources": [
+        "https://hongrunplastics.com/public/uploads/images/20260126/DELRIN%20900P%20NC010.pdf#page=1"
+      ],
+      "url": "https://sujiaomoju.com/materials/pom/"
+    },
+    {
+      "slug": "pmma",
+      "code": "PMMA",
+      "family": "engineering",
+      "grade": "PLEXIGLAS 8N plus",
+      "glassPct": null,
+      "densityGcm3": 1.19,
+      "densityBasis": "ISO 1183",
+      "shrinkagePct": null,
+      "meltC": [
+        220,
+        260
+      ],
+      "moldC": [
+        60,
+        90
+      ],
+      "drying": null,
+      "sources": [
+        "https://www.plexiglas-polymers.com/en/plexiglas-8n?cid=21071&file=files%2Fassets%2F04-molding_compounds%2Fplexiglas-polymers%2Fdownloads%2Fen%2Fproduct-information%2FPLEXIGLAS%2F8N%2FPLEXIGLAS_8N_plus_ISO_E.pdf#page=2"
+      ],
+      "url": "https://sujiaomoju.com/materials/pmma/"
+    },
+    {
+      "slug": "pbt",
+      "code": "PBT",
+      "family": "engineering",
+      "grade": "Ultradur B 4520",
+      "glassPct": null,
+      "densityGcm3": 1.3,
+      "densityBasis": "ISO 1183",
+      "shrinkagePct": {
+        "range": null,
+        "flow": 1.7,
+        "cross": 1.7,
+        "conditions": "ISO 294-4 · parallel / normal"
+      },
+      "meltC": [
+        250,
+        275
+      ],
+      "moldC": [
+        40,
+        70
+      ],
+      "drying": "80–120 °C · 4 h",
+      "sources": [
+        "https://download.basf.com/p1/8a8082587fd4b608017fd665c21c2622/en/ULTRADUR%25C2%25AE_B4520",
+        "https://download.basf.com/p1/8a8081c57fd4b609017fd62e21255407/en/ULTRADUR%25C2%25AE_B4520#page=2"
+      ],
+      "url": "https://sujiaomoju.com/materials/pbt/"
+    },
+    {
+      "slug": "pet",
+      "code": "PET",
+      "family": "engineering",
+      "grade": "Rynite 530 BK503 · GF30",
+      "glassPct": 30,
+      "densityGcm3": 1.56,
+      "densityBasis": "ISO 1183",
+      "shrinkagePct": {
+        "range": null,
+        "flow": 0.3,
+        "cross": 0.9,
+        "conditions": "Parallel / normal · ISO 294-4, 2577. Excludes post-molding shrinkage."
+      },
+      "meltC": [
+        280,
+        300
+      ],
+      "moldC": [
+        110,
+        130
+      ],
+      "drying": "120 °C · 4–6 h",
+      "sources": [
+        "https://www.engpolymer.co.kr/Product/Rynite-22/Rynite%C2%AE%20530%20BK503-en-inj.pdf#page=1",
+        "https://hongrunplastics.com/public/uploads/images/20250611/Celanese%20PET%20Rynite%20530%20BK503.pdf#page=1"
+      ],
+      "url": "https://sujiaomoju.com/materials/pet/"
+    },
+    {
+      "slug": "pa66-gf30",
+      "code": "PA66-GF30",
+      "family": "glass-filled",
+      "grade": "Ultramid A3EG6 EQ",
+      "glassPct": 30,
+      "densityGcm3": 1.363,
+      "densityBasis": "ISO 1183",
+      "shrinkagePct": {
+        "range": null,
+        "flow": 0.5,
+        "cross": 1.1,
+        "conditions": "ISO 294-4 · parallel / normal to flow"
+      },
+      "meltC": [
+        280,
+        300
+      ],
+      "moldC": [
+        80,
+        90
+      ],
+      "drying": "80 °C · 4 h, dry air",
+      "sources": [
+        "https://download.basf.com/p1/8a8081c57fd4b609017fd64c074e53cf/en/ULTRAMID%253Csup%253E%25C2%25AE%253Csup%253E_A3EG6_EQ#page=2",
+        "https://download.basf.com/p1/8a8081c57fd4b609017fd663e99d3c9d/en/ULTRAMID%25C2%25AE_A3EG6_EQ#page=2"
+      ],
+      "url": "https://sujiaomoju.com/materials/pa66-gf30/"
+    },
+    {
+      "slug": "pa6-gf30",
+      "code": "PA6-GF30",
+      "family": "glass-filled",
+      "grade": "Ultramid B3WG6",
+      "glassPct": 30,
+      "densityGcm3": 1.36,
+      "densityBasis": "ISO 1183",
+      "shrinkagePct": {
+        "range": null,
+        "flow": 0.3,
+        "cross": 0.75,
+        "conditions": "ISO 294-4 · parallel / normal to flow"
+      },
+      "meltC": [
+        270,
+        290
+      ],
+      "moldC": [
+        80,
+        90
+      ],
+      "drying": "80 °C · 4 h, dry air",
+      "sources": [
+        "https://download.basf.com/p1/8a8082587fd4b608017fd6359910221b/en/ULTRAMID%C2%AE_B3WG6#page=2",
+        "https://download.basf.com/p1/8a8081c57fd4b609017fd65b481a6d6c/en/ULTRAMID%253Csup%253E%25C2%25AE%253Csup%253E_B3WG6#page=2"
+      ],
+      "url": "https://sujiaomoju.com/materials/pa6-gf30/"
+    },
+    {
+      "slug": "pp-gf30",
+      "code": "PP-GF30",
+      "family": "glass-filled",
+      "grade": "HOSTACOM FPP 30GFC NAT",
+      "glassPct": 30,
+      "densityGcm3": 1.13,
+      "densityBasis": "Method A · standard unspecified",
+      "shrinkagePct": null,
+      "meltC": [
+        220,
+        260
+      ],
+      "moldC": [
+        30,
+        60
+      ],
+      "drying": "80 °C · 2–3 h",
+      "sources": [
+        "https://www.lyondellbasell.com/en/polymers/p/HOSTACOM-FPP-30GFC-NAT/2a9ce44f-f05f-447e-920b-28f8e40b4e1d"
+      ],
+      "url": "https://sujiaomoju.com/materials/pp-gf30/"
+    },
+    {
+      "slug": "pbt-gf30",
+      "code": "PBT-GF30",
+      "family": "glass-filled",
+      "grade": "Ultradur LUX B 4300 G6",
+      "glassPct": 30,
+      "densityGcm3": 1.54,
+      "densityBasis": "ISO 1183",
+      "shrinkagePct": {
+        "range": null,
+        "flow": 0.55,
+        "cross": 1.2,
+        "conditions": "ISO 294-4 · parallel / normal to flow"
+      },
+      "meltC": [
+        250,
+        270
+      ],
+      "moldC": [
+        60,
+        100
+      ],
+      "drying": "80–120 °C · 4 h, maximum moisture 0.04%",
+      "sources": [
+        "https://download.basf.com/p1/8a8082587fd4b608017fd64a2c713c46/en/ULTRADUR%25C2%25AE_LUX_B4300_G6#page=2",
+        "https://download.basf.com/p1/8a8081c57fd4b609017fd6488773508d/en/ULTRADUR%253Csup%253E%25C2%25AE%253Csup%253E_LUX_B4300_G6#page=2"
+      ],
+      "url": "https://sujiaomoju.com/materials/pbt-gf30/"
+    },
+    {
+      "slug": "tpu",
+      "code": "TPU",
+      "family": "elastomer",
+      "grade": "Desmopan 9385A GMP",
+      "glassPct": null,
+      "densityGcm3": 1.12,
+      "densityBasis": "ISO 1183-1",
+      "shrinkagePct": null,
+      "meltC": [
+        205,
+        225
+      ],
+      "moldC": [
+        20,
+        40
+      ],
+      "drying": "80–110 °C · verify time",
+      "sources": [
+        "https://solutions.covestro.com/en/products/desmopan/desmopan-9385a-gmp_000000000084876860"
+      ],
+      "url": "https://sujiaomoju.com/materials/tpu/"
+    },
+    {
+      "slug": "tpe",
+      "code": "TPE",
+      "family": "elastomer",
+      "grade": "THERMOLAST K TC7MLZ",
+      "glassPct": null,
+      "densityGcm3": 1.1,
+      "densityBasis": "DIN EN ISO 1183-1",
+      "shrinkagePct": null,
+      "meltC": null,
+      "moldC": null,
+      "drying": null,
+      "sources": [
+        "https://pdb.kraiburg-tpe.com/tpepdb/pdf?cid=1347&datasheetmode=datasheet&l=en#page=2"
+      ],
+      "url": "https://sujiaomoju.com/materials/tpe/"
+    },
+    {
+      "slug": "tpv",
+      "code": "TPV",
+      "family": "elastomer",
+      "grade": "Santoprene 101-64",
+      "glassPct": null,
+      "densityGcm3": 0.97,
+      "densityBasis": "ISO 1183",
+      "shrinkagePct": null,
+      "meltC": [
+        165,
+        265
+      ],
+      "moldC": [
+        20,
+        80
+      ],
+      "drying": "82 °C · 3 h, dehumidified dryer",
+      "sources": [
+        "https://45354656.fs1.hubspotusercontent-na1.net/hubfs/45354656/Materials%20PDFs/santoprene-101-64-gb.pdf#page=2"
+      ],
+      "url": "https://sujiaomoju.com/materials/tpv/"
+    },
+    {
+      "slug": "lsr",
+      "code": "LSR",
+      "family": "elastomer",
+      "grade": "ELASTOSIL LR 3003/50 A/B",
+      "glassPct": null,
+      "densityGcm3": 1.13,
+      "densityBasis": "DIN EN ISO 1183-1 A · cured",
+      "shrinkagePct": null,
+      "meltC": null,
+      "moldC": null,
+      "drying": null,
+      "sources": [
+        "https://coler.co.uk/wp-content/uploads/2024/01/59-ELASTOSIL-LR-300350-AB-en-2021.07.01-v8.pdf#page=2"
+      ],
+      "url": "https://sujiaomoju.com/materials/lsr/"
+    },
+    {
+      "slug": "peek",
+      "code": "PEEK",
+      "family": "specialty",
+      "grade": "VICTREX 450G",
+      "glassPct": null,
+      "densityGcm3": 1.3,
+      "densityBasis": "Crystalline · ISO 1183",
+      "shrinkagePct": {
+        "range": null,
+        "flow": 0.9,
+        "cross": 1.3,
+        "conditions": "ISO 294-4 · flow / transverse"
+      },
+      "meltC": null,
+      "moldC": [
+        170,
+        200
+      ],
+      "drying": "150 °C · 3 h or 120 °C · 5 h",
+      "sources": [
+        "https://www.victrex.com/-/media/downloads/datasheets/victrex_tds_450g.pdf?rev=-1#page=2"
+      ],
+      "url": "https://sujiaomoju.com/materials/peek/"
+    }
+  ],
+  "steels": [
+    {
+      "slug": "p20",
+      "code": "P20",
+      "family": "pre-hardened-steel",
+      "name": "P20 Mold Steel",
+      "densityGcm3": 7.85,
+      "densityBasis": "AZoM P20 reference",
+      "delivery": "280–325 HB · 1.2311 stock",
+      "working": null,
+      "sources": [
+        "https://www.azom.com/article.aspx?ArticleID=6239",
+        "https://rt-oem.meusburger.com/image-optimizer/prod/cms/333412/uploads/2026/06/DOC_PRO_LEA_Materialqualitaeten_SEN_AIN_V1-21.pdf#page=18"
+      ],
+      "url": "https://sujiaomoju.com/mold-steel/pre-hardened-steel/p20/"
+    },
+    {
+      "slug": "718h",
+      "code": "718H",
+      "family": "pre-hardened-steel",
+      "name": "718H Mold Steel",
+      "densityGcm3": 7.8,
+      "densityBasis": "ASSAB 718 HH · 20 °C only",
+      "delivery": "340–380 HB · 718 HH only",
+      "working": null,
+      "sources": [
+        "https://www.assab.com/app/uploads/sites/199/2024/05/ASSAB_718HH-EN.pdf#page=3"
+      ],
+      "url": "https://sujiaomoju.com/mold-steel/pre-hardened-steel/718h/"
+    },
+    {
+      "slug": "2738",
+      "code": "1.2738",
+      "family": "pre-hardened-steel",
+      "name": "1.2738 Pre-Hardened Steel",
+      "densityGcm3": 7.8,
+      "densityBasis": "718 HH product example · 20 °C",
+      "delivery": "280–325 HB · Meusburger",
+      "working": null,
+      "sources": [
+        "https://rt-oem.meusburger.com/image-optimizer/prod/cms/281126/uploads/2025/07/12738-Werkstoff-Datenblatt_Material-datasheet.pdf#page=1",
+        "https://www.assab.com/app/uploads/sites/199/2024/05/ASSAB_718HH-EN.pdf#page=3"
+      ],
+      "url": "https://sujiaomoju.com/mold-steel/pre-hardened-steel/2738/"
+    },
+    {
+      "slug": "nak80",
+      "code": "NAK80",
+      "family": "mirror-finish-steel",
+      "name": "NAK80 Mirror Steel",
+      "densityGcm3": 7.8,
+      "densityBasis": "FUTABA · NAK80",
+      "delivery": "Approx. 40 HRC · pre-hardened",
+      "working": "Approx. 40 HRC · supplied",
+      "sources": [
+        "https://www.daido.co.jp/products/tool/nak80/pdf/en/nak55_80.pdf#page=1",
+        "https://www.fjthai.com/catalog/FUTABA_red.pdf#page=84"
+      ],
+      "url": "https://sujiaomoju.com/mold-steel/mirror-finish-steel/nak80/"
+    },
+    {
+      "slug": "pak90",
+      "code": "PAK90",
+      "family": "mirror-finish-steel",
+      "name": "PAK90 Mold Steel",
+      "densityGcm3": null,
+      "densityBasis": "Original datasheet required",
+      "delivery": null,
+      "working": null,
+      "sources": [
+        "https://www.daido.co.jp/en/products/tool/list/index.html"
+      ],
+      "url": "https://sujiaomoju.com/mold-steel/mirror-finish-steel/pak90/"
+    },
+    {
+      "slug": "corrax",
+      "code": "Corrax",
+      "family": "mirror-finish-steel",
+      "name": "Uddeholm Corrax",
+      "densityGcm3": 7.7,
+      "densityBasis": "Uddeholm · 20 °C, aged ~46 HRC",
+      "delivery": "~34 HRC · solution treated",
+      "working": "Up to 50 HRC · aged",
+      "sources": [
+        "https://www.uddeholm.com/app/uploads/sites/242/2024/05/Tech-Uddeholm-Corrax-EN-.pdf#page=3"
+      ],
+      "url": "https://sujiaomoju.com/mold-steel/mirror-finish-steel/corrax/"
+    },
+    {
+      "slug": "h13",
+      "code": "H13",
+      "family": "hardened-hot-work-steel",
+      "name": "H13 Hot-Work Tool Steel",
+      "densityGcm3": 7.8,
+      "densityBasis": "Metalitec · H13",
+      "delivery": "≤230 HB · Meusburger 1.2344",
+      "working": null,
+      "sources": [
+        "https://metalitec.zriha.com/en/raw-materials/h13-annealed",
+        "https://rt-oem.meusburger.com/image-optimizer/prod/cms/281026/uploads/2025/07/12344-Werkstoff-Datenblatt_Material-datasheet.pdf#page=1",
+        "https://www.proterial.com/e/yss/search/hot_work.html"
+      ],
+      "url": "https://sujiaomoju.com/mold-steel/hardened-hot-work-steel/h13/"
+    },
+    {
+      "slug": "skd61",
+      "code": "SKD61",
+      "family": "hardened-hot-work-steel",
+      "name": "SKD61 Tool Steel",
+      "densityGcm3": 7.75,
+      "densityBasis": "MISUMI specific gravity basis",
+      "delivery": null,
+      "working": null,
+      "sources": [
+        "https://in.misumi-ec.com/pdf/tech/mech/p2797.pdf#page=1",
+        "https://www.proterial.com/e/yss/search/hot_work.html"
+      ],
+      "url": "https://sujiaomoju.com/mold-steel/hardened-hot-work-steel/skd61/"
+    },
+    {
+      "slug": "8407",
+      "code": "8407 Supreme",
+      "family": "hardened-hot-work-steel",
+      "name": "ASSAB 8407 Supreme",
+      "densityGcm3": 7.8,
+      "densityBasis": "ASSAB Supreme · 20 °C",
+      "delivery": null,
+      "working": null,
+      "sources": [
+        "https://www.assab.com/app/uploads/sites/199/2024/05/ASSAB_8407_Supreme-EN.pdf#page=5"
+      ],
+      "url": "https://sujiaomoju.com/mold-steel/hardened-hot-work-steel/8407/"
+    },
+    {
+      "slug": "dac",
+      "code": "DAC",
+      "family": "hardened-hot-work-steel",
+      "name": "Proterial DAC Tool Steel",
+      "densityGcm3": null,
+      "densityBasis": "Request DAC mill data",
+      "delivery": null,
+      "working": null,
+      "sources": [
+        "https://www.proterial.com/e/yss/search/dac.html",
+        "https://www.proterial.com/e/yss/search/hot_work.html"
+      ],
+      "url": "https://sujiaomoju.com/mold-steel/hardened-hot-work-steel/dac/"
+    },
+    {
+      "slug": "s136",
+      "code": "S136",
+      "family": "stainless-mold-steel",
+      "name": "S136 Stainless Mold Steel",
+      "densityGcm3": 7.8,
+      "densityBasis": "Cybertools comparison only",
+      "delivery": null,
+      "working": null,
+      "sources": [
+        "https://www.cybertoolsltd.co.uk/wp-content/uploads/2024/08/Optiflo-Materials.pdf#page=1",
+        "https://www.uddeholm.com/app/uploads/sites/242/2024/05/Tech-Uddeholm-Stavax-ESR-EN.pdf#page=4"
+      ],
+      "url": "https://sujiaomoju.com/mold-steel/stainless-mold-steel/s136/"
+    },
+    {
+      "slug": "420ss",
+      "code": "420 SS",
+      "family": "stainless-mold-steel",
+      "name": "AISI 420 Stainless Steel",
+      "densityGcm3": 7.7,
+      "densityBasis": "GNEE · 420",
+      "delivery": null,
+      "working": null,
+      "sources": [
+        "https://www.chinastainless-steel.com/uploads/39866/files/420-Stainless-Steel.pdf#page=3",
+        "https://www.cybertoolsltd.co.uk/wp-content/uploads/2024/08/Optiflo-Materials.pdf#page=1"
+      ],
+      "url": "https://sujiaomoju.com/mold-steel/stainless-mold-steel/420ss/"
+    },
+    {
+      "slug": "stavax",
+      "code": "Stavax ESR",
+      "family": "stainless-mold-steel",
+      "name": "Uddeholm Stavax ESR",
+      "densityGcm3": 7.8,
+      "densityBasis": "Uddeholm · 20 °C, 50 HRC",
+      "delivery": "Soft annealed · verify lot",
+      "working": "50 HRC · test condition",
+      "sources": [
+        "https://www.uddeholm.com/app/uploads/sites/242/2024/05/Tech-Uddeholm-Stavax-ESR-EN.pdf#page=4"
+      ],
+      "url": "https://sujiaomoju.com/mold-steel/stainless-mold-steel/stavax/"
+    },
+    {
+      "slug": "s50c",
+      "code": "S50C",
+      "family": "mold-base-structural-steel",
+      "name": "S50C Mold Base Steel",
+      "densityGcm3": 7.87,
+      "densityBasis": "MISUMI plates · 20 °C",
+      "delivery": null,
+      "working": null,
+      "sources": [
+        "https://us.misumi-ec.com/maker/misumi/mold/select/stlpltgai.html"
+      ],
+      "url": "https://sujiaomoju.com/mold-steel/mold-base-structural-steel/s50c/"
+    },
+    {
+      "slug": "45-steel",
+      "code": "45 steel",
+      "family": "mold-base-structural-steel",
+      "name": "45 Steel & AISI 1045",
+      "densityGcm3": 7.85,
+      "densityBasis": "No. 45 research model",
+      "delivery": null,
+      "working": null,
+      "sources": [
+        "https://www.steelnumber.com/en/equivalent_steel_iron_eu.php?zname_id=2884",
+        "https://www.mdpi.com/1996-1944/18/6/1339"
+      ],
+      "url": "https://sujiaomoju.com/mold-steel/mold-base-structural-steel/45-steel/"
+    },
+    {
+      "slug": "7075-aluminum",
+      "code": "7075-T6",
+      "family": "mold-base-structural-steel",
+      "name": "7075-T6 Tooling Aluminum",
+      "densityGcm3": 2.81,
+      "densityBasis": "HABA 7075 plate reference",
+      "delivery": "T6 temper · confirm hardness",
+      "working": null,
+      "sources": [
+        "https://www.haba-gmbh.de/fileadmin/user_upload/Produktblaetter_engl/Alu_7075_EN.pdf#page=1"
+      ],
+      "url": "https://sujiaomoju.com/mold-steel/mold-base-structural-steel/7075-aluminum/"
+    }
+  ]
+}

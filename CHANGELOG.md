@@ -1,5 +1,9 @@
 # Changes
 
+## 0.9.6
+
+Add offline catalogs of 24 resin and 16 mold stock references. Four new REST and MCP tools connect grade lookup, mass, directional shrinkage, steel selection and blank cost. The example volume bands and user prices do not guarantee tool life or cost.
+
 ## 0.9.5
 
 Extend the local deviation report to all 16 models. Add reproducible checks against two machine demonstrations, one factory month and a public PP molding experiment. The mass discrepancy remains open. No formula or approval changes.

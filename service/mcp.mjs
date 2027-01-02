@@ -3,12 +3,15 @@ import {once} from 'node:events'
 import {catalog,release,planSchema,conversionSchema} from './catalog.mjs'
 import {run,plan,isObject,convertUnits,notice} from './run.mjs'
 
+import {materialRoutes} from './materials.mjs'
+
 const modern='2026-07-28'
 const legacy=['2025-11-25','2025-06-18','2025-03-26','2024-11-05']
 const capabilities={tools:{listChanged:false}}
 const serverInfo={name:'sujiao-mold',version:release}
 const instructions=notice+' Ask for missing engineering inputs. Never invent measured values or present estimates as certified quotes.'
 const definitions=[
+ ...materialRoutes.map(r=>({name:r.name,title:r.title,inputSchema:r.schema,description:r.method+' '+notice,execute:r.call})),
  ...catalog.map(m=>({name:m.name,title:m.title,inputSchema:m.schema,
   description:m.id+' · '+m.title+'. '+m.method+' '+m.limits,execute:input=>run(m.id,input)})),
  {name:'estimate_production_plan',title:'Production plan',inputSchema:planSchema,execute:plan,
